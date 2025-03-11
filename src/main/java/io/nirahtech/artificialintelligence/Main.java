@@ -1,10 +1,6 @@
 package io.nirahtech.artificialintelligence;
 
-import io.nirahtech.artificialintelligence.neuronalnetwork.NeuronalNetwork;
-import io.nirahtech.artificialintelligence.neuronalnetwork.NeuronalNetworkBuilder;
-import io.nirahtech.artificialintelligence.neuronalnetwork.mlp.FeedForwardMultiLayerPerceptronNeuronalNetwork;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Tokenizer;
-import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Transformer;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer;
 
 public class Main {
@@ -43,7 +39,10 @@ public class Main {
         //     System.out.println(donnees[i][0] + " XOR " + donnees[i][1] + " = " + sorties[0]);
         // }
         Tokenizer tokenizer = Tokenizer.getInstance();
-        BidirectionalEncoderRepresentationsTransformer bert = BidirectionalEncoderRepresentationsTransformer.builder().build();
+        BidirectionalEncoderRepresentationsTransformer bert = BidirectionalEncoderRepresentationsTransformer.builder()
+                .hiddenSize(512)
+                .numLayers(8)  
+                .build();
         double[] tokens1 = mapIntArrayToDoubleArray(tokenizer.tokenize("Hello everybody"));
         double[] tokens2 = mapIntArrayToDoubleArray(tokenizer.tokenize("My name is nicolas metivier"));
         double[] tokens3 = mapIntArrayToDoubleArray(tokenizer.tokenize("Nice to meet you"));

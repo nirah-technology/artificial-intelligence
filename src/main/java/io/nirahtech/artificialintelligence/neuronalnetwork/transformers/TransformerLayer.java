@@ -1,13 +1,11 @@
 package io.nirahtech.artificialintelligence.neuronalnetwork.transformers;
 
-import io.nirahtech.artificialintelligence.neuronalnetwork.NeuronalLayer;
-import io.nirahtech.artificialintelligence.neuronalnetwork.NeuronalNetwork;
+import java.util.Random;
+
 import io.nirahtech.artificialintelligence.neuronalnetwork.functions.ActivationFunctions;
 import io.nirahtech.artificialintelligence.neuronalnetwork.mlp.FeedForwardMultiLayerPerceptronNeuronalNetwork;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.MultiHeadAttention;
 import io.nirahtech.artificialintelligence.utils.MatrixUtils;
-
-import java.util.Random;
 
 public final class TransformerLayer {
     private final MultiHeadAttention attention;
@@ -22,6 +20,8 @@ public final class TransformerLayer {
     private final double[] gammaFF; // Facteur de gain pour la normalisation après le feed-forward
     private final double[] betaFF; // Biais pour la normalisation après le feed-forward
     private static final double EPSILON = 1e-8;
+
+    private final Tensor attentionWeightsTensor;
 
     // Variables pour stocker les sorties intermédiaires nécessaires à la rétropropagation
     private double[][] lastInput;
@@ -43,7 +43,7 @@ public final class TransformerLayer {
                 .activationFunction(ActivationFunctions.RELU.getFunction())
                 .addHiddenLayer(hiddenSize * 4) // Increase size of hidden Layer
                 .build();
-
+        System.out.println("TransformerLayer creating...");
         // Initialisation aléatoire des matrices Wq, Wk, Wv et Wo
         this.Wq = initializeWeightMatrix();
         this.Wk = initializeWeightMatrix();
@@ -55,7 +55,9 @@ public final class TransformerLayer {
         this.betaAttention = new double[hiddenSize];
         this.gammaFF = new double[hiddenSize];
         this.betaFF = new double[hiddenSize];
+        this.attentionWeightsTensor = Tensor.random(numHeads, hiddenSize, hiddenSize);
         initializeNormalizationParams();
+        System.out.println("TransformerLayer created");
     }
 
     private double[][] initializeWeightMatrix() {

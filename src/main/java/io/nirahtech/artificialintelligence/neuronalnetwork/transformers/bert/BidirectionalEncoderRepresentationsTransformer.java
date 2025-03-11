@@ -5,12 +5,12 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Matrix;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Tokenizer;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Transformer;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.TransformerLayer;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.Masking.MaskedToken;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.optimizers.AdamOptimizer;
-import io.nirahtech.artificialintelligence.utils.MatrixUtils;
 
 public class BidirectionalEncoderRepresentationsTransformer implements Transformer {
 
@@ -20,8 +20,8 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
     private final int numLayers;
     private final AdamOptimizer optimizer;
     private final Random random;
-    private final double[][] outputWeights;
-    private final double[] outputBiases;
+    private final Matrix outputWeights;
+    private final Matrix outputBiases;
     private final int vocabSize;
 
     public BidirectionalEncoderRepresentationsTransformer(int numAttentionHeads, int hiddenSize, int numLayers, double learningRate, double beta1, double beta2, double epsilon) {
@@ -32,63 +32,52 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
         this.optimizer = new AdamOptimizer(learningRate, beta1, beta2, epsilon);
         this.random = new Random();
         this.vocabSize = tokenizer.getVocabSize();
-        // Initialisation des couches Transformer
-        for (int i = 0; i < numLayers; i++) {
+        
+        System.out.println("BERT Constructor");
+        // Initialize Transformer layers
+        for (int i = 0; i < this.numLayers; i++) {
+            System.out.println("Adding layer");
             layers.add(new TransformerLayer(numAttentionHeads, hiddenSize));
         }
+        System.out.println("Init");
 
-        this.outputWeights = new double[hiddenSize][vocabSize];
-        this.outputBiases = new double[vocabSize];
-        initializeOutputLayerParameters();
-    }
-
-    private void initializeOutputLayerParameters() {
-        for (int i = 0; i < hiddenSize; i++) {
-            for (int j = 0; j < vocabSize; j++) {
-                outputWeights[i][j] = random.nextGaussian() * 0.01;
-            }
-        }
-        for (int i = 0; i < vocabSize; i++) {
-            outputBiases[i] = 0;
-        }
+        // Initialize output layer parameters
+        this.outputWeights = Matrix.random(hiddenSize, vocabSize);
+        this.outputBiases = new Matrix(1, vocabSize);
     }
 
     @Override
     public double[] encode(double[] input) {
-        // Convertir l'entrée en une matrice de token
+        // Convert input to token matrix
         int[] tokens = Arrays.stream(input).mapToInt(d -> (int) d).toArray();
-        double[][] tokenMatrix = createTokenMatrix(tokens);
+        Matrix tokenMatrix = createTokenMatrix(tokens);
 
-        // Appliquer les couches Transformer
-        double[][] output = tokenMatrix;
+        // Apply Transformer layers
+        Matrix output = tokenMatrix;
         for (TransformerLayer layer : layers) {
-            output = layer.apply(output);
+            double[][] data = layer.apply(output.getData());
+            output = new Matrix(data);
         }
-        return MatrixUtils.matrixToVector(output);
+        
+        return output.toVector();
     }
 
-    private double[][] createTokenMatrix(int[] tokens) {
-        double[][] tokenMatrix = new double[tokens.length][hiddenSize];
+    private Matrix createTokenMatrix(int[] tokens) {
+        double[][] tokenMatrixData = new double[tokens.length][hiddenSize];
         for (int i = 0; i < tokens.length; i++) {
             for (int j = 0; j < hiddenSize; j++) {
-                tokenMatrix[i][j] = random.nextGaussian() * 0.01; // Valeurs aléatoires pour l'exemple
+                tokenMatrixData[i][j] = random.nextGaussian() * 0.01; // Random values for example
             }
         }
-        return tokenMatrix;
+        return Matrix.fromArray(tokenMatrixData);
     }
 
     @Override
     public double[] decode(double[] input) {
-        // Appliquer la couche de sortie pour obtenir les probabilités sur le vocabulaire
-        double[] output = new double[vocabSize];
-        for (int j = 0; j < vocabSize; j++) {
-            double weightedSum = 0;
-            for (int i = 0; i < hiddenSize; i++) {
-                weightedSum += input[i] * outputWeights[i][j];
-            }
-            output[j] = weightedSum + outputBiases[j];
-        }
-        return softmax(output);
+        // Apply output layer to get probabilities over vocabulary
+        Matrix inputMatrix = Matrix.fromVector(input, 1, input.length);
+        Matrix logits = inputMatrix.multiply(outputWeights).add(outputBiases);
+        return softmax(logits.toVector());
     }
 
     private double[] softmax(double[] scores) {
@@ -106,7 +95,7 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
 
     @Override
     public void train(double[][] batchInput, double[][] batchLabels) {
-        // Convertir les inputs en liste de séquences de token
+        // Convert inputs to list of token sequences
         List<int[]> inputSequences = new ArrayList<>();
         for (double[] input : batchInput) {
             inputSequences.add(Arrays.stream(input).mapToInt(d -> (int) d).toArray());
@@ -117,87 +106,93 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
             labelsSequences.add(Arrays.stream(label).mapToInt(d -> (int) d).toArray());
         }
 
-        // Itérer sur chaque séquence dans le lot
+        // Iterate over each sequence in the batch
         for (int i = 0; i < inputSequences.size(); i++) {
             int[] inputSequence = inputSequences.get(i);
             int[] labelsSequence = labelsSequences.get(i);
 
-            // Appliquer le masquage
+            // Apply masking
             MaskedToken maskedToken = Masking.maskTokens(inputSequence, tokenizer);
             int[] maskedInput = maskedToken.maskedTokens;
             List<Integer> maskedLabels = maskedToken.labels;
             List<Integer> maskedPositions = maskedToken.positions;
 
-            // Encoder la séquence masquée
+            // Encode the masked sequence
             double[] encoded = encode(Arrays.stream(maskedInput).asDoubleStream().toArray());
+            Matrix encodedMatrix = Matrix.fromVector(encoded, maskedInput.length, hiddenSize);
 
-            // Pour chaque token masqué, prédire le token d'origine
+            // For each masked token, predict the original token
             for (int j = 0; j < maskedLabels.size(); j++) {
                 int maskedLabel = maskedLabels.get(j);
                 int maskedPosition = maskedPositions.get(j);
 
-                // Extraire la représentation du token masqué dans l'encodage
-                double[] predictedToken = new double[hiddenSize];
-                System.arraycopy(encoded, maskedPosition * hiddenSize, predictedToken, 0, hiddenSize);
+                // Extract the masked token representation from encoding
+                double[] tokenVector = new double[hiddenSize];
+                for (int k = 0; k < hiddenSize; k++) {
+                    tokenVector[k] = encodedMatrix.get(maskedPosition, k);
+                }
+                Matrix tokenMatrix = Matrix.fromVector(tokenVector, 1, hiddenSize);
 
-                // Prédiction et calcul de la perte
-                double[] predictedLogits = decode(predictedToken);
+                // Prediction and loss calculation
+                double[] predictedLogits = decode(tokenVector);
                 double[] labelVector = new double[vocabSize];
-                labelVector[maskedLabel] = 1.0; // One-hot encoding pour le token correct
+                labelVector[maskedLabel] = 1.0; // One-hot encoding for correct token
+                Matrix labelMatrix = Matrix.fromVector(labelVector, 1, vocabSize);
+                
                 double loss = computeLoss(predictedLogits, labelVector);
 
-                // Calcul des gradients
+                // Calculate gradients
                 double[] outputGradient = computeGradient(predictedLogits, labelVector);
+                Matrix outputGradientMatrix = Matrix.fromVector(outputGradient, 1, vocabSize);
 
-                // Mettre à jour les poids et les biais de la couche de sortie
-                updateOutputLayer(outputGradient, predictedToken);
+                // Update output layer weights and biases
+                updateOutputLayer(outputGradientMatrix, tokenMatrix);
 
-                // Retropropagation à travers les couches Transformer
-                backpropagate(outputGradient, predictedToken,maskedInput, maskedPosition);
+                // Backpropagation through Transformer layers
+                backpropagate(outputGradientMatrix, tokenMatrix, maskedInput, maskedPosition);
 
-                System.out.println("Loss: " + loss + " for masked token : " + maskedLabel + " at position : " + maskedPosition);
+                System.out.println("Loss: " + loss + " for masked token: " + maskedLabel + " at position: " + maskedPosition);
             }
         }
     }
     
-    private void backpropagate(double[] outputGradient, double[] predictedToken, int[] maskedInput, int maskedPosition){
-        // Rétropropagation à travers les couches Transformer
-        double[] layerGradient = outputGradient;
-        //Créer un input pour la première couche
-        double[][] previousLayerOutput = new double[maskedInput.length][hiddenSize];
-         for (int i = 0; i < maskedInput.length; i++) {
-            for (int j = 0; j < hiddenSize; j++) {
-                previousLayerOutput[i][j] = random.nextGaussian() * 0.01; // Valeurs aléatoires pour l'exemple
-            }
-        }
+    private void backpropagate(Matrix outputGradient, Matrix predictedToken, int[] maskedInput, int maskedPosition) {
+        // Create an input for the first layer
+        Matrix previousLayerOutput = createTokenMatrix(maskedInput);
+        
+        // Backpropagate through Transformer layers
+        Matrix layerGradient = outputGradient;
         
         for (int layerIndex = numLayers - 1; layerIndex >= 0; layerIndex--) {
             TransformerLayer layer = layers.get(layerIndex);
-            // Convertir le layerGradient en double[][]
-            double[][] layerGradientMatrix = new double[previousLayerOutput.length][hiddenSize];
-             for (int i = 0; i < previousLayerOutput.length; i++) {
-                for (int j = 0; j < hiddenSize; j++) {
-                    layerGradientMatrix[i][j] = layerGradient[j];
-                }
+            
+            // Create gradient matrix for all positions
+            Matrix fullGradientMatrix = new Matrix(maskedInput.length, hiddenSize);
+            
+            // Set gradient only for masked position
+            for (int j = 0; j < hiddenSize; j++) {
+                fullGradientMatrix.set(maskedPosition, j, layerGradient.get(0, j));
             }
-            // Calcul du gradient
-            previousLayerOutput = layer.backpropagate(layerGradientMatrix, previousLayerOutput);
-           
+            
+            // Calculate gradient
+            double[][] gradient = layer.backpropagate(fullGradientMatrix.getData(), previousLayerOutput.getData());
+            previousLayerOutput = new Matrix(gradient);
         }
     }
 
-
-    private void updateOutputLayer(double[] outputGradient, double[] predictedToken) {
-        // Mettre à jour les poids de la couche de sortie
+    private void updateOutputLayer(Matrix outputGradient, Matrix predictedToken) {
+        // Calculate weight gradients
+        Matrix weightGradient = predictedToken.transpose().multiply(outputGradient);
+        
+        // Update weights and biases
         for (int i = 0; i < hiddenSize; i++) {
             for (int j = 0; j < vocabSize; j++) {
-                double weightGradient = outputGradient[j] * predictedToken[i];
-                outputWeights[i][j] -= optimizer.getLearningRate() * weightGradient;
+                outputWeights.getData()[i][j] -= optimizer.getLearningRate() * weightGradient.get(i, j);
             }
         }
-        // Mettre à jour les biais de la couche de sortie
+        
         for (int j = 0; j < vocabSize; j++) {
-            outputBiases[j] -= optimizer.getLearningRate() * outputGradient[j];
+            outputBiases.getData()[0][j] -= optimizer.getLearningRate() * outputGradient.get(0, j);
         }
     }
 
@@ -221,4 +216,55 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
         return new Builder();
     }
 
+    // Builder class for BidirectionalEncoderRepresentationsTransformer
+    public static class Builder {
+        private int numAttentionHeads = 8;
+        private int hiddenSize = 768;
+        private int numLayers = 12;
+        private double learningRate = 0.001;
+        private double beta1 = 0.9;
+        private double beta2 = 0.999;
+        private double epsilon = 1e-8;
+
+        public Builder numAttentionHeads(int numAttentionHeads) {
+            this.numAttentionHeads = numAttentionHeads;
+            return this;
+        }
+
+        public Builder hiddenSize(int hiddenSize) {
+            this.hiddenSize = hiddenSize;
+            return this;
+        }
+
+        public Builder numLayers(int numLayers) {
+            this.numLayers = numLayers;
+            return this;
+        }
+
+        public Builder learningRate(double learningRate) {
+            this.learningRate = learningRate;
+            return this;
+        }
+
+        public Builder beta1(double beta1) {
+            this.beta1 = beta1;
+            return this;
+        }
+
+        public Builder beta2(double beta2) {
+            this.beta2 = beta2;
+            return this;
+        }
+
+        public Builder epsilon(double epsilon) {
+            this.epsilon = epsilon;
+            return this;
+        }
+
+        public BidirectionalEncoderRepresentationsTransformer build() {
+            return new BidirectionalEncoderRepresentationsTransformer(
+                numAttentionHeads, hiddenSize, numLayers, learningRate, beta1, beta2, epsilon
+            );
+        }
+    }
 }
