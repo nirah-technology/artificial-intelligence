@@ -25,7 +25,7 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
     private final int vocabSize;
 
     public BidirectionalEncoderRepresentationsTransformer(int numAttentionHeads, int hiddenSize, int numLayers, double learningRate, double beta1, double beta2, double epsilon) {
-        this.tokenizer = new Tokenizer();
+        this.tokenizer = Tokenizer.getInstance();
         this.layers = new ArrayList<>();
         this.hiddenSize = hiddenSize;
         this.numLayers = numLayers;
@@ -216,4 +216,9 @@ public class BidirectionalEncoderRepresentationsTransformer implements Transform
         }
         return gradient;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
 }
