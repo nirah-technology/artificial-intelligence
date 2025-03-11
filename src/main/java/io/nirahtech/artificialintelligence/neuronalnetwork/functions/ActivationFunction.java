@@ -1,6 +1,8 @@
 package io.nirahtech.artificialintelligence.neuronalnetwork.functions;
 
-public interface ActivationFunction<T> {
-    double apply(final T x);
-    double derivate(final T x);
+import java.io.Serializable;
+
+public interface ActivationFunction extends Serializable {
+    double apply(final double x);
+    double derivate(final double x);
 }

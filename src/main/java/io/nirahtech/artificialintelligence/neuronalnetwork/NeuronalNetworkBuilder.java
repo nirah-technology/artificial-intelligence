@@ -4,51 +4,60 @@ import java.util.ArrayList;
 import java.util.List;
 
 import io.nirahtech.artificialintelligence.neuronalnetwork.functions.ActivationFunction;
+import io.nirahtech.artificialintelligence.neuronalnetwork.functions.ActivationFunctions;
+import io.nirahtech.artificialintelligence.neuronalnetwork.mlp.FeedForwardMultiLayerPerceptronNeuronalNetwork;
 
 public final class NeuronalNetworkBuilder {
-    private NeuronalLayer inputLayer;
-    private List<NeuronalLayer> hiddenLayers;
-    private NeuronalLayer outputLayer;
+    private int inputLayerSize;
+    private final List<Integer> hiddenLayersSizes = new ArrayList<>();
+    private int outputLayerSize;
+    private ActivationFunction activationFunction = ActivationFunctions.SIGMOIDE.getFunction();
+    private double learningRate = 0.1;
 
-    NeuronalNetworkBuilder() {
-        this.hiddenLayers = new ArrayList<>();
+    public NeuronalNetworkBuilder() {
     }
 
-    public NeuronalNetworkBuilder withInputLayer(final NeuronalLayer inputLayer) {
-        this.inputLayer = inputLayer;
+    public NeuronalNetworkBuilder inputLayerSize(final int size) {
+        this.inputLayerSize = size;
         return this;
     }
 
-    public NeuronalNetworkBuilder withInputLayer(final int inputSizePerNeurone, final int totalNeuronesInLayer,
-            final ActivationFunction<?> function) {
-        final NeuronalLayer inputLayer = NeuronalLayer.of(inputSizePerNeurone, totalNeuronesInLayer, function);
-        return this.withInputLayer(inputLayer);
-    }
-
-    public NeuronalNetworkBuilder addHiddenLayer(final NeuronalLayer hiddenLayer) {
-        this.hiddenLayers.add(hiddenLayer);
+    public NeuronalNetworkBuilder outputLayerSize(final int size) {
+        this.outputLayerSize = size;
         return this;
     }
 
-    public NeuronalNetworkBuilder addHiddenLayer(final int inputSizePerNeurone, final int totalNeuronesInLayer,
-            final ActivationFunction<?> function) {
-        final NeuronalLayer hiddenLayer = NeuronalLayer.of(inputSizePerNeurone, totalNeuronesInLayer, function);
-        return this.addHiddenLayer(hiddenLayer);
-    }
-
-    public NeuronalNetworkBuilder withOutputLayer(final NeuronalLayer outputLayer) {
-        this.outputLayer = outputLayer;
+    public NeuronalNetworkBuilder addHiddenLayer(final int size) {
+        this.hiddenLayersSizes.add(size);
         return this;
     }
-
-    public NeuronalNetworkBuilder withOutputLayer(final int inputSizePerNeurone, final int totalNeuronesInLayer,
-            final ActivationFunction<?> function) {
-        final NeuronalLayer outputLayer = NeuronalLayer.of(inputSizePerNeurone, totalNeuronesInLayer, function);
-        return this.withOutputLayer(outputLayer);
+    
+    public NeuronalNetworkBuilder activationFunction(final ActivationFunction function) {
+        this.activationFunction = function;
+        return this;
+    }
+    
+    public NeuronalNetworkBuilder learningRate(final double rate) {
+        this.learningRate = rate;
+        return this;
     }
 
     public NeuronalNetwork build() {
-        return new NeuronalNetwork(this.inputLayer, this.hiddenLayers.toArray(new NeuronalLayer[0]), this.outputLayer);
+        // Création de la couche d'entrée
+        final NeuronalLayer inputLayer = NeuronalLayer.of(this.inputLayerSize, this.inputLayerSize, this.activationFunction);
+        
+        // Création des couches cachées
+        final NeuronalLayer[] hiddenLayers = new NeuronalLayer[this.hiddenLayersSizes.size()];
+        for (int i = 0; i < this.hiddenLayersSizes.size(); i++) {
+            final int inputSize = (i == 0) ? this.inputLayerSize : this.hiddenLayersSizes.get(i - 1);
+            hiddenLayers[i] = NeuronalLayer.of(inputSize, this.hiddenLayersSizes.get(i), this.activationFunction);
+        }
+        
+        // Création de la couche de sortie
+        final int lastHiddenLayerSize = this.hiddenLayersSizes.isEmpty() ? this.inputLayerSize : this.hiddenLayersSizes.get(this.hiddenLayersSizes.size() - 1);
+        final NeuronalLayer outputLayer = NeuronalLayer.of(lastHiddenLayerSize, this.outputLayerSize, this.activationFunction);
+        
+        return new FeedForwardMultiLayerPerceptronNeuronalNetwork(inputLayer, hiddenLayers, outputLayer, this.learningRate);
     }
-
 }
+

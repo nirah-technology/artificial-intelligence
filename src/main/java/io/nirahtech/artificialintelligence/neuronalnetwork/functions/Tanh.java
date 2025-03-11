@@ -1,15 +1,16 @@
 package io.nirahtech.artificialintelligence.neuronalnetwork.functions;
 
-public class Tanh implements ActivationFunction<Double> {
+public class Tanh implements ActivationFunction {
 
     @Override
-    public double apply(Double x) {
+    public double apply(double x) {
         return Math.tanh(x);
     }
 
     @Override
-    public double derivate(Double x) {
-        return 1 - x * x;
+    public double derivate(double x) {
+        final double tanh = Math.tanh(x);
+        return 1 - (tanh * tanh);
     }
     
 }

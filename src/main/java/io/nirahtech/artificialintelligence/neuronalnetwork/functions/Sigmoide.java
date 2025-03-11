@@ -1,15 +1,17 @@
 package io.nirahtech.artificialintelligence.neuronalnetwork.functions;
 
-public class Sigmoide implements ActivationFunction<Double> {
+public class Sigmoide implements ActivationFunction {
 
     @Override
-    public double apply(Double x) {
+    public double apply(double x) {
         return 1 / (1 + Math.exp(-x));
     }
 
     @Override
-    public double derivate(Double x) {
-        return x * (1 - x);
+    public double derivate(double x) {
+        final double sigmoid = this.apply(x);
+        return sigmoid * (1 - sigmoid);
     }
+
     
 }

@@ -9,13 +9,13 @@ public enum ActivationFunctions {
     STEP(new Step()),
     ;
 
-    private final ActivationFunction<?> function;
+    private final ActivationFunction function;
 
-    private ActivationFunctions(final ActivationFunction<?> function) {
+    private ActivationFunctions(final ActivationFunction function) {
         this.function = function;
     }
 
-    public ActivationFunction<?> getFunction() {
+    public ActivationFunction getFunction() {
         return this.function;
     }
 }

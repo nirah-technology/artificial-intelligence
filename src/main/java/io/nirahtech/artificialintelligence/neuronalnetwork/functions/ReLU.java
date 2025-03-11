@@ -1,14 +1,14 @@
 package io.nirahtech.artificialintelligence.neuronalnetwork.functions;
 
-public class ReLU implements ActivationFunction<Double> {
+public class ReLU implements ActivationFunction {
 
     @Override
-    public double apply(Double x) {
+    public double apply(double x) {
         return Math.max(0, x);
     }
 
     @Override
-    public double derivate(Double x) {
+    public double derivate(double x) {
         return x > 0 ? 1 : 0;
     }
     
