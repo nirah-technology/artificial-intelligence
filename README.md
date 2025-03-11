@@ -34,7 +34,7 @@ This project is a Java-based library designed to explore and implement core conc
 
 The `BidirectionalEncoderRepresentationsTransformer` class implements a simplified version of the BERT model. It utilizes multiple `TransformerLayer` instances to process input sequences bidirectionally, a `Tokenizer` for handling vocabulary, and `Masking` for the masked language model pre-training task.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer`
 -   **Functionalities:**
     -   `encode(double[] input)`: Encodes an input sequence.
     -   `decode(double[] input)`: Decodes an encoded sequence to a probability distribution over the vocabulary.
@@ -42,9 +42,9 @@ The `BidirectionalEncoderRepresentationsTransformer` class implements a simplifi
 
 ### Feed-Forward Neural Network
 
-The `FeedForwardMultiLayerPerceptronNeuronalNetwork` class implements a flexible feed-forward neural network with support for multiple hidden layers and customizable activation functions.
+The `FeedForwardMultiLayerPerceptronNeuralNetwork` class implements a flexible feed-forward neural network with support for multiple hidden layers and customizable activation functions.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.mlp.FeedForwardMultiLayerPerceptronNeuronalNetwork`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.mlp.FeedForwardMultiLayerPerceptronNeuralNetwork`
 -   **Functionalities:**
     -   `evaluate(double[] input)`: Evaluates an input with the neural network.
     -   `train(double[][] inputs, double[][] expectedOutputs, int epochs, double erreurCible)`: Trains the neural network with provided inputs and outputs.
@@ -54,7 +54,7 @@ The `FeedForwardMultiLayerPerceptronNeuronalNetwork` class implements a flexible
 
 The `MultiHeadAttention` class implements the multi-head attention mechanism used in Transformers.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.MultiHeadAttention`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.MultiHeadAttention`
 -   **Functionalities:**
     -   `attention(double[][] Q, double[][] K, double[][] V)`: Computes the attention between the Query, Key, and Value matrices.
     -   `applyMultiHeadAttention(double[][] input)`: Applies multi-head attention to an input matrix.
@@ -65,7 +65,7 @@ The `MultiHeadAttention` class implements the multi-head attention mechanism use
 
 The `SelfAttention` class implements the self-attention mechanism.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.gpt.SelfAttention`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.gpt.SelfAttention`
 -   **Functionalities:**
     -   `attention(double[][] Q, double[][] K, double[][] V)`: Computes the self-attention between the Query, Key, and Value matrices.
     -   `backpropagate(double[][] head, double[][] dQh, double[][] dKh, double[][] dVh)`: Performs backpropagation through the self-attention mechanism.
@@ -74,7 +74,7 @@ The `SelfAttention` class implements the self-attention mechanism.
 
 The `TransformerLayer` class implements a single layer of the Transformer network, combining multi-head attention and a feed-forward neural network with residual connections and layer normalization.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.TransformerLayer`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.TransformerLayer`
 -   **Functionalities:**
     -   `apply(double[][] input)`: Applies the Transformer layer to an input matrix.
     -   `backpropagate(double[][] layerGradientMatrix, double[][] previousLayerOutput)`: Performs backpropagation through the Transformer layer.
@@ -83,7 +83,7 @@ The `TransformerLayer` class implements a single layer of the Transformer networ
 
 The `Tokenizer` class provides basic tokenization capabilities, including handling of unknown tokens and a simple vocabulary.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Tokenizer`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.Tokenizer`
 -   **Functionalities:**
     -   `tokenize(String sentence)`: Tokenizes a sentence into an array of token IDs.
     -   `detokenize(int[] tokenIds)`: Converts an array of token IDs back to a sentence.
@@ -94,7 +94,7 @@ The `Tokenizer` class provides basic tokenization capabilities, including handli
 
 The `Masking` class handles the masking of tokens for the Masked Language Modeling task.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.Masking`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.Masking`
 -   **Functionalities:**
     -   `maskTokens(int[] input, Tokenizer tokenizer)`: Masks tokens in an input sequence.
 
@@ -102,7 +102,7 @@ The `Masking` class handles the masking of tokens for the Masked Language Modeli
 
 The `AdamOptimizer` class implements the Adam optimization algorithm, used for weight updates.
 
--   **Class:** `io.nirahtech.artificialintelligence.neuronalnetwork.transformers.optimizers.AdamOptimizer`
+-   **Class:** `io.nirahtech.artificialintelligence.neuralnetwork.transformers.optimizers.AdamOptimizer`
 -   **Functionalities:**
     -   `updateWeights(double[] weights, double[] gradients)`: Updates the weights based on the computed gradients.
 
@@ -127,7 +127,7 @@ The `MatrixUtils` class provides utility functions for matrix operations.
 Here's an example of how to create and train a BERT model:
 
 ```java
-import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer;
+import io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer;
 
 public class Main {
     public static void main(String[] args) {

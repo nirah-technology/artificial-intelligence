@@ -194513,7 +194513,7 @@ internetworking
 internetworks
 interneural
 interneuron
-interneuronal
+interneural
 interneuronic
 internidal
 interning
@@ -253094,7 +253094,7 @@ neuromotor
 neuromuscular
 neuromusculature
 neuron
-neuronal
+neural
 neurone
 neurones
 neuronic
