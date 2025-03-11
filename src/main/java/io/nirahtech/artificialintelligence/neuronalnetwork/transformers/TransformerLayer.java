@@ -5,6 +5,7 @@ import java.util.Random;
 import io.nirahtech.artificialintelligence.neuronalnetwork.functions.ActivationFunctions;
 import io.nirahtech.artificialintelligence.neuronalnetwork.mlp.FeedForwardMultiLayerPerceptronNeuronalNetwork;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.MultiHeadAttention;
+import io.nirahtech.artificialintelligence.utils.Log;
 import io.nirahtech.artificialintelligence.utils.MatrixUtils;
 
 public final class TransformerLayer {
@@ -23,7 +24,8 @@ public final class TransformerLayer {
 
     private final Tensor attentionWeightsTensor;
 
-    // Variables pour stocker les sorties intermédiaires nécessaires à la rétropropagation
+    // Variables pour stocker les sorties intermédiaires nécessaires à la
+    // rétropropagation
     private double[][] lastInput;
     private double[][] lastQ;
     private double[][] lastK;
@@ -35,21 +37,29 @@ public final class TransformerLayer {
     private double[][] lastFinalOutput;
 
     public TransformerLayer(int numHeads, int hiddenSize) {
+        Log.info("Creating TransformerLayer with:");
+        Log.info("  - numHeads: " + numHeads);
+        Log.info("  - hiddenSize: " + hiddenSize);
+
         this.hiddenSize = hiddenSize;
         this.attention = new MultiHeadAttention(hiddenSize, hiddenSize, numHeads);
-        this.ffNetwork = (FeedForwardMultiLayerPerceptronNeuronalNetwork) FeedForwardMultiLayerPerceptronNeuronalNetwork.builder()
+        this.ffNetwork = (FeedForwardMultiLayerPerceptronNeuronalNetwork) FeedForwardMultiLayerPerceptronNeuronalNetwork
+                .builder()
                 .inputLayerSize(hiddenSize)
                 .outputLayerSize(hiddenSize)
                 .activationFunction(ActivationFunctions.RELU.getFunction())
                 .addHiddenLayer(hiddenSize * 4) // Increase size of hidden Layer
                 .build();
-        System.out.println("TransformerLayer creating...");
+
+        Log.debug("TransformerLayer - Initializing weight matrices.");
         // Initialisation aléatoire des matrices Wq, Wk, Wv et Wo
         this.Wq = initializeWeightMatrix();
         this.Wk = initializeWeightMatrix();
         this.Wv = initializeWeightMatrix();
         this.Wo = initializeWeightMatrix();
+        Log.debug("TransformerLayer - Weight matrices initialized.");
 
+        Log.debug("TransformerLayer - Initializing normalization parameters.");
         // Initialisation des paramètres gamma et beta pour la normalisation de couche
         this.gammaAttention = new double[hiddenSize];
         this.betaAttention = new double[hiddenSize];
@@ -57,21 +67,26 @@ public final class TransformerLayer {
         this.betaFF = new double[hiddenSize];
         this.attentionWeightsTensor = Tensor.random(numHeads, hiddenSize, hiddenSize);
         initializeNormalizationParams();
-        System.out.println("TransformerLayer created");
+        Log.debug("TransformerLayer - Normalization parameters initialized.");
+        Log.info("TransformerLayer created.");
     }
 
     private double[][] initializeWeightMatrix() {
+        Log.trace("Initializing a weight matrix.");
         Random rand = new Random();
         double[][] matrix = new double[hiddenSize][hiddenSize];
         for (int i = 0; i < hiddenSize; i++) {
             for (int j = 0; j < hiddenSize; j++) {
-                matrix[i][j] = rand.nextGaussian() * 0.01; // Initialisation avec une distribution normale centrée sur 0.
+                matrix[i][j] = rand.nextGaussian() * 0.01; // Initialisation avec une distribution normale centrée sur
+                                                           // 0.
             }
         }
+        Log.trace("Weight matrix initialized.");
         return matrix;
     }
 
     private void initializeNormalizationParams() {
+        Log.trace("Initializing normalization parameters (gamma and beta).");
         Random rand = new Random();
         for (int i = 0; i < hiddenSize; i++) {
             gammaAttention[i] = 0.1 * rand.nextGaussian(); // Initialisation avec une petite valeur aléatoire
@@ -79,61 +94,96 @@ public final class TransformerLayer {
             gammaFF[i] = 0.1 * rand.nextGaussian();
             betaFF[i] = 0.0;
         }
+        Log.trace("Normalization parameters initialized.");
     }
 
-
     public double[][] apply(double[][] input) {
+        Log.debug("Applying TransformerLayer.");
+
+        Log.trace("  - Storing the input.");
         // --- Multi-Head Attention ---
         // Stocker l'entrée
         this.lastInput = input;
+        Log.trace("  - Input stored. Dimensions: [" + lastInput.length + "x" + lastInput[0].length + "]");
 
+        Log.trace("  - Applying linear transformation for Q, K, V.");
         // Appliquer la transformation linéaire pour Q, K, V
         this.lastQ = applyLinearTransformation(input, AttentionType.Q);
+        Log.trace("    - Q applied. Dimensions: [" + lastQ.length + "x" + lastQ[0].length + "]");
         this.lastK = applyLinearTransformation(input, AttentionType.K);
+        Log.trace("    - K applied. Dimensions: [" + lastK.length + "x" + lastK[0].length + "]");
         this.lastV = applyLinearTransformation(input, AttentionType.V);
+        Log.trace("    - V applied. Dimensions: [" + lastV.length + "x" + lastV[0].length + "]");
 
+        Log.trace("  - Calculating attention.");
         // Calcul de l'attention
         this.lastAttentionOutput = attention.attention(lastQ, lastK, lastV);
+        Log.trace("  - Attention calculated. Dimensions: [" + lastAttentionOutput.length + "x"
+                + lastAttentionOutput[0].length + "]");
 
+        Log.trace("  - Re-projecting the output of the attention.");
         // Re-projection de la sortie de l'attention
         this.lastAttentionOutput = MatrixUtils.matrixMultiply(lastAttentionOutput, Wo);
+        Log.trace("  - Attention output re-projected. Dimensions: [" + lastAttentionOutput.length + "x"
+                + lastAttentionOutput[0].length + "]");
 
+        Log.trace("  - Applying residual connection and layer normalization (attention).");
         // Connexion résiduelle et normalisation de couche
         double[][] attentionResidual = add(input, lastAttentionOutput);
         this.lastOutputAfterAttention = applyLayerNormalization(attentionResidual, gammaAttention, betaAttention);
+        Log.trace("  - Residual connection and layer normalization (attention) applied. Dimensions: ["
+                + lastOutputAfterAttention.length + "x" + lastOutputAfterAttention[0].length + "]");
 
+        Log.trace("  - Applying Feed-Forward Network.");
         // --- Feed-Forward Network ---
         // Passer à travers le réseau feed-forward
         double[] outputAfterAttentionVector = MatrixUtils.matrixToVector(lastOutputAfterAttention);
         double[] feedForwardResult = ffNetwork.evaluate(outputAfterAttentionVector);
-        this.lastFeedForwardResultMatrix = MatrixUtils.vectorToMatrix(feedForwardResult, lastOutputAfterAttention.length, hiddenSize);
+        this.lastFeedForwardResultMatrix = MatrixUtils.vectorToMatrix(feedForwardResult,
+                lastOutputAfterAttention.length, hiddenSize);
+        Log.trace("  - Feed-Forward Network applied. Dimensions: [" + lastFeedForwardResultMatrix.length + "x"
+                + lastFeedForwardResultMatrix[0].length + "]");
 
+        Log.trace("  - Applying residual connection and layer normalization (FF).");
         // Connexion résiduelle et normalisation de couche
         this.lastFeedForwardResidual = add(lastOutputAfterAttention, lastFeedForwardResultMatrix);
         this.lastFinalOutput = applyLayerNormalization(lastFeedForwardResidual, gammaFF, betaFF);
+        Log.trace("  - Residual connection and layer normalization (FF) applied. Dimensions: [" + lastFinalOutput.length
+                + "x" + lastFinalOutput[0].length + "]");
 
+        Log.debug("TransformerLayer applied.");
         return lastFinalOutput;
     }
 
     private double[][] applyLinearTransformation(double[][] input, AttentionType type) {
+        Log.trace("    - Applying linear transformation for " + type + ".");
         switch (type) {
             case Q:
+                Log.trace("      - Multiplying input with Wq. Input dimensions: [" + input.length + "x"
+                        + input[0].length + "], Wq dimensions: [" + Wq.length + "x" + Wq[0].length + "]");
                 return MatrixUtils.matrixMultiply(input, Wq);
             case K:
+                Log.trace("      - Multiplying input with Wk. Input dimensions: [" + input.length + "x"
+                        + input[0].length + "], Wk dimensions: [" + Wk.length + "x" + Wk[0].length + "]");
                 return MatrixUtils.matrixMultiply(input, Wk);
             case V:
+                Log.trace("      - Multiplying input with Wv. Input dimensions: [" + input.length + "x"
+                        + input[0].length + "], Wv dimensions: [" + Wv.length + "x" + Wv[0].length + "]");
                 return MatrixUtils.matrixMultiply(input, Wv);
             default:
+                Log.error("Invalid Attention Type: " + type);
                 throw new IllegalArgumentException("Invalid Attention Type");
         }
     }
 
     private double[][] applyLayerNormalization(double[][] input, double[] gamma, double[] beta) {
+        Log.trace("Applying Layer Normalization. Input dimensions: [" + input.length + "x" + input[0].length + "]");
         int seqLength = input.length;
         int featureDim = input[0].length;
         double[][] normalized = new double[seqLength][featureDim];
 
         for (int i = 0; i < seqLength; i++) {
+            Log.trace("  - Normalizing sequence element: " + (i + 1) + "/" + seqLength);
             double mean = 0;
             for (double value : input[i]) {
                 mean += value;
@@ -150,13 +200,17 @@ public final class TransformerLayer {
 
             for (int j = 0; j < featureDim; j++) {
                 normalized[i][j] = gamma[j] * ((input[i][j] - mean) / stddev) + beta[j];
+                Log.trace("    - Normalized feature: " + (j + 1) + "/" + featureDim);
             }
         }
 
+        Log.trace("Layer Normalization applied.");
         return normalized;
     }
 
     private double[][] add(double[][] a, double[][] b) {
+        Log.trace("Adding two matrices. Matrix A dimensions: [" + a.length + "x" + a[0].length
+                + "], Matrix B dimensions: [" + b.length + "x" + b[0].length + "]");
         int rows = a.length;
         int cols = a[0].length;
         double[][] result = new double[rows][cols];
@@ -165,56 +219,73 @@ public final class TransformerLayer {
                 result[i][j] = a[i][j] + b[i][j];
             }
         }
+        Log.trace("Matrix addition completed. Result dimensions: [" + result.length + "x" + result[0].length + "]");
         return result;
     }
 
-     public double[][] backpropagate(double[][] layerGradientMatrix, double[][] previousLayerOutput) {
+    public double[][] backpropagate(double[][] layerGradientMatrix, double[][] previousLayerOutput) {
+        Log.debug("Starting backpropagation in TransformerLayer.");
+        Log.trace("  - Backpropagating through Layer Normalization (FF).");
         // Backpropagation through Layer Normalization (FF)
-        double[][] dFeedForwardResidual = backpropagateLayerNormalization(layerGradientMatrix, lastFinalOutput, gammaFF, betaFF);
-        
+        double[][] dFeedForwardResidual = backpropagateLayerNormalization(layerGradientMatrix, lastFinalOutput, gammaFF,
+                betaFF);
+
+        Log.trace("  - Backpropagating through residual connection (FF).");
         // Backpropagation through residual connection (FF)
         double[][] dFeedForwardResultMatrix = dFeedForwardResidual;
-        double[][] dLastOutputAfterAttention = add(dFeedForwardResidual, new double[dFeedForwardResidual.length][dFeedForwardResidual[0].length]);
-         
+        double[][] dLastOutputAfterAttention = add(dFeedForwardResidual,
+                new double[dFeedForwardResidual.length][dFeedForwardResidual[0].length]);
+
+        Log.trace("  - Backpropagating through the FF network.");
         // Backpropagation through the FF network
         double[] dFeedForwardResultVector = MatrixUtils.matrixToVector(dFeedForwardResultMatrix);
         double[] dOutputAfterAttentionVector = ffNetwork.backPropagate(dFeedForwardResultVector);
-        double[][] dOutputAfterAttention = MatrixUtils.vectorToMatrix(dOutputAfterAttentionVector, dLastOutputAfterAttention.length, hiddenSize);
+        double[][] dOutputAfterAttention = MatrixUtils.vectorToMatrix(dOutputAfterAttentionVector,
+                dLastOutputAfterAttention.length, hiddenSize);
 
-
+        Log.trace("  - Backpropagating through Layer Normalization (Attention).");
         // Backpropagation through Layer Normalization (Attention)
         double[][] dAttentionResidual = add(dOutputAfterAttention, dLastOutputAfterAttention);
-        double[][] dAttentionOutput = backpropagateLayerNormalization(dAttentionResidual, lastOutputAfterAttention, gammaAttention, betaAttention);
+        double[][] dAttentionOutput = backpropagateLayerNormalization(dAttentionResidual, lastOutputAfterAttention,
+                gammaAttention, betaAttention);
 
+        Log.trace("  - Backpropagating through residual connection (Attention).");
         // Backpropagation through residual connection (Attention)
         double[][] dInput = add(dAttentionOutput, new double[dAttentionOutput.length][dAttentionOutput[0].length]);
 
+        Log.trace("  - Backpropagating through Wo.");
         // Backpropagation through Wo
         double[][] dWo = MatrixUtils.matrixMultiply(MatrixUtils.transpose(lastAttentionOutput), dAttentionOutput);
         double[][] dLastAttentionOutput = MatrixUtils.matrixMultiply(dAttentionOutput, MatrixUtils.transpose(Wo));
 
+        Log.trace("  - Backpropagating through Multi-Head Attention.");
         // Backpropagation through Multi-Head Attention
         double[][] dQ = new double[lastQ.length][hiddenSize];
         double[][] dK = new double[lastK.length][hiddenSize];
         double[][] dV = new double[lastV.length][hiddenSize];
         attention.backpropagate(dLastAttentionOutput, dQ, dK, dV);
 
+        Log.trace("  - Backpropagating through Wq, Wk, Wv.");
         // Backpropagation through Wq, Wk, Wv
         double[][] dWq = MatrixUtils.matrixMultiply(MatrixUtils.transpose(lastInput), dQ);
         double[][] dWk = MatrixUtils.matrixMultiply(MatrixUtils.transpose(lastInput), dK);
         double[][] dWv = MatrixUtils.matrixMultiply(MatrixUtils.transpose(lastInput), dV);
 
-        // Update weights and biases (implementation details for weight updates are omitted)
-
+        // Update weights and biases (implementation details for weight updates are
+        // omitted)
+        Log.debug("Finished backpropagation in TransformerLayer.");
         return dInput; // Return the gradients for the input
     }
 
-    private double[][] backpropagateLayerNormalization(double[][] dOutput, double[][] output, double[] gamma, double[] beta) {
+    private double[][] backpropagateLayerNormalization(double[][] dOutput, double[][] output, double[] gamma,
+            double[] beta) {
+        Log.trace("    - Backpropagating through Layer Normalization.");
         int seqLength = output.length;
         int featureDim = output[0].length;
         double[][] dInput = new double[seqLength][featureDim];
 
         for (int i = 0; i < seqLength; i++) {
+            Log.trace("    - Processing sequence element: " + (i + 1) + "/" + seqLength);
             double mean = 0;
             for (double value : output[i]) {
                 mean += value;
@@ -232,15 +303,21 @@ public final class TransformerLayer {
             double[] dNormalized = new double[featureDim];
             for (int j = 0; j < featureDim; j++) {
                 dNormalized[j] = dOutput[i][j] * gamma[j];
+                Log.trace("        - dNormalized computed for feature: " + (j + 1) + " / " + featureDim);
             }
 
             double sum_dNormalized_times_input_minus_mean = 0;
             for (int j = 0; j < featureDim; j++) {
                 sum_dNormalized_times_input_minus_mean += dNormalized[j] * (output[i][j] - mean);
             }
+            Log.trace("        - sum_dNormalized_times_input_minus_mean = " + sum_dNormalized_times_input_minus_mean);
 
             for (int j = 0; j < featureDim; j++) {
-                dInput[i][j] = (1.0 / stddev) * (dNormalized[j] - (sum_dNormalized_times_input_minus_mean * (output[i][j] - mean)) / Math.pow(stddev, 2) / featureDim - (dNormalized[j] - sum_dNormalized_times_input_minus_mean / featureDim) / stddev / featureDim);
+                Log.trace("        - Calculating dInput for feature: " + (j + 1) + " / " + featureDim);
+                dInput[i][j] = (1.0 / stddev) * (dNormalized[j]
+                        - (sum_dNormalized_times_input_minus_mean * (output[i][j] - mean)) / Math.pow(stddev, 2)
+                                / featureDim
+                        - (dNormalized[j] - sum_dNormalized_times_input_minus_mean / featureDim) / stddev / featureDim);
             }
         }
 

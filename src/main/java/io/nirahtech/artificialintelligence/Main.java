@@ -2,9 +2,11 @@ package io.nirahtech.artificialintelligence;
 
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.Tokenizer;
 import io.nirahtech.artificialintelligence.neuronalnetwork.transformers.bert.BidirectionalEncoderRepresentationsTransformer;
+import io.nirahtech.artificialintelligence.utils.Log;
 
 public class Main {
     public static void main(String[] args) {
+        Log.info("Starting the Main application.");
         // // Exemple: réseau pour le problème XOR (2 entrées, 1 couche cachée de 2 neurones, 1 sortie)
         // NeuronalNetworkBuilder builder = FeedForwardMultiLayerPerceptronNeuronalNetwork.builder();
         // builder.inputLayerSize(2);
@@ -38,18 +40,27 @@ public class Main {
         //     double[] sorties = reseau.evaluate(donnees[i]);
         //     System.out.println(donnees[i][0] + " XOR " + donnees[i][1] + " = " + sorties[0]);
         // }
+        Log.info("Initializing Tokenizer.");
         Tokenizer tokenizer = Tokenizer.getInstance();
+        Log.info("Tokenizer initialized.");
+        
+        Log.info("Building BidirectionalEncoderRepresentationsTransformer (BERT).");
         BidirectionalEncoderRepresentationsTransformer bert = BidirectionalEncoderRepresentationsTransformer.builder()
                 .hiddenSize(512)
                 .numLayers(8)  
                 .build();
+        Log.info("BidirectionalEncoderRepresentationsTransformer (BERT) built.");
+
+        Log.info("Tokenizing input sentences.");
         double[] tokens1 = mapIntArrayToDoubleArray(tokenizer.tokenize("Hello everybody"));
         double[] tokens2 = mapIntArrayToDoubleArray(tokenizer.tokenize("My name is nicolas metivier"));
         double[] tokens3 = mapIntArrayToDoubleArray(tokenizer.tokenize("Nice to meet you"));
         double[] tokens4 = mapIntArrayToDoubleArray(tokenizer.tokenize("How are you"));
         double[] tokens5 = mapIntArrayToDoubleArray(tokenizer.tokenize("Today i was working on a project"));
         double[] tokens6 = mapIntArrayToDoubleArray(tokenizer.tokenize("I've develop many AI algorithms"));
-        
+        Log.info("Sentences tokenized.");
+
+        Log.info("Creating batch input and labels.");
         double[][] batchInput = {
             tokens1,
             tokens2,
@@ -67,14 +78,26 @@ public class Main {
             tokens5,
             tokens6,
         };
-        bert.train(batchInput, batchLabels);
+        Log.info("Batch input and labels created.");
+
+        Log.info("Starting BERT training.");
+        try {
+            bert.train(batchInput, batchLabels);
+             Log.info("BERT training completed.");
+        } catch (Exception e) {
+            Log.error("An error occurred during BERT training.", e);
+        }
+       
+        Log.info("Main application finished.");
     }
 
     private static double[] mapIntArrayToDoubleArray(int[] array) {
+        Log.debug("Mapping int array to double array. Array length: " + array.length);
         double[] doubleArray = new double[array.length];
         for (int i = 0; i < array.length; i++) {
             doubleArray[i] = array[i];
         }
+        Log.debug("Mapping completed.");
         return doubleArray;
     }
 }
