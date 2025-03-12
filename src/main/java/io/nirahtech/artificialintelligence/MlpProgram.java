@@ -10,15 +10,34 @@ import io.nirahtech.artificialintelligence.utils.Log;
 
 public class MlpProgram {
 
+    private static long getUsedMemory() {
+        Runtime runtime = Runtime.getRuntime();
+        return runtime.totalMemory() - runtime.freeMemory();
+    }
+
+    private static void pause(long millis) {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     public static void main(String[] args) {
         Log.info("Starting the Main application.");
+
+        // Forcer le garbage collector pour obtenir une mesure plus précise
+        System.gc();
+        pause(100); // Pause pour laisser le GC faire son travail
+
+        // Mesure initiale de la RAM
+        long memAvant = getUsedMemory();
+
         // Exemple: réseau pour le problème XOR (2 entrées, 1 couche cachée de 2 neurones, 1 sortie)
         MLPBuilder builder = NeuralNetworkFactory.multiLayerPerceptron();
 
         builder.inputLayerSize(2);
-        builder.addHiddenLayer(6, ActivationFunctions.RELU.getFunction());
-        builder.addHiddenLayer(2, ActivationFunctions.RELU.getFunction());
-        builder.addHiddenLayer(8, ActivationFunctions.RELU.getFunction());
+        builder.addHiddenLayer(6, ActivationFunctions.TANH.getFunction());
         builder.outputLayerSize(1, ActivationFunctions.SIGMOIDE.getFunction());
         
         builder.learningRate(0.1);
@@ -35,15 +54,22 @@ public class MlpProgram {
         };
         
         double[][] expectedOutputs = {
+            {0},
             {1},
-            {0},
-            {0},
-            {1}
+            {1},
+            {0}
         };
         
         // Entraîner le réseau
         reseau.train(inputsData, expectedOutputs, 100_000, 0.001);
         
+        long memApres = getUsedMemory();
+        float memoryUsedInBytes = memApres - memAvant;
+        float memoryUsedInMegaOctets = (memoryUsedInBytes / (1024 * 1024));
+        System.out.println("Mémoire utilisée par le MLP : " + memoryUsedInBytes + " bytes");
+        System.out.println(String.format("Mémoire utilisée par le MLP : %s mo", memoryUsedInMegaOctets));
+
+
         // Tester le réseau
         System.out.println("Tests après entraînement:");
         for (int i = 0; i < inputsData.length; i++) {

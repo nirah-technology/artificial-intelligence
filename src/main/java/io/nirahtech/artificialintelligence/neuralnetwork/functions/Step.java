@@ -2,9 +2,11 @@ package io.nirahtech.artificialintelligence.neuralnetwork.functions;
 
 public class Step implements ActivationFunction {
 
+    private double threshold = 0.5;
+
     @Override
     public double apply(double x) {
-        return x > 0 ? 1 : 0;
+        return x > this.threshold ? 1 : 0;
     }
 
     @Override
