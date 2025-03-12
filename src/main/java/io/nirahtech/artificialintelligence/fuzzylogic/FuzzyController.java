@@ -115,9 +115,9 @@ public class FuzzyController {
      */
     public Optional<LinguisticVariable> findVariableByName(final String name) {
         return inputs.stream()
-                .filter(variable -> variable.getName().equals(name))
+                .filter(variable -> variable.getName().equalsIgnoreCase(name))
                 .findFirst()
-                .or(() -> Optional.ofNullable(output).filter(v -> v.getName().equals(name)));
+                .or(() -> Optional.ofNullable(output).filter(v -> v.getName().equalsIgnoreCase(name)));
     }
 
     /**
@@ -129,14 +129,25 @@ public class FuzzyController {
      */
     public double solve() {
         FuzzySet fuzzySetResult = new FuzzySet(this.output.getMin(), this.output.getMax());
+
+        // TODO - [NME] - Vérifier le livre
         fuzzySetResult.add(this.output.getMin(), 0);
         fuzzySetResult.add(this.output.getMax(), 0);
 
         for (FuzzyRule rule : this.rules) {
-            fuzzySetResult = fuzzySetResult.or(rule.apply(this.problem));
+            FuzzySet set = rule.apply(this.problem);
+            fuzzySetResult = fuzzySetResult.or(set);
         }
 
         return fuzzySetResult.computeBaryCenter();
     }
+
+    @Override
+    public String toString() {
+        return "FuzzyController [name=" + name + ", inputs=" + inputs + ", output=" + output + ", rules=" + rules
+                + ", problem=" + problem + "]";
+    }
+
+    
 
 }

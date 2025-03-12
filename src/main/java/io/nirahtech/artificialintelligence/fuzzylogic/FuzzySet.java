@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
+
+import io.nirahtech.artificialintelligence.utils.Log;
 
 /**
  * Représente un ensemble flou.
@@ -43,6 +46,7 @@ public class FuzzySet {
      * @param max La valeur maximale de l'ensemble flou.
      */
     public FuzzySet(final double min, final double max) {
+        Log.info("Création d'un ensemble flou avec min=" + min + " et max=" + max);
         this.min = min;
         this.max = max;
         this.points = new ArrayList<>();
@@ -55,9 +59,12 @@ public class FuzzySet {
      * @return true si le point a été ajouté, false sinon.
      */
     public boolean add(Point point) {
+        Objects.requireNonNull(point);
+        Log.info("Ajout du point: " + point);
         boolean isAdded = this.points.add(point);
         if (isAdded) {
             Collections.sort(this.points);
+            Log.info("Point ajouté et liste triée.");
         }
         return isAdded;
     }
@@ -69,6 +76,8 @@ public class FuzzySet {
      * @return Un nouvel ensemble flou multiplié.
      */
     public FuzzySet multiply(double multiplier) {
+        Objects.requireNonNull(multiplier);
+        Log.info("Multiplication de l'ensemble par " + multiplier);
         final FuzzySet newSet = new FuzzySet(this.min, this.max);
         this.points.forEach(point -> newSet.add(point.getX(), point.getY() * multiplier));
         return newSet;
@@ -81,6 +90,8 @@ public class FuzzySet {
      * @return Un nouvel ensemble flou représentant l'intersection.
      */
     public FuzzySet and(FuzzySet set) {
+        Objects.requireNonNull(set);
+        Log.info("Intersection avec un autre ensemble flou.");
         return merge(this, set, OptimumMethod.MIN);
     }
 
@@ -91,6 +102,8 @@ public class FuzzySet {
      * @return Un nouvel ensemble flou représentant l'union.
      */
     public FuzzySet or(FuzzySet set) {
+        Objects.requireNonNull(set);
+        Log.info("Union avec un autre ensemble flou.");
         return merge(this, set, OptimumMethod.MAX);
     }
 
@@ -101,6 +114,7 @@ public class FuzzySet {
      */
     public FuzzySet not() {
         final FuzzySet newSet = new FuzzySet(this.min, this.max);
+        Log.info("Négation de l'ensemble flou.");
         this.points.forEach(point -> newSet.add(point.getX(), 1 - point.getY()));
         return newSet;
     }
@@ -112,24 +126,70 @@ public class FuzzySet {
      * @return Le degré d'appartenance à l'ensemble flou.
      */
     public double computeMembershipValue(double value) {
-        if (value < this.min || value > this.max || this.points.size() < 2) {
-            return 0;
+        Log.info("Calcul du degré d'appartenance pour la valeur: " + value);
+    
+        if (value < this.min || value > this.max) {
+            Log.warning("Valeur en dehors des bornes [" + this.min + ", " + this.max + "], degré d'adhésion = 0");
+            return 0.0;
         }
-        Point before = this.points.get(0);
-        Point after = this.points.get(1);
-        int index = 0;
-        while (value >= after.getX()) {
-            index++;
-            before = after;
-            after = this.points.get(index);
+    
+        if (this.points.size() < 2) {
+            Log.error("Pas assez de points définis pour calculer un degré d'appartenance.");
+            return 0.0;
+        }
+    
+        // Cas où la valeur est exactement égale à un point existant
+        for (Point p : this.points) {
+            if (p.getX() == value) {
+                Log.debug("Valeur exacte trouvée dans les points, degré d'adhésion = " + p.getY());
+                return p.getY();
+            }
         }
 
+        // TODO - [NME] - Vérifier le livre
+    
+        // Trouver les points avant et après la valeur donnée
+        Point before = this.points.get(0);
+        Point after = null;
+    
+        for (int i = 1; i < this.points.size(); i++) {
+            after = this.points.get(i);
+            if (value < after.getX()) {
+                break;
+            }
+            before = after;
+        }
+    
+        // Sécurité : s'assurer que "after" n'est pas null
+        if (after == null) {
+            Log.warning("Aucun point 'after' trouvé, valeur hors des intervalles définis.");
+            return 0.0;
+        }
+    
         if (before.getX() == after.getX()) {
+            Log.debug("Les points 'before' et 'after' ont la même abscisse, renvoi de Y = " + before.getY());
             return before.getY();
         }
-        return ((before.getY() - after.getY()) * (after.getX() - value) / (after.getX() - before.getX())
-                + after.getY());
+
+        if (before.getY() == after.getY()) {
+            Log.debug("Les points 'before' et 'after' ont la même valeur Y : " + before.getY() + ". Retour de cette valeur.");
+            return before.getY();
+        }
+        
+
+        Log.debug(before.toString());
+        Log.debug(after.toString());
+    
+        // Calcul de l'interpolation linéaire
+        double result = ((before.getY() - after.getY()) * (after.getX() - value) / (after.getX() - before.getX())) + after.getY();
+        Log.debug("Avant interpolation : before=" + before.getX() + ", after=" + after.getX());
+        Log.debug("Valeur: " + value + ", Calcul : (" + before.getY() + " - " + after.getY() + ") * (" + after.getX() + " - " + value + ") / (" + after.getX() + " - " + before.getX() + ") + " + after.getY());
+        Log.debug("Degré d'adhésion interpolé: " + result);
+
+    
+        return result;
     }
+    
 
     /**
      * Ajoute un point avec des coordonnées x et y à l'ensemble flou.
@@ -139,7 +199,8 @@ public class FuzzySet {
      * @return true si le point a été ajouté, false sinon.
      */
     public boolean add(double x, double y) {
-        return this.points.add(new Point(x, y));
+        Log.info("Ajout du point (" + x + ", " + y + ")");
+        return this.add(new Point(x, y));
     }
 
     /**
@@ -148,6 +209,7 @@ public class FuzzySet {
      * @return Le barycentre de l'ensemble flou.
      */
     public double computeBaryCenter() {
+        Log.info("Calcul du barycentre de l'ensemble flou.");
         if (this.points.size() <= 2) {
             return 0;
         } else {
@@ -156,12 +218,15 @@ public class FuzzySet {
             double localArea = 0;
 
             Point oldPoint = null;
+            System.out.println(this.points.size());
             for (Point point : this.points) {
                 if (oldPoint != null) {
                     localArea = point.getY() * (point.getX() - oldPoint.getX());
-                    totalArea += localArea;
                     weightedArea += localArea * ((point.getX() - oldPoint.getX()) / 2 + oldPoint.getX());
+
+                // TODO - [NME] - Identifier ce bug par rapport au livre.
                 } else {
+
                     // Rectangle
                     localArea = Math.min(point.getY(), oldPoint.getY()) * (point.getX() - oldPoint.getX());
                     totalArea += localArea;
@@ -181,6 +246,8 @@ public class FuzzySet {
                 }
                 oldPoint = point;
             }
+            System.out.println(weightedArea);
+            System.out.println(totalArea);
             return weightedArea / totalArea;
         }
     }
@@ -247,6 +314,7 @@ public class FuzzySet {
      * @return Un nouvel ensemble flou représentant la fusion des deux ensembles.
      */
     private static FuzzySet merge(FuzzySet set1, FuzzySet set2, OptimumMethod method) {
+        Log.info("Fusion de deux ensembles flous avec la méthode: " + method);
         final FuzzySet newSet = new FuzzySet(Math.min(set1.min, set2.min), Math.max(set1.max, set2.max));
 
         final Iterator<Point> iterator1 = set1.points.iterator();
@@ -284,6 +352,7 @@ public class FuzzySet {
                 }
 
                 double newX = x + delta;
+                System.out.println("-----------------------" + set1.computeMembershipValue(newX));
                 newSet.add(newX, set1.computeMembershipValue(newX));
 
                 if (x1 < x2) {
@@ -349,5 +418,9 @@ public class FuzzySet {
             }
         }
         return newSet;
+    }
+    
+    public static FuzzySet empty() {
+        return new FuzzySet(0, 0);
     }
 }

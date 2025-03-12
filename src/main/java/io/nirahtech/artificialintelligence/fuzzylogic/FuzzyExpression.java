@@ -52,4 +52,11 @@ public class FuzzyExpression {
     public String getLinguisticValueName() {
         return linguisticValueName;
     }
+
+    @Override
+    public String toString() {
+        return "FuzzyExpression [variable=" + variable + ", linguisticValueName=" + linguisticValueName + "]";
+    }
+
+    
 }

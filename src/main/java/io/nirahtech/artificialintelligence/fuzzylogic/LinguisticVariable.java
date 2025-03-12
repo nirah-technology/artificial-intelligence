@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import io.nirahtech.artificialintelligence.utils.Log;
+
 /**
  * La classe <code>LinguisticVariable</code> représente une variable linguistique utilisée dans un système flou. 
  * Une variable linguistique est une variable dont les valeurs possibles sont des valeurs linguistiques, 
@@ -152,6 +154,15 @@ public class LinguisticVariable {
      * @return Un <code>Optional</code> contenant la valeur linguistique si elle est trouvée, sinon une valeur vide.
      */
     public Optional<LinguisticValue> findLinguisticValue(String name) {
+        Log.info("Nom à rechercher : " + name);
         return linguisticValues.stream().filter(value -> value.getName().equalsIgnoreCase(name)).findFirst();
     }
+
+    @Override
+    public String toString() {
+        return "LinguisticVariable [name=" + name + ", linguisticValues=" + linguisticValues + ", min=" + min + ", max="
+                + max + "]";
+    }
+
+    
 }

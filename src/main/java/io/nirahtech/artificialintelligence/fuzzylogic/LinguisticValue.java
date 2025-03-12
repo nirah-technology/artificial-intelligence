@@ -78,4 +78,11 @@ public class LinguisticValue {
     public double computeMembershipValue(double crispValue) {
         return fuzzySet.computeMembershipValue(crispValue);
     }
+
+    @Override
+    public String toString() {
+        return "LinguisticValue [name=" + name + ", fuzzySet=" + fuzzySet + "]";
+    }
+
+    
 }
