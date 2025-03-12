@@ -7,6 +7,7 @@ import io.nirahtech.artificialintelligence.neuralnetwork.NeuralLayer;
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunction;
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
+import io.nirahtech.artificialintelligence.neuralnetwork.optimizers.Optimizer;
 
 /**
  * {@code MLPBuilder} est une classe permettant de construire une instance de
@@ -34,6 +35,12 @@ import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFun
  * @since 2025
  */
 public final class MLPBuilder {
+
+    /**
+     * Nombre de caractéristiques en entrée du réseau.
+     */
+    private int featuresSize = 1;
+
     /**
      * Nombre de neurones dans la couche d'entrée.
      */
@@ -53,13 +60,19 @@ public final class MLPBuilder {
      * Fonction d'activation utilisée dans toutes les couches du réseau.
      * Par défaut, il s'agit de la fonction sigmoïde.
      */
-    private ActivationFunction activationFunction = ActivationFunctions.SIGMOIDE.getFunction();
+    private ActivationFunction activationFunctionForInputLayer = null;
+    private List<ActivationFunction> activationFunctionForHiddenLayers = new ArrayList<>();
+    private ActivationFunction activationFunctionForOutputLayer = null;
+
+
 
     /**
      * Taux d'apprentissage utilisé pour la mise à jour des poids lors de l'entraînement.
      * Par défaut, il est fixé à 0.1.
      */
     private double learningRate = 0.1;
+
+    private Optimizer optimizer = null;
 
     /**
      * Constructeur par défaut du {@code MLPBuilder}.
@@ -76,7 +89,15 @@ public final class MLPBuilder {
      */
     public MLPBuilder inputLayerSize(final int size) {
         this.inputLayerSize = size;
+        if (this.featuresSize != size) {
+            this.featuresSize = size;
+        }
         return this;
+    }
+
+    public MLPBuilder inputLayerSize(final int size, final ActivationFunction function) {
+        this.activationFunctionForInputLayer = function;
+        return this.inputLayerSize(size);
     }
 
     /**
@@ -90,6 +111,11 @@ public final class MLPBuilder {
         return this;
     }
 
+    public MLPBuilder outputLayerSize(final int size, final ActivationFunction function) {
+        this.activationFunctionForOutputLayer = function;
+        return this.outputLayerSize(size);
+    }
+
     /**
      * Ajoute une couche cachée au réseau de neurones.
      *
@@ -98,19 +124,22 @@ public final class MLPBuilder {
      */
     public MLPBuilder addHiddenLayer(final int size) {
         this.hiddenLayersSizes.add(size);
+        this.activationFunctionForHiddenLayers.add(null);
         return this;
+    }
+
+    public MLPBuilder addHiddenLayer(final int size, ActivationFunction function) {
+        this.hiddenLayersSizes.add(size);
+        this.activationFunctionForHiddenLayers.add(function);
+        return this;
+    }
+
+    public MLPBuilder featuresSize(final int size) {
+        this.featuresSize = size;
+        return this.inputLayerSize(size);
     }
     
-    /**
-     * Définit la fonction d'activation utilisée dans toutes les couches du réseau.
-     *
-     * @param function Fonction d'activation à appliquer.
-     * @return {@code this} pour un chaînage fluide.
-     */
-    public MLPBuilder activationFunction(final ActivationFunction function) {
-        this.activationFunction = function;
-        return this;
-    }
+
     
     /**
      * Définit le taux d'apprentissage utilisé pour la mise à jour des poids.
@@ -124,25 +153,35 @@ public final class MLPBuilder {
     }
 
     /**
+     * Définit l'optimiseur utilisé pour l'entraînement du réseau.
+     * @param optimizer Optimiseur à utiliser.
+     * @return {@code this} pour un chaînage fluide.
+     */
+    public MLPBuilder optimizer(final Optimizer optimizer) {
+        this.optimizer = optimizer;
+        return this;
+    }
+
+    /**
      * Construit une instance de {@code FeedForwardMultiLayerPerceptronNeuralNetwork} avec les paramètres définis.
      *
      * @return Une nouvelle instance de {@code NeuralNetwork} représentant un MLP configuré.
      */
     public NeuralNetwork build() {
         // Création de la couche d'entrée
-        final NeuralLayer inputLayer = NeuralLayer.of(this.inputLayerSize, this.inputLayerSize, this.activationFunction);
+        final NeuralLayer inputLayer = NeuralLayer.of(this.featuresSize, this.inputLayerSize, this.activationFunctionForInputLayer);
         
         // Création des couches cachées
         final NeuralLayer[] hiddenLayers = new NeuralLayer[this.hiddenLayersSizes.size()];
         for (int i = 0; i < this.hiddenLayersSizes.size(); i++) {
             final int inputSize = (i == 0) ? this.inputLayerSize : this.hiddenLayersSizes.get(i - 1);
-            hiddenLayers[i] = NeuralLayer.of(inputSize, this.hiddenLayersSizes.get(i), this.activationFunction);
+            hiddenLayers[i] = NeuralLayer.of(inputSize, this.hiddenLayersSizes.get(i), this.activationFunctionForHiddenLayers.get(i));
         }
         
         // Création de la couche de sortie
         final int lastHiddenLayerSize = this.hiddenLayersSizes.isEmpty() ? this.inputLayerSize : this.hiddenLayersSizes.get(this.hiddenLayersSizes.size() - 1);
-        final NeuralLayer outputLayer = NeuralLayer.of(lastHiddenLayerSize, this.outputLayerSize, this.activationFunction);
+        final NeuralLayer outputLayer = NeuralLayer.of(lastHiddenLayerSize, this.outputLayerSize, this.activationFunctionForOutputLayer);
         
-        return new FeedForwardMultiLayerPerceptronNeuralNetwork(inputLayer, hiddenLayers, outputLayer, this.learningRate);
+        return new FeedForwardMultiLayerPerceptronNeuralNetwork(inputLayer, hiddenLayers, outputLayer, this.learningRate, this.optimizer);
     }
 }

@@ -4,7 +4,6 @@ import java.util.stream.IntStream;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetworkFactory;
-import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
 import io.nirahtech.artificialintelligence.neuralnetwork.mlp.MLPBuilder;
 import io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.MultiHeadAttention;
 
@@ -18,8 +17,7 @@ public class TransformerBlock {
         this.multiHeadAttention = new MultiHeadAttention(inputDim, outputDim, numHeads);
         MLPBuilder builder = NeuralNetworkFactory.multiLayerPerceptron()
                 .inputLayerSize(inputDim)
-                .outputLayerSize(outputDim)
-                .activationFunction(ActivationFunctions.RELU.getFunction());
+                .outputLayerSize(outputDim);
         for (int i = 0; i < totalHiddenLayers; i++) {
             builder.addHiddenLayer(inputDim * 6);
         }

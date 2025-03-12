@@ -4,6 +4,7 @@ import java.util.Objects;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.AbstractNeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralLayer;
+import io.nirahtech.artificialintelligence.neuralnetwork.optimizers.Optimizer;
 
 /**
  * Réseau de neurones à propagation avant (FeedForward) à plusieurs couches (Perceptron multicouche).
@@ -16,6 +17,9 @@ import io.nirahtech.artificialintelligence.neuralnetwork.NeuralLayer;
 public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends AbstractNeuralNetwork {
     private static final long serialVersionUID = 1L;
 
+    private final Optimizer optimizer;
+
+
     /**
      * Constructeur pour créer un réseau de neurones à propagation avant avec plusieurs couches cachées.
      * 
@@ -24,8 +28,12 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
      * @param outputLayer la couche de sortie du réseau de neurones.
      * @param learningRate le taux d'apprentissage pour l'optimisation des poids.
      */
-    public FeedForwardMultiLayerPerceptronNeuralNetwork(final NeuralLayer inputLayer, final NeuralLayer[] hiddenLayers, final NeuralLayer outputLayer, final double learningRate) {
+    public FeedForwardMultiLayerPerceptronNeuralNetwork(final NeuralLayer inputLayer, final NeuralLayer[] hiddenLayers, final NeuralLayer outputLayer, final double learningRate, final Optimizer optimizer) {
         super(inputLayer, hiddenLayers, outputLayer, learningRate);
+        this.optimizer = optimizer;
+        if (Objects.nonNull(this.optimizer)) {
+            this.optimizer.initialize(this.countWeights());
+        }
     }
 
     /**
@@ -36,6 +44,7 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
      * @param outputErrors les erreurs calculées à la sortie du réseau.
      * @return les erreurs calculées pour la couche d'entrée (ou pour la couche de sortie si aucune couche cachée).
      */
+    @Override
     public double[] backPropagate(double[] outputErrors) {
         // Calculer les deltas pour la couche de sortie
         this.outputLayer.calculerDeltas(outputErrors);
@@ -95,6 +104,53 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
         }
     }
 
+
+    @Override
+    public void train(double[][] inputs, double[][] expectedOutputs, int epochs) {
+        train(inputs, expectedOutputs, epochs, 0.001);
+    }
+
+    @Override
+    public void train(double[][] inputs, double[][] expectedOutputs, int epochs, double erreurCible) {
+        if (inputs.length != expectedOutputs.length) {
+            throw new IllegalArgumentException("Le nombre d'entrées doit correspondre au nombre de sorties attendues");
+        }
+
+        for (int epoch = 0; epoch < epochs; epoch++) {
+            double erreurTotale = 0.0;
+
+            // Mélanger les données pour éviter un biais
+            shuffleData(inputs, expectedOutputs);
+
+            for (int i = 0; i < inputs.length; i++) {
+                double[] outputs = this.evaluate(inputs[i]);
+                double[] errors = new double[outputs.length];
+
+                for (int j = 0; j < outputs.length; j++) {
+                    errors[j] = expectedOutputs[i][j] - outputs[j];
+                    erreurTotale += Math.pow(errors[j], 2);
+                }
+
+                this.backPropagate(errors);
+            }
+
+            erreurTotale = erreurTotale / (2 * inputs.length);
+
+            // Affichage de l'erreur toutes les 100 époques
+            if (epoch % 100 == 0) {
+                System.out.println("Époque " + epoch + ": Erreur = " + erreurTotale);
+            }
+
+            // Vérification si l'erreur cible est atteinte
+            if (erreurTotale <= erreurCible) {
+                System.out.println("Erreur cible atteinte à l'époque " + epoch + ": " + erreurTotale);
+                this.isTrained = true;
+                break;
+            }
+        }
+        this.isTrained = true;
+    }
+
     /**
      * Prédit la classe à laquelle appartient un échantillon donné en fonction de ses entrées.
      * 
@@ -143,4 +199,5 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
         
         return outputForLayer;
     }
+
 }

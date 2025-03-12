@@ -48,8 +48,7 @@ public final class TransformerLayer {
         this.ffNetwork = (FeedForwardMultiLayerPerceptronNeuralNetwork) NeuralNetworkFactory.multiLayerPerceptron()
                 .inputLayerSize(hiddenSize)
                 .outputLayerSize(hiddenSize)
-                .activationFunction(ActivationFunctions.RELU.getFunction())
-                .addHiddenLayer(hiddenSize * 4) // Increase size of hidden Layer
+                .addHiddenLayer(hiddenSize * 4, ActivationFunctions.RELU.getFunction()) // Increase size of hidden Layer
                 .build();
 
         Log.debug("TransformerLayer - Initializing weight matrices.");

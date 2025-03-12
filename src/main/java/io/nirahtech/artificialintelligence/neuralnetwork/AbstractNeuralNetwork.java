@@ -1,5 +1,10 @@
 package io.nirahtech.artificialintelligence.neuralnetwork;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -87,52 +92,6 @@ public abstract class AbstractNeuralNetwork implements NeuralNetwork {
     }
 
 
-    @Override
-    public void train(double[][] inputs, double[][] expectedOutputs, int epochs) {
-        train(inputs, expectedOutputs, epochs, 0.001);
-    }
-
-    @Override
-    public void train(double[][] inputs, double[][] expectedOutputs, int epochs, double erreurCible) {
-        if (inputs.length != expectedOutputs.length) {
-            throw new IllegalArgumentException("Le nombre d'entrées doit correspondre au nombre de sorties attendues");
-        }
-
-        for (int epoch = 0; epoch < epochs; epoch++) {
-            double erreurTotale = 0.0;
-
-            // Mélanger les données pour éviter un biais
-            shuffleData(inputs, expectedOutputs);
-
-            for (int i = 0; i < inputs.length; i++) {
-                double[] outputs = this.evaluate(inputs[i]);
-                double[] errors = new double[outputs.length];
-
-                for (int j = 0; j < outputs.length; j++) {
-                    errors[j] = expectedOutputs[i][j] - outputs[j];
-                    erreurTotale += Math.pow(errors[j], 2);
-                }
-
-                this.backPropagate(errors);
-            }
-
-            erreurTotale = erreurTotale / (2 * inputs.length);
-
-            // Affichage de l'erreur toutes les 100 époques
-            if (epoch % 100 == 0) {
-                System.out.println("Époque " + epoch + ": Erreur = " + erreurTotale);
-            }
-
-            // Vérification si l'erreur cible est atteinte
-            if (erreurTotale <= erreurCible) {
-                System.out.println("Erreur cible atteinte à l'époque " + epoch + ": " + erreurTotale);
-                this.isTrained = true;
-                break;
-            }
-        }
-        this.isTrained = true;
-    }
-
     /**
      * Mélange les données d'entrée et les sorties attendues de manière aléatoire.
      * 
@@ -196,5 +155,54 @@ public abstract class AbstractNeuralNetwork implements NeuralNetwork {
     @Override
     public double getLearningRate() {
         return this.learningRate;
+    }
+
+    @Override
+    public int countNeurones() {
+        int count = 0;
+        if (Objects.nonNull(this.inputLayer)) {
+            count += this.inputLayer.countNeurones();
+        }
+        if (Objects.nonNull(this.hiddenLayers)) {
+            for (NeuralLayer layer : this.hiddenLayers) {
+                count += layer.countNeurones();
+            }
+        }
+        if (Objects.nonNull(this.outputLayer)) {
+            count += this.outputLayer.countNeurones();
+        }
+        return count;
+    }
+
+    @Override
+    public int countWeights() {
+        int count = 0;
+        if (Objects.nonNull(this.inputLayer)) {
+            count += this.inputLayer.countWeights();
+        }
+        if (Objects.nonNull(this.hiddenLayers)) {
+            for (NeuralLayer layer : this.hiddenLayers) {
+                count += layer.countWeights();
+            }
+        }
+        if (Objects.nonNull(this.outputLayer)) {
+            count += this.outputLayer.countWeights();
+        }
+        return count;
+    }
+
+    @Override
+    public final Collection<NeuralLayer> getLayers() {
+        final List<NeuralLayer> layers = new ArrayList<>();
+        if (Objects.nonNull(this.inputLayer)) {
+            layers.add(this.inputLayer);
+        }
+        if (Objects.nonNull(this.hiddenLayers)) {
+            layers.addAll(Arrays.asList(this.hiddenLayers));
+        }
+        if (Objects.nonNull(this.outputLayer)) {
+            layers.add(this.outputLayer);
+        }
+        return Collections.unmodifiableCollection(layers);
     }
 }

@@ -5,11 +5,11 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+import io.nirahtech.artificialintelligence.neuralnetwork.optimizers.AdamOptimizer;
 import io.nirahtech.artificialintelligence.neuralnetwork.transformers.Matrix;
 import io.nirahtech.artificialintelligence.neuralnetwork.transformers.Tokenizer;
 import io.nirahtech.artificialintelligence.neuralnetwork.transformers.Transformer;
 import io.nirahtech.artificialintelligence.neuralnetwork.transformers.bert.Masking.MaskedToken;
-import io.nirahtech.artificialintelligence.neuralnetwork.transformers.optimizers.AdamOptimizer;
 import io.nirahtech.artificialintelligence.utils.Log;
 
 public class BidirectionalEncoderRepresentationsTransformer implements Transformer {

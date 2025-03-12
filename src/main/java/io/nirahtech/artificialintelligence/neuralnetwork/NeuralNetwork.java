@@ -1,6 +1,7 @@
 package io.nirahtech.artificialintelligence.neuralnetwork;
 
 import java.io.Serializable;
+import java.util.Collection;
 
 /**
  * Représente un réseau de neurones dans le cadre d'un modèle d'apprentissage supervisé.
@@ -100,4 +101,22 @@ public interface NeuralNetwork extends Trainer, Serializable {
      * @see NeuralLayer#clear()
      */
     void clear();
+
+    /**
+     * Retourne le nombre total de neurones dans le réseau de neurones.
+     * Cette méthode est utile pour obtenir une vue d'ensemble du réseau, notamment pour
+     * des tâches de configuration ou de débogage.
+     * @return Le nombre total de neurones dans le réseau.
+     */
+    int countNeurones();
+
+    /**
+     * Retourne le nombre total de poids dans le réseau de neurones.
+     * Cette méthode est utile pour obtenir une vue d'ensemble du réseau, notamment pour
+     * des tâches de configuration ou de débogage.
+     * @return Le nombre total de poids dans le réseau.
+     */
+    int countWeights();
+
+    Collection<NeuralLayer> getLayers();
 }

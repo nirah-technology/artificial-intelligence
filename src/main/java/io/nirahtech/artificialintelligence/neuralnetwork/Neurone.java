@@ -1,9 +1,12 @@
 package io.nirahtech.artificialintelligence.neuralnetwork;
 
 import java.io.Serializable;
+import java.util.Objects;
+import java.util.Optional;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunction;
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
+import io.nirahtech.artificialintelligence.utils.Log;
 
 public final class Neurone implements Serializable {
     private final int inputSize;
@@ -29,8 +32,8 @@ public final class Neurone implements Serializable {
         this(inputSize, ActivationFunctions.SIGMOIDE.getFunction());
     }
 
-    public ActivationFunction getActivationFunction() {
-        return activationFunction;
+    public Optional<ActivationFunction> getActivationFunction() {
+        return Optional.ofNullable(activationFunction);
     }
 
     public double[] getWeights() {
@@ -66,8 +69,12 @@ public final class Neurone implements Serializable {
     }
 
     public double activate(final double[] inputs) {
+        Objects.requireNonNull(inputs);
         if (inputs.length != this.inputSize) {
-            throw new IllegalArgumentException("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone");
+            Log.severe("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone." + this.inputSize);
+            Log.severe("Nombre d'entrées du neuronne: " + this.inputSize);
+            Log.severe("Taille de la donnée d'entrée: " + inputs.length);
+            throw new IllegalArgumentException("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone.");
         }
         
         // Sauvegarde des entrées pour l'apprentissage
@@ -80,14 +87,25 @@ public final class Neurone implements Serializable {
         }
         
         this.lastSum = sum;
-        this.output = this.activationFunction.apply(sum);
+        if (Objects.nonNull(this.activationFunction))  {
+            this.output = this.activationFunction.apply(sum);
+        } else {
+            this.output = sum;
+        }
         
         return this.output;
     }
     
     public void calculerDelta(double erreur) {
-        this.delta = erreur * this.activationFunction.derivate(this.lastSum);
+        if (Objects.nonNull(this.activationFunction)) {
+            // Si la fonction d'activation est présente, on utilise sa dérivée
+            this.delta = erreur * this.activationFunction.derivate(this.lastSum);
+        } else {
+            // Si pas de fonction d'activation, pas de non-linéarité, donc delta = erreur
+            this.delta = erreur;
+        }
     }
+    
     
     public void adjustWeights(double tauxApprentissage) {
         // Ajuster le biais (weights[0])

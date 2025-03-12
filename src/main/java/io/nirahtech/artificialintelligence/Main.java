@@ -2,19 +2,75 @@ package io.nirahtech.artificialintelligence;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetworkFactory;
+import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
 import io.nirahtech.artificialintelligence.neuralnetwork.mlp.FeedForwardMultiLayerPerceptronNeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.mlp.MLPBuilder;
 import io.nirahtech.artificialintelligence.utils.Log;
 
 public class Main {
+
+    private static double[][] generateHouses(int size) {
+        double[][] data = new double[size][];
+        // Génération des données
+        for (int i = 0; i < size; i++) {
+            double surface = Math.random() * (250 - 50) + 50;  // Surface entre 50 et 250 m²
+            int chambres = (int)(Math.random() * (7 - 1)) + 1;  // Nombre de chambres entre 1 et 6
+            int sallesDeBain = (int)(Math.random() * (4 - 1)) + 1;  // Nombre de salles de bain entre 1 et 3
+            int age = (int)(Math.random() * (100 - 1)) + 1;  // Âge de la maison entre 1 et 100 ans
+            double proximiteTransports = Math.random() * 10;  // Distance aux transports (en km)
+            double criminalite = Math.random() * 10;  // Taux de criminalité (0 à 10)
+            double proximiteEcoles = Math.random() * 5;  // Distance aux écoles (en km)
+            double proximiteCommerces = Math.random() * 5;  // Distance aux commerces (en km)
+            double revenuQuartier = Math.random() * (5000 - 1000) + 1000;  // Revenu moyen dans le quartier
+
+            data[i] = new double[] {surface, chambres, sallesDeBain, age, proximiteTransports, criminalite,
+                                    proximiteEcoles, proximiteCommerces, revenuQuartier};
+            // Affichage des données sous le format {x1, x2, ..., xn, y}
+        }
+        return data;
+    }
+
+    private static double[][] generatePrices(double[][] houses) {
+        double[][] data = new double[houses.length][2];
+        for (int j = 0; j < data.length; j++) {
+            double[] house = houses[j];
+            double surface = house[0];  // Surface entre 50 et 250 m²
+            double chambres = house[1];  // Nombre de chambres entre 1 et 6
+            double sallesDeBain = house[2];  // Nombre de salles de bain entre 1 et 3
+            double age = house[3];  // Âge de la maison entre 1 et 100 ans
+            double proximiteTransports = house[4];  // Distance aux transports (en km)
+            double criminalite = house[5];  // Taux de criminalité (0 à 10)
+            double proximiteEcoles = house[6];  // Distance aux écoles (en km)
+            double proximiteCommerces = house[7];  // Distance aux commerces (en km)
+            double revenuQuartier = house[8];  // Revenu moyen dans le quartier
+
+            double prix = 1000 * surface + 5000 * chambres + 3000 * sallesDeBain - 200 * age
+                        - 1000 * proximiteTransports - 1500 * criminalite - 2000 * proximiteEcoles
+                        - 1000 * proximiteCommerces + 50 * revenuQuartier;
+            prix += Math.random() * 40000 - 20000;  // Bruit aléatoire entre -20000 et 20000
+            data[j] = new double[] {prix};
+        }
+        return data;
+    }
+
     public static void main(String[] args) {
         Log.info("Starting the Main application.");
         // Exemple: réseau pour le problème XOR (2 entrées, 1 couche cachée de 2 neurones, 1 sortie)
         MLPBuilder builder = NeuralNetworkFactory.multiLayerPerceptron();
+
         builder.inputLayerSize(2);
-        builder.addHiddenLayer(6);
-        builder.outputLayerSize(1);
+        builder.addHiddenLayer(6, ActivationFunctions.RELU.getFunction());
+        builder.outputLayerSize(1, ActivationFunctions.SIGMOIDE.getFunction());
+        
+        // builder.featuresSize(9);
+        // builder.inputLayerSize(9);
+        // builder.addHiddenLayer(18);
+        // builder.addHiddenLayer(12);         // Deuxième couche cachée (12 neurones)
+        // builder.addHiddenLayer(8);          // Troisième couche cachée (8 neurones)
+        // builder.outputLayerSize(1);
+
         builder.learningRate(0.1);
+        // builder.learningRate(0.01);
         
         NeuralNetwork reseau = builder.build();
         
@@ -25,6 +81,8 @@ public class Main {
             {1, 0},
             {1, 1}
         };
+
+        // donnees = generateHouses(500);
         
         double[][] sortiesAttendues = {
             {1},
@@ -32,6 +90,7 @@ public class Main {
             {0},
             {1}
         };
+        // sortiesAttendues = generatePrices(donnees);
         
         // Entraîner le réseau
         reseau.train(donnees, sortiesAttendues, 100_000, 0.001);

@@ -2,6 +2,7 @@ package io.nirahtech.artificialintelligence.neuralnetwork;
 
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.Optional;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunction;
 
@@ -76,7 +77,6 @@ public class NeuralLayer implements Serializable {
      */
     public NeuralLayer(final int inputSizePerNeurone, final int totalNeuronesInLayer,
             final ActivationFunction function) {
-        Objects.requireNonNull(function, "La fonction d'activation ne peut pas être nulle.");
         this.inputSizePerNeurone = inputSizePerNeurone;
         this.totalNeuronesInLayer = totalNeuronesInLayer;
         this.activationFunction = function;
@@ -133,8 +133,8 @@ public class NeuralLayer implements Serializable {
      *
      * @return La fonction d'activation de cette couche.
      */
-    public ActivationFunction getActivationFunction() {
-        return activationFunction;
+    public Optional<ActivationFunction> getActivationFunction() {
+        return Optional.ofNullable(this.activationFunction);
     }
 
     /**
@@ -150,6 +150,8 @@ public class NeuralLayer implements Serializable {
         }
         return outputs;
     }
+    
+    
 
     /**
      * Calcule les deltas pour chaque neurone de la couche en fonction des erreurs
@@ -162,7 +164,8 @@ public class NeuralLayer implements Serializable {
      */
     public void calculerDeltas(double[] erreurs) {
         for (int i = 0; i < this.neurones.length; i++) {
-            this.neurones[i].calculerDelta(erreurs[i]);
+            final Neurone neurone = this.neurones[i];
+            neurone.calculerDelta(erreurs[i]);
         }
     }
 
@@ -198,6 +201,34 @@ public class NeuralLayer implements Serializable {
         for (Neurone neurone : neurones) {
             neurone.clear();
         }
+    }
+
+    /**
+     * Compte le nombre de neurones dans la couche.
+     * 
+     * @return Le nombre de neurones dans la couche.
+     */
+    public int countNeurones() {
+        return this.neurones.length;
+    }
+
+    public int countWeights() {
+        int totalWeights = 0;
+        for (Neurone neurone : this.neurones) {
+            totalWeights += neurone.getWeights().length;
+        }
+        return totalWeights;
+    }
+
+    public double[] getWeights() {
+        double[] weights = new double[this.countWeights()];
+        int index = 0;
+        for (Neurone neurone : this.neurones) {
+            for (double weight : neurone.getWeights()) {
+                weights[index++] = weight;
+            }
+        }
+        return weights;
     }
 
     /**

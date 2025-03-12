@@ -1,6 +1,6 @@
 package io.nirahtech.artificialintelligence.neuralnetwork.transformers;
 
-import io.nirahtech.artificialintelligence.neuralnetwork.transformers.optimizers.AdamOptimizer;
+import io.nirahtech.artificialintelligence.neuralnetwork.optimizers.AdamOptimizer;
 
 public final class FineTuning {
 
