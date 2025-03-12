@@ -139,8 +139,6 @@ public final class MLPBuilder {
         return this.inputLayerSize(size);
     }
     
-
-    
     /**
      * Définit le taux d'apprentissage utilisé pour la mise à jour des poids.
      *

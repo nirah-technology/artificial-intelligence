@@ -192,7 +192,27 @@ public abstract class AbstractNeuralNetwork implements NeuralNetwork {
     }
 
     @Override
-    public final Collection<NeuralLayer> getLayers() {
+    public double[] getWeights() {
+        // Extraire les poids de chaque couche du réseau
+        List<Double> weightsList = new ArrayList<>();
+
+        // Extraire les poids de la couche d'entrée
+        for (NeuralLayer layer : this.hiddenLayers) {
+            for (int i = 0; i < layer.getWeights().length; i++) {
+                weightsList.add(layer.getWeights()[i]);
+            }
+        }
+
+        for (int i = 0; i < this.outputLayer.getWeights().length; i++) {
+            weightsList.add(this.outputLayer.getWeights()[i]);
+        }
+
+        // Convertir la liste de poids en tableau
+        return weightsList.stream().mapToDouble(Double::doubleValue).toArray();
+    }
+
+    @Override
+    public final Collection<NeuralLayer> getAllLayers() {
         final List<NeuralLayer> layers = new ArrayList<>();
         if (Objects.nonNull(this.inputLayer)) {
             layers.add(this.inputLayer);
@@ -204,5 +224,19 @@ public abstract class AbstractNeuralNetwork implements NeuralNetwork {
             layers.add(this.outputLayer);
         }
         return Collections.unmodifiableCollection(layers);
+    }
+
+    @Override
+    public NeuralLayer getInputLayer() {
+        return this.inputLayer;
+    }
+
+    @Override
+    public NeuralLayer getOutputLayer() {
+        return this.outputLayer;
+    }
+    @Override
+    public Collection<NeuralLayer> getHiddenLayers() {
+        return this.hiddenLayers == null ? Collections.emptyList() : Arrays.asList(this.hiddenLayers);
     }
 }

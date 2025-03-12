@@ -132,6 +132,10 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
                 }
 
                 this.backPropagate(errors);
+
+                if (this.optimizer != null) {
+                    
+                }
             }
 
             erreurTotale = erreurTotale / (2 * inputs.length);
@@ -150,6 +154,8 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
         }
         this.isTrained = true;
     }
+
+    
 
     /**
      * Prédit la classe à laquelle appartient un échantillon donné en fonction de ses entrées.

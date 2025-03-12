@@ -118,5 +118,9 @@ public interface NeuralNetwork extends Trainer, Serializable {
      */
     int countWeights();
 
-    Collection<NeuralLayer> getLayers();
+    NeuralLayer getInputLayer();
+    Collection<NeuralLayer> getHiddenLayers();
+    NeuralLayer getOutputLayer();
+    Collection<NeuralLayer> getAllLayers();
+    double[] getWeights();
 }
