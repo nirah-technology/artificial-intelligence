@@ -1,6 +1,6 @@
-package triSelectif;
+package io.nirahtech.artificialintelligence.multiagents.triSelectif;
 
-import bancPoissons.Objet;
+import io.nirahtech.artificialintelligence.multiagents.bancPoissons.Objet;
 
 // Déchats dans l'environnement
 public class Dechet extends Objet {

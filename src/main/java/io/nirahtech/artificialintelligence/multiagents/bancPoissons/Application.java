@@ -1,4 +1,4 @@
-package bancPoissons;
+package io.nirahtech.artificialintelligence.multiagents.bancPoissons;
 
 import javax.swing.JFrame;
 

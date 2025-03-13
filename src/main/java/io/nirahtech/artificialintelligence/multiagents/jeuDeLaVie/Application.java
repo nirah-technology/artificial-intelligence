@@ -1,4 +1,4 @@
-package jeuDeLaVie;
+package io.nirahtech.artificialintelligence.multiagents.jeuDeLaVie;
 
 import javax.swing.JFrame;
 

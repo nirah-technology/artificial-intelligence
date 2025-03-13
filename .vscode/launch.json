@@ -6,6 +6,27 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Application",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.multiagents.triSelectif.Application",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "Application",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.multiagents.jeuDeLaVie.Application",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "Application",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.multiagents.bancPoissons.Application",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
             "name": "FuzzyLogicSampleProgram",
             "request": "launch",
             "mainClass": "io.nirahtech.artificialintelligence.FuzzyLogicSampleProgram",

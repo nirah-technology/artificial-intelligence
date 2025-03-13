@@ -1,8 +1,9 @@
-package triSelectif;
+package io.nirahtech.artificialintelligence.multiagents.triSelectif;
 
-import bancPoissons.Objet;
 import java.util.ArrayList;
 import java.util.Collections;
+
+import io.nirahtech.artificialintelligence.multiagents.bancPoissons.Objet;
 
 // Agent qui va trier les déchets
 public class AgentTri extends Objet {

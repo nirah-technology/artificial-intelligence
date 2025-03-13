@@ -1,4 +1,4 @@
-package bancPoissons;
+package io.nirahtech.artificialintelligence.multiagents.bancPoissons;
 
 // Une zone à éviter pour les poissons. Celle-ci disparait automatiquement au bout d'un moment
 public class ZoneAEviter extends Objet {

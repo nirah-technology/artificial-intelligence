@@ -1,4 +1,4 @@
-package triSelectif;
+package io.nirahtech.artificialintelligence.multiagents.triSelectif;
 
 import javax.swing.JFrame;
 

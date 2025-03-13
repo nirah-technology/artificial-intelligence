@@ -1,4 +1,4 @@
-package jeuDeLaVie;
+package io.nirahtech.artificialintelligence.multiagents.jeuDeLaVie;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -8,6 +8,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Timer;
 import java.util.TimerTask;
+
 import javax.swing.JPanel;
 
 // Panel principal gérant le jeu de la vie (sa création + son lancement + mises à jour)
@@ -32,7 +33,7 @@ public class JeuDeLaVieJPanel extends JPanel implements PropertyChangeListener, 
                 grille.MiseAJour(true);
             }
         };
-        timer.scheduleAtFixedRate(tache, 0, 500);
+        timer.scheduleAtFixedRate(tache, 0, 50);
         enCours = true;
     }
     
@@ -78,7 +79,7 @@ public class JeuDeLaVieJPanel extends JPanel implements PropertyChangeListener, 
                         grille.MiseAJour(true);
                     }
                 };
-                timer.scheduleAtFixedRate(tache, 0, 500);
+                timer.scheduleAtFixedRate(tache, 0, 100);
             }
             enCours = !enCours;
         }

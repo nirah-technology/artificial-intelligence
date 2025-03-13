@@ -1,6 +1,5 @@
-package bancPoissons;
+package io.nirahtech.artificialintelligence.multiagents.bancPoissons;
 
-import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseEvent;
@@ -9,6 +8,8 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Timer;
 import java.util.TimerTask;
+
+import javax.swing.JPanel;
 
 // L'affichage de notre simulation
 public class OceanJPanel extends JPanel implements MouseListener, PropertyChangeListener {

@@ -1,4 +1,4 @@
-package bancPoissons;
+package io.nirahtech.artificialintelligence.multiagents.bancPoissons;
 
 // Objet dans le monde (obstacle ou poisson)
 public class Objet {

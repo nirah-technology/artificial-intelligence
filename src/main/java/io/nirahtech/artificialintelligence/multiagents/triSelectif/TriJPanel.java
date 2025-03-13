@@ -1,4 +1,4 @@
-package triSelectif;
+package io.nirahtech.artificialintelligence.multiagents.triSelectif;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -8,6 +8,7 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.Timer;
 import java.util.TimerTask;
+
 import javax.swing.JPanel;
 
 // Panel contenant la simulation de tri sélectif
