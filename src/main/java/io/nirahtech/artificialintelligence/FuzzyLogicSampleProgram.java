@@ -1,12 +1,17 @@
-package io.nirahtech.artificialintelligence.fuzzylogic;
+package io.nirahtech.artificialintelligence;
 
 import java.io.FileInputStream;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
+import io.nirahtech.artificialintelligence.fuzzylogic.FuzzyLogicSystem;
+import io.nirahtech.artificialintelligence.fuzzylogic.LeftTrapeziusFuzzySet;
+import io.nirahtech.artificialintelligence.fuzzylogic.RightTrapeziusFuzzySet;
+import io.nirahtech.artificialintelligence.fuzzylogic.TrapeziusFuzzySet;
 
-public class SampleProgram {
-    private static final Logger LOGGER = Logger.getLogger(SampleProgram.class.getName());
+
+public class FuzzyLogicSampleProgram {
+    private static final Logger LOGGER = Logger.getLogger(FuzzyLogicSampleProgram.class.getName());
 
     private static final String DISTANCE = "distance";
     private static final String LOW = "low";

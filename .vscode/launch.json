@@ -6,6 +6,20 @@
     "configurations": [
         {
             "type": "java",
+            "name": "FuzzyLogicSampleProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.FuzzyLogicSampleProgram",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "ExpertSystemSampleProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.ExpertSystemSampleProgram",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
             "name": "SampleProgram",
             "request": "launch",
             "mainClass": "io.nirahtech.artificialintelligence.expertsystem.SampleProgram",

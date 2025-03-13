@@ -1,4 +1,4 @@
-package io.nirahtech.artificialintelligence.expertsystem;
+package io.nirahtech.artificialintelligence;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -7,12 +7,15 @@ import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 
+import io.nirahtech.artificialintelligence.expertsystem.ExpertSystem;
+import io.nirahtech.artificialintelligence.expertsystem.Rule;
+import io.nirahtech.artificialintelligence.expertsystem.UserInterface;
 import io.nirahtech.artificialintelligence.expertsystem.facts.Fact;
 
-public class SampleProgram implements UserInterface {
+public class ExpertSystemSampleProgram implements UserInterface {
 
     public static void main(String[] args) {
-        SampleProgram app = new SampleProgram();
+        ExpertSystemSampleProgram app = new ExpertSystemSampleProgram();
         app.Run();
     }
 
