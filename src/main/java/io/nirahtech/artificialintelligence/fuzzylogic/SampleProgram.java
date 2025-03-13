@@ -1,13 +1,8 @@
-package io.nirahtech.artificialintelligence;
+package io.nirahtech.artificialintelligence.fuzzylogic;
 
 import java.io.FileInputStream;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
-
-import io.nirahtech.artificialintelligence.fuzzylogic.FuzzyLogicSystem;
-import io.nirahtech.artificialintelligence.fuzzylogic.LeftTrapeziusFuzzySet;
-import io.nirahtech.artificialintelligence.fuzzylogic.RightTrapeziusFuzzySet;
-import io.nirahtech.artificialintelligence.fuzzylogic.TrapeziusFuzzySet;
 
 
 public class SampleProgram {

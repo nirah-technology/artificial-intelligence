@@ -8,6 +8,13 @@
             "type": "java",
             "name": "SampleProgram",
             "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.expertsystem.SampleProgram",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "SampleProgram",
+            "request": "launch",
             "mainClass": "io.nirahtech.artificialintelligence.SampleProgram",
             "projectName": "artificialintelligence"
         },
