@@ -2,167 +2,61 @@ package io.nirahtech.artificialintelligence.fuzzylogic;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-
-import io.nirahtech.artificialintelligence.utils.Log;
 
 /**
- * La classe <code>LinguisticVariable</code> représente une variable linguistique utilisée dans un système flou. 
- * Une variable linguistique est une variable dont les valeurs possibles sont des valeurs linguistiques, 
- * associées à des ensembles flous, représentant des concepts flous (par exemple : "température", "vitesse", etc.).
- * <p>
- * Une variable linguistique est définie par un nom et une plage de valeurs, et elle contient une liste de valeurs 
- * linguistiques qui sont associées à des ensembles flous décrivant les concepts auxquels elles se réfèrent.
- * </p>
+ * Représente une variable linguistique.
  * 
- * @author [Votre Nom]
- * @version 1.0
- * @since 2025-03-12
+ * Une variable linguistique est un concept utilisé dans les systèmes de logique floue pour modéliser une caractéristique
+ * ou un paramètre qui peut prendre différentes valeurs linguistiques. Chaque valeur linguistique est associée à un nom
+ * et à un ensemble flou, qui définit les degrés d'appartenance aux différentes catégories.
+ * 
+ * Par exemple, une variable linguistique pourrait être "Température" qui peut avoir des valeurs linguistiques comme
+ * "Basse", "Moyenne" et "Haute", chacune avec un ensemble flou qui décrit les degrés d'appartenance pour différentes
+ * températures.
+ * 
+ * @see LinguisticValue
+ * @see FuzzySet
  */
-public class LinguisticVariable {
-    private final String name;
-    private final List<LinguisticValue> linguisticValues;
-    private final double min;
-    private final double max;
-
-    /**
-     * Crée une nouvelle variable linguistique avec un nom et une plage de valeurs.
-     * <p>
-     * Ce constructeur permet de définir le nom de la variable ainsi que ses bornes minimale et maximale,
-     * représentant la plage de valeurs possibles pour cette variable.
-     * </p>
-     * 
-     * @param name Le nom de la variable linguistique (par exemple, "température").
-     * @param min La valeur minimale de la plage.
-     * @param max La valeur maximale de la plage.
-     * @throws IllegalArgumentException si <code>min</code> est supérieur à <code>max</code>.
-     */
-    public LinguisticVariable(String name, double min, double max) {
-        if (min > max) {
-            throw new IllegalArgumentException("La valeur minimale ne peut pas être supérieure à la valeur maximale.");
-        }
-        this.name = name;
-        this.min = min;
-        this.max = max;
-        this.linguisticValues = new ArrayList<>();
-    }
-
-    /**
-     * Récupère le nom de la variable linguistique.
-     * <p>
-     * Cette méthode permet d'obtenir le nom de la variable linguistique, qui représente généralement un concept 
-     * mesuré ou observé, tel que "température", "vitesse", etc.
-     * </p>
-     * 
-     * @return Le nom de la variable linguistique.
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Récupère la valeur minimale de la plage de la variable linguistique.
-     * <p>
-     * Cette méthode permet d'obtenir la valeur minimale de la plage de valeurs possibles pour cette variable linguistique.
-     * </p>
-     * 
-     * @return La valeur minimale de la plage.
-     */
-    public double getMin() {
-        return min;
-    }
-
-    /**
-     * Récupère la valeur maximale de la plage de la variable linguistique.
-     * <p>
-     * Cette méthode permet d'obtenir la valeur maximale de la plage de valeurs possibles pour cette variable linguistique.
-     * </p>
-     * 
-     * @return La valeur maximale de la plage.
-     */
-    public double getMax() {
-        return max;
-    }
-
-    /**
-     * Ajoute une nouvelle valeur linguistique à la variable linguistique.
-     * <p>
-     * Cette méthode permet d'ajouter une nouvelle valeur linguistique à la liste des valeurs linguistiques associées 
-     * à cette variable. Chaque valeur linguistique est constituée d'un nom et d'un ensemble flou.
-     * </p>
-     * 
-     * @param name Le nom de la nouvelle valeur linguistique.
-     * @param fuzzySet L'ensemble flou associé à la nouvelle valeur linguistique.
-     * @throws IllegalArgumentException si le nom ou l'ensemble flou est null.
-     */
-    public void add(String name, FuzzySet fuzzySet) {
-        if (name == null || fuzzySet == null) {
-            throw new IllegalArgumentException("Le nom et l'ensemble flou ne peuvent pas être null.");
-        }
-        linguisticValues.add(new LinguisticValue(name, fuzzySet));
-    }
+public record LinguisticVariable(String name, double minValue, double maxValue, List<LinguisticValue> values) {
 
     /**
      * Ajoute une valeur linguistique à la variable linguistique.
-     * <p>
-     * Cette méthode permet d'ajouter directement une valeur linguistique à la liste des valeurs linguistiques 
-     * associées à cette variable.
-     * </p>
      * 
-     * @param linguisticValue La valeur linguistique à ajouter.
-     * @throws IllegalArgumentException si la valeur linguistique est null.
+     * @param variable La valeur linguistique à ajouter.
      */
-    public void add(LinguisticValue linguisticValue) {
-        if (linguisticValue == null) {
-            throw new IllegalArgumentException("La valeur linguistique ne peut pas être null.");
-        }
-        linguisticValues.add(linguisticValue);
+    public void addLinguisticValue(LinguisticValue variable) {
+        values.add(variable);
     }
 
     /**
-     * Récupère la liste de toutes les valeurs linguistiques associées à la variable linguistique.
-     * <p>
-     * Cette méthode permet d'obtenir la liste de toutes les valeurs linguistiques définies pour cette variable 
-     * linguistique.
-     * </p>
+     * Ajoute une valeur linguistique à la variable linguistique en spécifiant un nom et un ensemble flou.
      * 
-     * @return La liste des valeurs linguistiques associées à la variable linguistique.
+     * @param name Le nom de la valeur linguistique à ajouter (par exemple, "Haute température").
+     * @param set L'ensemble flou qui définit les degrés d'appartenance de cette valeur linguistique.
      */
-    public List<LinguisticValue> getLinguisticValues() {
-        return linguisticValues;
+    public void addLinguisticValue(String name, FuzzySet set) {
+        values.add(new LinguisticValue(name, set));
     }
 
     /**
-     * Efface toutes les valeurs linguistiques associées à la variable linguistique.
-     * <p>
-     * Cette méthode permet de vider la liste des valeurs linguistiques de la variable, permettant ainsi de réinitialiser 
-     * la variable linguistique.
-     * </p>
+     * Efface toutes les valeurs linguistiques associées à cette variable.
      */
-    public void clear() {
-        linguisticValues.clear();
+    public void clearValues() {
+        values.clear();
     }
 
     /**
      * Recherche une valeur linguistique par son nom.
-     * <p>
-     * Cette méthode permet de rechercher une valeur linguistique spécifique par son nom dans la liste des valeurs linguistiques. 
-     * Si la valeur linguistique est trouvée, elle est retournée, sinon une valeur vide est renvoyée.
-     * </p>
      * 
      * @param name Le nom de la valeur linguistique à rechercher.
-     * @return Un <code>Optional</code> contenant la valeur linguistique si elle est trouvée, sinon une valeur vide.
+     * @return La valeur linguistique correspondante si elle est trouvée, sinon `null`.
      */
-    public Optional<LinguisticValue> findLinguisticValue(String name) {
-        Log.info("Nom à rechercher : " + name);
-        return linguisticValues.stream().filter(value -> value.getName().equalsIgnoreCase(name)).findFirst();
+    public LinguisticValue findValueByName(String name) {
+        for (LinguisticValue variable : values) {
+            if (variable.name().equalsIgnoreCase(name)) {
+                return variable;
+            }
+        }
+        return null;
     }
-
-    @Override
-    public String toString() {
-        return "LinguisticVariable [name=" + name + ", linguisticValues=" + linguisticValues + ", min=" + min + ", max="
-                + max + "]";
-    }
-
-    
 }

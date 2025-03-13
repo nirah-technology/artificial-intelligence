@@ -1,0 +1,52 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "SampleProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.SampleProgram",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "SampleProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.fuzzylogic.v1.SampleProgram",
+            "projectName": "artificialintelligence"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}",
+            "args": "-Djava.util.logging.config.file=src/main/resources/logging.properties"
+        },
+        {
+            "type": "java",
+            "name": "MlpProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.MlpProgram",
+            "projectName": "artificialintelligence",
+            "args": "-Djava.util.logging.config.file=src/main/resources/logging.properties"
+        },
+        {
+            "type": "java",
+            "name": "SampleProgram",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.fuzzylogic.SampleProgram",
+            "projectName": "artificialintelligence",
+            "args": "-Djava.util.logging.config.file=src/main/resources/logging.properties"
+        },
+        {
+            "type": "java",
+            "name": "TFIDF",
+            "request": "launch",
+            "mainClass": "io.nirahtech.artificialintelligence.tfidf.TFIDF",
+            "projectName": "artificialintelligence"
+        }
+    ]
+}

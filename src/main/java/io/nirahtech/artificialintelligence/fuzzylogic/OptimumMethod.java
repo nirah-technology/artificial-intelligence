@@ -5,11 +5,11 @@ package io.nirahtech.artificialintelligence.fuzzylogic;
  * dans le cadre de l'évaluation d'un système flou.
  * <p>
  * Cette énumération offre deux méthodes pour déterminer l'optimum :
- * - <code>MIN</code> : La méthode qui sélectionne la valeur minimale comme optimum.
- * - <code>MAX</code> : La méthode qui sélectionne la valeur maximale comme optimum.
+ * - <code>MIN</code> : La méthode qui sélectionne la value minimale comme optimum.
+ * - <code>MAX</code> : La méthode qui sélectionne la value maximale comme optimum.
  * </p>
  * 
- * Ces méthodes sont couramment utilisées dans les systèmes flous pour combiner des valeurs
+ * Ces méthodes sont couramment utilisées dans les systèmes flous pour combiner des values
  * ou effectuer des calculs d'agrégation en fonction des règles définies dans le système.
  * 
  * @author Nicolas
@@ -18,16 +18,16 @@ package io.nirahtech.artificialintelligence.fuzzylogic;
  */
 public enum OptimumMethod {
     /**
-     * Méthode qui sélectionne la valeur minimale comme optimum.
+     * Méthode qui sélectionne la value minimale comme optimum.
      * Cette méthode est souvent utilisée dans des contextes où l'on souhaite obtenir
-     * le minimum de toutes les valeurs prises en compte dans un système flou.
+     * le minimum de toutes les values prises en compte dans un système flou.
      */
     MIN,
 
     /**
-     * Méthode qui sélectionne la valeur maximale comme optimum.
+     * Méthode qui sélectionne la value maximale comme optimum.
      * Cette méthode est souvent utilisée dans des contextes où l'on souhaite obtenir
-     * le maximum de toutes les valeurs prises en compte dans un système flou.
+     * le maximum de toutes les values prises en compte dans un système flou.
      */
     MAX;
 }

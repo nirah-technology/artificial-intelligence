@@ -18276,8 +18276,8 @@ regissant
 regisseur
 registre
 registres
-regle
-regle
+rule
+rule
 reglee
 reglement
 reglementaire
@@ -18286,8 +18286,8 @@ reglementation
 reglementations
 reglements
 regler
-regles
-regles
+rules
+rules
 reglo
 regnait
 regnant

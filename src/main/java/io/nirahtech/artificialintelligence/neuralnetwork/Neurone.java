@@ -3,12 +3,14 @@ package io.nirahtech.artificialintelligence.neuralnetwork;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunction;
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
-import io.nirahtech.artificialintelligence.utils.Log;
 
 public final class Neurone implements Serializable {
+    private static final Logger LOGGER = Logger.getLogger(Neurone.class.getName());
+    
     private final int inputSize;
     private final double[] weights;
     private final ActivationFunction activationFunction;
@@ -71,9 +73,9 @@ public final class Neurone implements Serializable {
     public double activate(final double[] inputs) {
         Objects.requireNonNull(inputs);
         if (inputs.length != this.inputSize) {
-            Log.severe("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone." + this.inputSize);
-            Log.severe("Nombre d'entrées du neuronne: " + this.inputSize);
-            Log.severe("Taille de la donnée d'entrée: " + inputs.length);
+            LOGGER.severe("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone." + this.inputSize);
+            LOGGER.severe("Nombre d'entrées du neuronne: " + this.inputSize);
+            LOGGER.severe("Taille de la donnée d'entrée: " + inputs.length);
             throw new IllegalArgumentException("Le nombre d'entrées doit correspondre à la taille d'entrée du neurone.");
         }
         

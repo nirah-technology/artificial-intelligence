@@ -1,14 +1,16 @@
 package io.nirahtech.artificialintelligence;
 
+import java.util.logging.Logger;
+
 import javax.swing.JFrame;
 
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.artificialintelligence.neuralnetwork.NeuralNetworkFactory;
 import io.nirahtech.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
 import io.nirahtech.artificialintelligence.neuralnetwork.mlp.MLPBuilder;
-import io.nirahtech.artificialintelligence.utils.Log;
 
 public class MlpProgram {
+    private static final Logger LOGGER = Logger.getLogger(MlpProgram.class.getName());
 
     private static long getUsedMemory() {
         Runtime runtime = Runtime.getRuntime();
@@ -24,7 +26,7 @@ public class MlpProgram {
     }
 
     public static void main(String[] args) {
-        Log.info("Starting the Main application.");
+        LOGGER.info("Starting the Main application.");
 
         // Forcer le garbage collector pour obtenir une mesure plus précise
         System.gc();

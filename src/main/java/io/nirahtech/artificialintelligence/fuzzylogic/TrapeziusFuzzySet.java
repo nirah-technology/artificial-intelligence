@@ -1,46 +1,55 @@
 package io.nirahtech.artificialintelligence.fuzzylogic;
 
 /**
- * La classe <code>TrapeziusFuzzySet</code> représente un ensemble flou de type trapézoïdal avec deux plateaux de valeur maximale.
- * Cet ensemble flou est défini par un intervalle allant de <code>min</code> à <code>max</code>, et est caractérisé par la présence
- * de deux zones de plateau où le degré d'appartenance est maximal (1), séparées par un intervalle où il varie de 0 à 1.
- * <p>
- * Cette forme est utilisée pour modéliser des ensembles flous où une certaine plage de valeurs a une appartenance maximale, puis
- * redescend à zéro. La fonction trapézoïdale est souvent utilisée dans les systèmes flous pour décrire des comportements graduels
- * avec des zones de stabilité avant et après une transition.
- * </p>
+ * Classe représentant un ensemble flou particulier sous la forme d'un trapèze.
+ * Un ensemble flou en forme de trapèze est défini par un plateau central et deux pentes : une pente ascendante à gauche
+ * et une pente descendante à droite. La forme de l'ensemble flou est la suivante :
  * 
- * @author [Votre Nom]
- * @version 1.0
- * @since 2025-03-12
+ * <pre>
+ * *         ____
+ * *        /    \ 
+ * *       /      \
+ * *______/        \______
+ * ***********************
+ * </pre>
+ * 
+ * Cette classe hérite de la classe {@link FuzzySet} et représente un ensemble flou dont les bords sont définis par
+ * des transitions linéaires entre 0 et 1.
+ * 
+ * <p>Le constructeur de cette classe prend en paramètre les valeurs de l'intervalle flou et les positions des différentes
+ * sections du trapèze : les bases (début et fin) et les plateaux (début et fin). Ces valeurs permettent de créer un ensemble flou
+ * qui est un trapèze symétrique ou asymétrique, selon les valeurs fournies.</p>
+ * 
+ * @see FuzzySet
  */
-public class TrapeziusFuzzySet extends FuzzySet {
-
+public final class TrapeziusFuzzySet extends FuzzySet {
+    
     /**
-     * Crée un ensemble flou de type trapézoïdal avec deux plateaux de valeur maximale (1).
-     * L'ensemble est défini par un intervalle allant de <code>min</code> à <code>max</code>, avec un plateau de 0 à
-     * <code>startOfBase</code>, un plateau de 1 entre <code>startOfShelf</code> et <code>endOfShelf</code>, puis
-     * un autre plateau de 0 entre <code>endOfBase</code> et <code>max</code>.
-     * <p>
-     * Cette forme est idéale pour modéliser des concepts où une transition se fait entre deux zones de valeurs, par exemple,
-     * une variation progressive d'un paramètre.
-     * </p>
+     * Constructeur pour créer un ensemble flou en forme de trapèze.
+     * Ce constructeur initialise l'ensemble flou en ajoutant les points nécessaires pour former la
+     * représentation du trapèze. Les coordonnées des points sont ajoutées dans l'ordre suivant :
+     * - Un point à l'extrémité gauche avec une valeur d'appartenance de 0
+     * - Un point au début de la base gauche avec une valeur d'appartenance de 0
+     * - Un point au début du plateau gauche avec une valeur d'appartenance de 1
+     * - Un point à la fin du plateau droit avec une valeur d'appartenance de 1
+     * - Un point à la fin de la base droite avec une valeur d'appartenance de 0
+     * - Un point à l'extrémité droite avec une valeur d'appartenance de 0
      * 
-     * @param min La valeur minimale de l'ensemble flou, où le degré d'appartenance est 0.
-     * @param max La valeur maximale de l'ensemble flou, où le degré d'appartenance est également 0.
-     * @param startOfBase La valeur à laquelle commence le plateau de 0.
-     * @param startOfShelf La valeur à laquelle le degré d'appartenance commence à être 1.
-     * @param endOfShelf La valeur à laquelle le degré d'appartenance atteint à nouveau 1 avant de redescendre.
-     * @param endOfBase La valeur à laquelle le plateau de 1 se termine et où l'appartenance redevient 0.
-     * @throws IllegalArgumentException si les paramètres ne sont pas valides (par exemple, si <code>min</code> est supérieur à <code>max</code>).
+     * @param min La valeur minimale de l'intervalle de l'ensemble flou
+     * @param max La valeur maximale de l'intervalle de l'ensemble flou
+     * @param debutBase La valeur x correspondant au début de la base gauche
+     * @param debutPlateau La valeur x correspondant au début du plateau (côté gauche)
+     * @param finPlateau La valeur x correspondant à la fin du plateau (côté droit)
+     * @param finBase La valeur x correspondant à la fin de la base droite
      */
-    public TrapeziusFuzzySet(double min, double max, double startOfBase, double startOfShelf, double endOfShelf, double endOfBase) {
+    public TrapeziusFuzzySet(double min, double max, double debutBase, double debutPlateau, double finPlateau, double finBase) {
         super(min, max);
-        this.add(min, 0);                // Le minimum a un degré d'appartenance de 0.
-        this.add(startOfBase, 0);        // Le début du plateau à 0.
-        this.add(startOfShelf, 1);       // Le début du plateau à 1.
-        this.add(endOfShelf, 1);         // La fin du plateau à 1.
-        this.add(endOfBase, 0);          // La fin du plateau à 0.
-        this.add(max, 0);                // Le maximum a un degré d'appartenance de 0.
+        // Ajouter les points pour former un trapèze
+        add(new Point(min, 0));            // Point de départ avec degré d'appartenance 0
+        add(new Point(debutBase, 0));      // Point de début de la base gauche avec degré d'appartenance 0
+        add(new Point(debutPlateau, 1));  // Point de début du plateau gauche avec degré d'appartenance 1
+        add(new Point(finPlateau, 1));    // Point de fin du plateau droit avec degré d'appartenance 1
+        add(new Point(finBase, 0));       // Point de fin de la base droite avec degré d'appartenance 0
+        add(new Point(max, 0));           // Point de fin avec degré d'appartenance 0
     }
 }

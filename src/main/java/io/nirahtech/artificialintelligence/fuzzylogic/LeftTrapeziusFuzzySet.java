@@ -1,46 +1,50 @@
 package io.nirahtech.artificialintelligence.fuzzylogic;
 
 /**
- * La classe <code>LeftTrapeziusFuzzySet</code> représente un ensemble flou spécifique utilisant une fonction de type trapézoïdal
- * pour décrire un ensemble flou. Cet ensemble flou est caractérisé par un intervalle d'appartenance dont la forme est un trapèze,
- * et qui est couramment utilisé pour modéliser des concepts qui augmentent puis diminuent rapidement, comme un seuil de température,
- * une vitesse, etc.
- * <p>
- * Cette classe est une spécialisation de la classe <code>FuzzySet</code>, et elle est conçue pour manipuler les ensembles flous 
- * qui présentent un comportement typiquement "trapézoïdal", où les degrés d'appartenance augmentent pour atteindre une valeur maximale
- * puis diminuent, créant ainsi la forme d'un trapèze.
- * </p>
+ * Classe représentant un ensemble flou particulier sous la forme d'un trapèze gauche.
+ * Un ensemble flou en forme de trapèze gauche est défini par un plateau à gauche qui descend jusqu'à zéro
+ * et se termine par une pente droite.
+ * La forme de l'ensemble flou est la suivante :
  * 
- * @author [Votre Nom]
- * @version 1.0
- * @since 2025-03-12
+ * <pre>
+ * *_____
+ * *     \
+ * *      \
+ * *       \_________
+ * ***********************
+ * </pre>
+ * 
+ * Cette classe hérite de la classe {@link FuzzySet} et représente un ensemble flou dont la pente à gauche
+ * est une transition entre la valeur 1 et 0, et la pente à droite est une transition entre la valeur 0 et 0.
+ * 
+ * <p>Le constructeur de cette classe prend en paramètre les valeurs de l'intervalle flou et les coordonnées
+ * du plateau à gauche et à droite. Ces valeurs permettent de créer un ensemble flou qui est un trapèze avec
+ * un côté gauche plat et un côté droit incliné.</p>
+ * 
+ * @see FuzzySet
  */
-public class LeftTrapeziusFuzzySet extends FuzzySet {
-
+public final class LeftTrapeziusFuzzySet extends FuzzySet {
+    
     /**
-     * Crée un ensemble flou de type trapézoïdal pour le muscle trapèze gauche.
-     * L'ensemble est défini par un intervalle allant de <code>min</code> à <code>max</code>,
-     * avec un plateau supérieur entre <code>min</code> et <code>endHighShelf</code>, 
-     * et un plateau inférieur entre <code>startLowShelf</code> et <code>max</code>.
-     * La forme de cet ensemble est définie de manière à ce que le degré d'appartenance augmente 
-     * jusqu'à atteindre 1, puis reste constant à 1 jusqu'à atteindre <code>endHighShelf</code>, 
-     * avant de diminuer à 0 à partir de <code>startLowShelf</code> jusqu'à <code>max</code>.
-     * <p>
-     * Ce comportement trapézoïdal est utile pour modéliser des ensembles flous ayant un
-     * comportement non linéaire entre les bornes définies.
-     * </p>
+     * Constructeur pour créer un ensemble flou en forme de trapèze gauche.
+     * Ce constructeur initialise l'ensemble flou en ajoutant les points nécessaires pour former la
+     * représentation du trapèze. Les coordonnées des points sont ajoutées dans l'ordre suivant :
+     * - Un point à l'extrémité gauche avec une valeur d'appartenance de 1
+     * - Un point au début du plateau haut avec une valeur d'appartenance de 1
+     * - Un point au début du plateau bas avec une valeur d'appartenance de 0
+     * - Un point à l'extrémité droite avec une valeur d'appartenance de 0
      * 
-     * @param min Le minimum de l'ensemble flou, où l'appartenance est maximale (1).
-     * @param max Le maximum de l'ensemble flou, où l'appartenance est nulle (0).
-     * @param endHighShelf La valeur à laquelle l'appartenance est toujours maximale (1) avant de commencer à diminuer.
-     * @param startLowShelf La valeur à partir de laquelle l'appartenance commence à diminuer jusqu'à zéro.
-     * @throws IllegalArgumentException si les paramètres ne sont pas valides (par exemple, si <code>min</code> est supérieur à <code>max</code>).
+     * @param min La valeur minimale de l'intervalle de l'ensemble flou
+     * @param max La valeur maximale de l'intervalle de l'ensemble flou
+     * @param finPlateauHaut La valeur x correspondant à la fin du plateau supérieur
+     * @param debutPlateauBas La valeur x correspondant au début du plateau inférieur
      */
-    public LeftTrapeziusFuzzySet(double min, double max, double endHighShelf, double startLowShelf) {
+    public LeftTrapeziusFuzzySet(double min, double max, double finPlateauHaut, double debutPlateauBas) {
         super(min, max);
-        this.add(min, 1);                  // La valeur min a un degré d'appartenance de 1.
-        this.add(endHighShelf, 1);         // Le point d'achèvement du plateau supérieur à un degré d'appartenance de 1.
-        this.add(startLowShelf, 0);        // Le début du plateau inférieur avec un degré d'appartenance de 0.
-        this.add(max, 0);                  // La valeur max a un degré d'appartenance de 0.
+        // Ajouter les points pour former un trapèze gauche
+        this.add(new Point(min, 1));                 // Point de départ avec degré d'appartenance 1
+        this.add(new Point(finPlateauHaut, 1));      // Point de fin du plateau haut avec degré d'appartenance 1
+        this.add(new Point(debutPlateauBas, 0));     // Point de début du plateau bas avec degré d'appartenance 0
+        this.add(new Point(max, 0));                 // Point de fin avec degré d'appartenance 0
     }
 }

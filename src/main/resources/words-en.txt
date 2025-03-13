@@ -332882,7 +332882,7 @@ reglaze
 reglazed
 reglazes
 reglazing
-regle
+rule
 reglement
 reglementary
 reglementation
