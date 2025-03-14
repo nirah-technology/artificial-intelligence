@@ -16,6 +16,10 @@
     <packaging>pom</packaging>
 
     <modules>
+        <module>bag-of-words</module>
+        <module>part-of-speech</module>
+        <module>word2vec</module>
+        <module>tf-idf</module>
         <module>common</module>
         <module>gpt</module>
         <module>bert</module>

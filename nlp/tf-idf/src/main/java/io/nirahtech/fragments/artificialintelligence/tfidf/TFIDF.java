@@ -7,11 +7,41 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * La classe {@link TFIDF} fournit des méthodes pour calculer la fréquence des termes (TF), la fréquence inverse des documents (IDF),
+ * et le score TF-IDF pour une phrase donnée en utilisant un corpus de documents.
+ *
+ * <p>Les scores TF-IDF sont utilisés pour évaluer l'importance d'un mot dans une phrase ou un document par rapport à un corpus entier,
+ * en tenant compte à la fois de sa fréquence dans le document (TF) et de sa rareté dans le corpus (IDF).</p>
+ *
+ * <p>Les méthodes principales sont {@link TFIDF#computeTermFrequency(String)}, {@link TFIDF#computeInverseDocumentFrequency(Collection)} et 
+ * {@link TFIDF#computeTFIDF(String, Collection)} qui permettent respectivement de calculer la fréquence des termes, la fréquence inverse des documents,
+ * et le score TF-IDF.</p>
+ *
+ * Exemple d'utilisation :
+ * <pre>
+ * TFIDF tfidf = new TFIDF();
+ * String sentence = "Le chat mange rapidement";
+ * Collection&lt;String> corpus = Arrays.asList("Le chat mange", "Le chat dort", "Le chien court");
+ * Map&lt;String, Double> tfidfScores = tfidf.computeTFIDF(sentence, corpus);
+ * tfidfScores.forEach((word, score) -> System.out.println(word + ": " + score));
+ * </pre>
+ */
 public final class TFIDF {
 
+    /**
+     * Constructeur de la classe {@link TFIDF}.
+     * Le constructeur ne prend aucun paramètre et ne fait rien de spécifique.
+     */
     public TFIDF() {}
 
-    // Calcule la fréquence des termes (TF) pour une phrase donnée
+    /**
+     * Calcule la fréquence des termes (TF) pour une phrase donnée.
+     * La fréquence des termes est normalisée par le nombre total de mots dans la phrase.
+     *
+     * @param sentence La phrase pour laquelle on veut calculer la fréquence des termes.
+     * @return Une map contenant les mots de la phrase et leur fréquence (TF).
+     */
     public Map<String, Double> computeTermFrequency(final String sentence) {
         Map<String, Double> wordsFrequencies = new HashMap<>();
         if (sentence != null && !sentence.isBlank()) {
@@ -30,7 +60,13 @@ public final class TFIDF {
         return wordsFrequencies;
     }
 
-    // Calcule l'IDF sur un corpus (ensemble de phrases)
+    /**
+     * Calcule la fréquence inverse des documents (IDF) sur un corpus (ensemble de phrases).
+     * L'IDF mesure l'importance d'un mot dans l'ensemble du corpus.
+     *
+     * @param sentences Le corpus sous forme de collection de phrases.
+     * @return Une map contenant les mots du corpus et leur fréquence inverse des documents (IDF).
+     */
     public Map<String, Double> computeInverseDocumentFrequency(final Collection<String> sentences) {
         Map<String, Integer> documentFrequency = new HashMap<>();
         int totalDocuments = sentences.size();
@@ -54,7 +90,15 @@ public final class TFIDF {
         return inverseDocumentFrequency;
     }
 
-    // Calcule le TF-IDF pour une phrase en utilisant un corpus donné
+    /**
+     * Calcule le score TF-IDF pour une phrase donnée, en utilisant un corpus.
+     * Le score TF-IDF est calculé pour chaque mot dans la phrase en multipliant la fréquence des termes (TF)
+     * par la fréquence inverse des documents (IDF).
+     *
+     * @param sentence La phrase pour laquelle on veut calculer les scores TF-IDF.
+     * @param corpus Le corpus utilisé pour calculer les IDF.
+     * @return Une map contenant les mots de la phrase et leur score TF-IDF.
+     */
     public Map<String, Double> computeTFIDF(String sentence, Collection<String> corpus) {
         // Calculer TF et IDF en parallèle
         Map<String, Double> tf = computeTermFrequency(sentence);

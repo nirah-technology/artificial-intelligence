@@ -11,7 +11,7 @@
     </parent>
 
     <groupId>io.nirahtech.fragments.artificial-intelligence.nlp</groupId>
-    <artifactId>part-of-speech</artifactId>
+    <artifactId>word2vec</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

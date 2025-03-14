@@ -53,23 +53,24 @@ public class SkipGramModel {
     }
 
     private void trainSkipGram(int centralWordIndex, int contextWordIndex) {
-        // Créer un vecteur d'entrée avec des zéros, sauf pour le mot central
-        double[][] input = new double[1][wordToIndex.size()];
-        input[centralWordIndex] = 1;
+        // // Créer un vecteur d'entrée avec des zéros, sauf pour le mot central
+        // double[][] input = new double[1][wordToIndex.size()];
+        // input[centralWordIndex] = 1;
 
-        // Entraîner le modèle en utilisant les données d'entrée et la sortie attendue
-        double[][] expectedOutput = new double[wordToIndex.size()];
-        expectedOutput[contextWordIndex] = 1;
+        // // Entraîner le modèle en utilisant les données d'entrée et la sortie attendue
+        // double[][] expectedOutput = new double[wordToIndex.size()];
+        // expectedOutput[contextWordIndex] = 1;
 
-        network.train(input, expectedOutput);
+        // network.train(input, expectedOutput);
     }
 
     public double[] predict(String word) {
-        // Prédire les mots contextuels pour un mot donné
-        int wordIndex = wordToIndex.get(word);
-        double[] input = new double[wordToIndex.size()];
-        input[wordIndex] = 1;
-        return network.predict(input);
+        // // Prédire les mots contextuels pour un mot donné
+        // int wordIndex = wordToIndex.get(word);
+        // double[] input = new double[wordToIndex.size()];
+        // input[wordIndex] = 1;
+        // return network.predict(input);
+        return null;
     }
 
     public Map<String, Integer> getWordToIndex() {

@@ -24,7 +24,6 @@
         <module>neural-network</module>
         <module>nlp</module>
         <module>pathfinding</module>
-        <module>tf-idf</module>
     </modules>
 
     <build>
@@ -51,8 +50,36 @@
                         <goals>
                             <goal>javadoc</goal>
                         </goals>
-                        <id>execution1</id>
-                        <phase>package</phase>
+                        <phase>prepare-package</phase> <!-- Génére la Javadoc avant la création du JAR -->
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar</goal> <!-- Crée le JAR pour les sources -->
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>jar</goal> <!-- Crée le JAR principal -->
+                        </goals>
+                        <configuration>
+                            <attachJavadoc>true</attachJavadoc> <!-- Inclut la Javadoc dans le JAR -->
+                            <classifier>javadoc</classifier> <!-- Ajoute le classifier javadoc pour séparer le JAR Javadoc -->
+                        </configuration>
                     </execution>
                 </executions>
             </plugin>
