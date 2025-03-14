@@ -66,8 +66,8 @@ public class FuzzyLogicSampleProgram {
         fuzzySystem.addRule(String.format("IF %s IS %s AND %s IS %s THEN %s IS %s", DISTANCE, MEDIUM, SPEED, FAST, ZOOM, NORMAL)); 
         fuzzySystem.addRule(String.format("IF %s IS %s AND %s IS %s THEN %s IS %s", DISTANCE, MEDIUM, SPEED, VERY_FAST, ZOOM, BIG)); 
 
-        fuzzySystem.addNumericValueToResolve(DISTANCE, 160);
-        fuzzySystem.addNumericValueToResolve(SPEED, 45);
+        fuzzySystem.addNumericValueToResolve(DISTANCE, 10);
+        fuzzySystem.addNumericValueToResolve(SPEED, 160);
 
         System.out.println(fuzzySystem.resolve());
 

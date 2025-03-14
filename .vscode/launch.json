@@ -6,6 +6,27 @@
     "configurations": [
         {
             "type": "java",
+            "name": "NeuralNetworkSampleApplication",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralNetworkSampleApplication",
+            "projectName": "neural-network"
+        },
+        {
+            "type": "java",
+            "name": "Word2Vec",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.nlp.word2vec.Word2Vec",
+            "projectName": "word2vec"
+        },
+        {
+            "type": "java",
+            "name": "Tagger",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.nlp.pos.Tagger",
+            "projectName": "part-of-speech"
+        },
+        {
+            "type": "java",
             "name": "Application",
             "request": "launch",
             "mainClass": "io.nirahtech.artificialintelligence.multiagents.triSelectif.Application",

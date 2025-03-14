@@ -1,7 +1,5 @@
 package io.nirahtech.fragments.artificialintelligence.neuralnetwork;
 
-import io.nirahtech.fragments.artificialintelligence.neuralnetwork.exceptions.NeuralNetworkException;
-
 /**
  * Interface représentant un entraîneur pour un réseau de neurones.
  * L'entraîneur est responsable de l'ajustement des poids du réseau de neurones 

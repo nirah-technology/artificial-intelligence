@@ -1,6 +1,10 @@
 package io.nirahtech.fragments.artificialintelligence.neuralnetwork;
 
+import java.io.Console;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 
 import javax.swing.JFrame;
 
@@ -44,17 +48,20 @@ public class NeuralNetworkSampleApplication {
         System.out.println(reseau.countParameters());
         
         // Données d'entraînement XOR
+        // List<double[]> inputs = new ArrayL
         double[][] inputsData = {
-            {0, 0},
+            {10, 10},
             {0, 1},
-            {1, 0},
-            {1, 1}
+            {9, 4},
+            {1, 1},
+            {5, 6}
         };
         
         double[][] expectedOutputs = {
             {0},
             {1},
             {1},
+            {0},
             {0}
         };
         
@@ -83,6 +90,19 @@ public class NeuralNetworkSampleApplication {
         // Ajouter le panneau de visualisation
         frame.add(new NeuralNetworkVisualizer(reseau));
         frame.setVisible(true);
+
+        while (true) {
+            Console console = System.console();
+            System.out.print("X: ");
+            String x = console.readLine();
+            System.out.print("Y: ");
+            String y = console.readLine();
+    
+            double xd = Double.parseDouble(x);
+            double yd = Double.parseDouble(y);
+    
+            List.of(reseau.evaluate(new double[] {xd, yd})).forEach(d -> System.out.println("Probability: " + d[0]));
+        }
 
     }
 }

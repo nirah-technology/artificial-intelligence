@@ -26,6 +26,11 @@
             <artifactId>neural-network</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
+        <dependency>
+             <groupId>io.nirahtech.fragments.artificial-intelligence.nlp</groupId>
+            <artifactId>part-of-speech</artifactId>
+            <version>1.0-SNAPSHOT</version>
+        </dependency>
     </dependencies>
 
 

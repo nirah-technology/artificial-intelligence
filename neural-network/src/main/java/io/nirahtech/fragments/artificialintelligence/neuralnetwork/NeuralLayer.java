@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Optional;
 
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.functions.ActivationFunction;
+import io.nirahtech.fragments.artificialintelligence.neuralnetwork.functions.Softmax;
 
 /**
  * Représente une couche de neurones dans un réseau de neurones.
@@ -64,6 +65,8 @@ public class NeuralLayer implements Serializable {
      */
     private double[] outputs;
 
+    private double[] lastOutputs; // Stocke les sorties de tous les neurones de la couche
+
     /**
      * Crée une nouvelle couche de neurones avec un nombre donné de neurones et une
      * fonction d'activation spécifiée.
@@ -74,18 +77,24 @@ public class NeuralLayer implements Serializable {
      *                             neurones de la couche.
      * @throws NullPointerException Si la fonction d'activation est {@code null}.
      */
-    public NeuralLayer(final int inputSizePerNeurone, final int totalNeuronesInLayer,
+    public NeuralLayer(final int inputSize, final int totalNeuronesInLayer,
             final ActivationFunction function) {
-        this.inputSizePerNeurone = inputSizePerNeurone;
+        this.inputSizePerNeurone = inputSize;
+        this.lastOutputs = new double[totalNeuronesInLayer];
         this.totalNeuronesInLayer = totalNeuronesInLayer;
         this.activationFunction = function;
         this.neurones = new Neurone[totalNeuronesInLayer];
         this.outputs = new double[totalNeuronesInLayer];
 
         for (int i = 0; i < neurones.length; i++) {
-            final Neurone neurone = Neurone.of(inputSizePerNeurone, function);
+            final Neurone neurone = Neurone.of(inputSize, function);
             neurones[i] = neurone;
         }
+
+        for (int i = 0; i < this.neurones.length; i++) {
+            this.neurones[i].setIndex(i);
+        }
+
     }
 
     /**
@@ -147,7 +156,21 @@ public class NeuralLayer implements Serializable {
         for (int i = 0; i < this.neurones.length; i++) {
             outputs[i] = this.neurones[i].activate(inputs);
         }
-        return outputs;
+        // On récupère les sorties de chaque neurone
+        for (int i = 0; i < this.neurones.length; i++) {
+            this.lastOutputs[i] = this.neurones[i].getOutput();
+        }
+
+        // Si la fonction d'activation est Softmax, on l'applique à toutes les sorties
+        if (this.activationFunction instanceof Softmax) {
+            Softmax softmax = (Softmax) this.activationFunction;
+            this.lastOutputs = softmax.applyToArray(this.lastOutputs);
+            for (int i = 0; i < this.neurones.length; i++) {
+                this.neurones[i].output = this.lastOutputs[i];
+            }
+        }
+
+        return this.lastOutputs;
     }
     
     
@@ -162,10 +185,22 @@ public class NeuralLayer implements Serializable {
      *                deltas.
      */
     public void calculerDeltas(double[] erreurs) {
-        for (int i = 0; i < this.neurones.length; i++) {
-            final Neurone neurone = this.neurones[i];
-            neurone.calculerDelta(erreurs[i]);
+        if (this.activationFunction instanceof Softmax) {
+            Softmax softmax = (Softmax) this.activationFunction;
+            double[][] jacobian = softmax.jacobian(this.lastOutputs);
+            for (int i = 0; i < this.neurones.length; i++) {
+                double deltaTmp = 0.0;
+                for (int j = 0; j < jacobian.length; j++) {
+                    deltaTmp += erreurs[j] * jacobian[j][i];
+                }
+                this.neurones[i].setDelta(deltaTmp);
+            }
+        } else {
+            for (int i = 0; i < this.neurones.length; i++) {
+                this.neurones[i].calculerDelta(erreurs[i]);
+            }
         }
+
     }
 
     /**

@@ -125,7 +125,6 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
 
             // Mélanger les données pour éviter un biais
             shuffleData(inputs, expectedOutputs);
-
             for (int i = 0; i < inputs.length; i++) {
                 double[] outputs = this.evaluate(inputs[i]);
                 double[] errors = new double[outputs.length];
@@ -138,7 +137,7 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
                 this.backPropagate(errors);
 
                 if (this.optimizer != null) {
-                    
+                    this.optimizer.optimize(this.getWeights(), errors);
                 }
             }
 
