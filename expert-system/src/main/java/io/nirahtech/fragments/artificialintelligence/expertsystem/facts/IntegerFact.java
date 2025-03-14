@@ -1,0 +1,39 @@
+package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
+
+/**
+ * La classe {@code IntegerFact} représente un fait de type {@code Integer}, utilisé dans un système expert.
+ * Un fait dans ce contexte est une déclaration contenant une information sous forme d'un entier.
+ * 
+ * Exemple d'utilisation :
+ * <pre>
+ *     Un fait "Âge" avec une valeur 25 ans.
+ * </pre>
+ * 
+ * Cette classe hérite de la classe {@link TypeFact}, qui permet de gérer des faits de différents types.
+ * Un fait de type entier est caractérisé par un nom, une valeur, un niveau d'importance et une question associée qui permet
+ * d'interroger ou de clarifier le fait dans le contexte d'un raisonnement.
+ * 
+ * <p>La classe {@code IntegerFact} fournit un constructeur permettant de définir ces éléments lors de la création d'un fait.</p>
+ * 
+ * @see TypeFact
+ * @see io.nirahtech.fragments.artificialintelligence.expertsystem.Fact
+ * 
+ * @author VotreNom
+ * @version 1.0
+ */
+public final class IntegerFact extends TypeFact<Integer> {
+
+    /**
+     * Constructeur permettant de créer un fait de type {@code Integer}.
+     * Ce constructeur initialise le nom, la valeur, le niveau d'importance et la question associés à ce fait.
+     * 
+     * @param name Le nom du fait, par exemple "Âge".
+     * @param value La valeur du fait, sous forme d'{@code Integer}, par exemple 25.
+     * @param level Le niveau d'importance du fait, utilisé pour prioriser ou filtrer les faits.
+     * @param question La question associée à ce fait, qui pourrait par exemple être utilisée pour clarifier ou vérifier l'information.
+     */
+    public IntegerFact(String name, Integer value, int level, String question) {
+        super(name, value, level, question);
+    }
+    
+}

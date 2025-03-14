@@ -4,14 +4,21 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.nirahtech</groupId>
-    <artifactId>artificialintelligence</artifactId>
+    <groupId>io.nirahtech.fragments</groupId>
+    <artifactId>artificial-intelligence</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
 
-    <properties>
-        <java.version>21</java.version>
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
-    </properties>
+    <modules>
+        <module>expert-system</module>
+        <module>fuzzy-logic</module>
+        <module>genetic</module>
+        <module>metaheuristic</module>
+        <module>multi-agents</module>
+        <module>neural-network</module>
+        <module>nlp</module>
+        <module>pathfinding</module>
+        <module>tf-idf</module>
+    </modules>
 
 </project>

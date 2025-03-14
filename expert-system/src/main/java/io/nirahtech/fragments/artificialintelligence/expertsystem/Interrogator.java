@@ -1,0 +1,65 @@
+package io.nirahtech.fragments.artificialintelligence.expertsystem;
+
+import java.time.LocalDateTime;
+
+/**
+ * L'interface {@code Interrogator} définit les méthodes permettant d'interroger un utilisateur
+ * pour obtenir des valeurs de différents types (entier, booléen, chaîne de caractères, flottant, date/heure).
+ * Ces méthodes sont utilisées par le moteur d'inférence pour collecter les informations nécessaires
+ * à la prise de décision dans un système expert.
+ * 
+ * Chaque méthode pose une question spécifique à l'utilisateur et attend une réponse du type approprié.
+ * Elle est conçue pour être implémentée par des classes qui interagiront avec l'utilisateur, comme des
+ * interfaces graphiques ou en ligne de commande.
+ * 
+ * Exemple d'utilisation :
+ * <pre>
+ *   Interrogator interrogator = new MyUserInterface();
+ *   int age = interrogator.askIntegerValue("Quel est votre âge ?");
+ * </pre>
+ * 
+ * @author [Votre nom]
+ * @version 1.0
+ */
+public interface Interrogator {
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur entière.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur entière fournie par l'utilisateur.
+     */
+    int askIntegerValue(String question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur booléenne.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur booléenne fournie par l'utilisateur.
+     */
+    boolean askBooleanValue(String question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur sous forme de chaîne de caractères.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La chaîne de caractères fournie par l'utilisateur.
+     */
+    String askStringValue(String question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur flottante.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur flottante fournie par l'utilisateur.
+     */
+    float askFloatValue(String question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
+     */
+    LocalDateTime askDateTimeValue(String question);
+}

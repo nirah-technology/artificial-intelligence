@@ -1,0 +1,157 @@
+package io.nirahtech.fragments.artificialintelligence.expertsystem;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.StringJoiner;
+
+import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFactory;
+
+/**
+ * Représente une règle dans un système expert.
+ * Une règle se compose de prémisses et d'une conclusion, et peut être utilisée
+ * pour déduire de nouveaux faits à partir de faits existants.
+ * <p>
+ * La structure de la règle suit le format logique :
+ * <pre>
+ *   IF (prémisses) THEN (conclusion)
+ * </pre>
+ * </p>
+ * La règle est composée de :
+ * - Un nom {@code name}, pour identifier la règle.
+ * - Une liste de prémisses {@code premisses}, qui sont les faits nécessaires pour appliquer la règle.
+ * - Une conclusion {@code conclusion}, qui est le fait déduit lorsque les prémisses sont satisfaites.
+ * 
+ * Exemple :
+ * <pre>
+ *   Rule r = new Rule("Exemple de règle", premisses, conclusion);
+ * </pre>
+ * 
+ * La règle peut être convertie en chaîne de caractères et utilisée pour l'analyse de texte sous un format humain.
+ * 
+ * @author [Votre nom]
+ * @version 1.0
+ */
+public class Rule {
+    private final String name;
+    private final List<Fact<?>> premisses;
+    private Fact<?> conclusion;
+
+    /**
+     * Crée une règle avec un nom, une liste de prémisses et une conclusion.
+     * 
+     * @param name Le nom de la règle.
+     * @param premisses La liste des prémisses de la règle.
+     * @param conclusion La conclusion de la règle.
+     */
+    Rule(String name, List<Fact<?>> premisses, Fact<?> conclusion) {
+        this.name = name;
+        this.premisses = premisses;
+        this.conclusion = conclusion;
+    }
+
+    /**
+     * Retourne le nom de la règle.
+     * 
+     * @return Le nom de la règle.
+     */
+    String getName() {
+        return name;
+    }
+
+    /**
+     * Retourne la liste des prémisses de la règle.
+     * 
+     * @return La liste des prémisses.
+     */
+    List<Fact<?>> getPremisses() {
+        return premisses;
+    }
+
+    /**
+     * Retourne la conclusion de la règle.
+     * 
+     * @return La conclusion.
+     */
+    Fact<?> getConclusion() {
+        return conclusion;
+    }
+
+    /**
+     * Modifie la liste des prémisses de la règle.
+     * 
+     * @param premisses La nouvelle liste des prémisses.
+     */
+    void setPremisses(List<Fact<?>> premisses) {
+        this.premisses.clear();
+        this.premisses.addAll(premisses);
+    }
+
+    /**
+     * Modifie la conclusion de la règle.
+     * 
+     * @param conclusion La nouvelle conclusion.
+     */
+    void setConclusion(Fact<?> conclusion) {
+        this.conclusion = conclusion;
+    }
+
+    /**
+     * Retourne la représentation sous forme de chaîne de caractères de la règle
+     * dans un format lisible pour un humain.
+     * 
+     * @return La règle sous forme de chaîne de caractères au format :
+     *         "nom : IF (premisses) THEN conclusion"
+     */
+    @Override
+    public String toString() {
+        String chaine = this.name + " : IF (";
+
+        StringJoiner sj = new StringJoiner(" AND ");
+        for (Fact<?> fait : this.premisses) {
+            sj.add(fait.toString());
+        }
+
+        chaine += sj.toString() + ") THEN " + conclusion.toString();
+        return chaine;
+    }
+
+    /**
+     * Parse une règle au format humain pour en créer une instance de {@code Rule}.
+     * Le format attendu pour la règle est :
+     * <pre>
+     *   nom : IF (prémisses) THEN conclusion
+     * </pre>
+     * Les prémisses doivent être séparées par "AND".
+     * 
+     * @param ruleAsHumanFormat La règle sous forme de chaîne de caractères au format humain.
+     * @return Une instance de {@code Rule} si le format est valide, {@code null} sinon.
+     */
+    public static Rule parseRuleAsHumanFormat(String ruleAsHumanFormat) {
+        Rule rule = null;
+        // Séparation nom:règle
+        String[] ruleName = ruleAsHumanFormat.split(":");
+        if (ruleName.length == 2) {
+            String name = ruleName[0].trim();
+            // Séparation premisses THEN conclusion
+            String ruleAsString = ruleName[1].trim();
+            ruleAsString = ruleAsString.replaceFirst("^" + "IF", "");
+            String[] premissesConclusion = ruleAsString.split("THEN");
+            if (premissesConclusion.length == 2) {
+                // Lecture des premisses
+                List<Fact<?>> premisses = new ArrayList<>();
+                String[] premissesStr = premissesConclusion[0].split(" AND ");
+                for (String chaine : premissesStr) {
+                    Fact<?> premisse = FactsFactory.createFact(chaine.trim());
+                    premisses.add(premisse);
+                }
+                // Lecture de la conclusion
+                String conclusionStr = premissesConclusion[1].trim();
+                Fact<?> conclusion = FactsFactory.createFact(conclusionStr);
+                // Création de la règle et ajout à la base
+                rule = new Rule(name, premisses, conclusion);
+            }
+        }
+        return rule;
+    }
+}
