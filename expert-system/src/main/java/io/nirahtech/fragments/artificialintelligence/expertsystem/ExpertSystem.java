@@ -15,7 +15,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
  *   List&lt;Fact&lt;?&gt;&gt; resultats = expertSystem.resolve();
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 public final class ExpertSystem {
@@ -56,7 +56,7 @@ public final class ExpertSystem {
      * 
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
-    public List<Fact<?>> resolve() {
+    public List<Fact> resolve() {
         return this.inferenceEngine.resolve();
     }
 }

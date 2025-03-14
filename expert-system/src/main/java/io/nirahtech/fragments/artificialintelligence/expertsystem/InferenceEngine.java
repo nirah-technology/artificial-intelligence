@@ -25,7 +25,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFac
  *   List&lt;Fact&lt;?&gt;&gt; facts = inferenceEngine.resolve();
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 public final class InferenceEngine implements Interrogator {
@@ -125,8 +125,8 @@ public final class InferenceEngine implements Interrogator {
      */
     private int retrieveLevelIfRuleCanBeApplyed(Rule rule) {
         int maxLevel = -1;
-        for (Fact<?> fact : rule.getPremisses()) {
-            Fact<?> factFound = this.factsRegistry.searchByName(fact.getName());
+        for (Fact fact : rule.getPremisses()) {
+            Fact factFound = this.factsRegistry.searchByName(fact.getName());
             if (factFound == null) {
                 if (fact.getQuestion() != null) {
                     factFound = FactsFactory.createFact(fact, this);
@@ -175,14 +175,14 @@ public final class InferenceEngine implements Interrogator {
      * 
      * @return La liste des faits après résolution des règles.
      */
-    public List<Fact<?>> resolve() {
+    public List<Fact> resolve() {
         RulesRegistry localRulesRegistry = new RulesRegistry();
         localRulesRegistry.setRules(this.rulesRegistry.getRules());
         this.rulesRegistry.clear();
 
         Rule rule = this.findRule(localRulesRegistry);
         while (rule != null) {
-            Fact<?> newFact = rule.getConclusion();
+            Fact newFact = rule.getConclusion();
             newFact.setLevel(this.maxRuleLevel + 1);
             this.factsRegistry.add(newFact);
             localRulesRegistry.remove(rule);

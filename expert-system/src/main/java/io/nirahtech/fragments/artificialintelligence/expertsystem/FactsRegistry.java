@@ -1,6 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
 import java.util.List;
+
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 
 /**
@@ -15,10 +16,10 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
  *   Object value = factsRegistry.retrieveFactValueByName("Age");
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
-record FactsRegistry(List<Fact<?>> facts) {
+record FactsRegistry(List<Fact> facts) {
 
     /**
      * Vide le registre des faits.
@@ -37,7 +38,7 @@ record FactsRegistry(List<Fact<?>> facts) {
      * @param fact Le fait à ajouter.
      * @throws NullPointerException Si le fait fourni est nul.
      */
-    void add(Fact<?> fact) {
+    void add(Fact fact) {
         this.facts.add(fact);
     }
 
@@ -50,9 +51,9 @@ record FactsRegistry(List<Fact<?>> facts) {
      * @param name Le nom du fait à rechercher.
      * @return Le fait trouvé, ou {@code null} si aucun fait n'a été trouvé.
      */
-    Fact<?> searchByName(String name) {
-        Fact<?> factFound = null;
-        for (Fact<?> fact : this.facts) {
+    Fact searchByName(String name) {
+        Fact factFound = null;
+        for (Fact fact : this.facts) {
             if (fact.getName().equals(name)) {
                 factFound = fact;
                 break;
@@ -72,7 +73,7 @@ record FactsRegistry(List<Fact<?>> facts) {
      */
     Object retrieveFactValueByName(String name) {
         Object value = null;
-        Fact<?> fact = this.searchByName(name);
+        Fact fact = this.searchByName(name);
         if (fact != null) {
             value = fact.getValue();
         }

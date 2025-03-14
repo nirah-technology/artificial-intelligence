@@ -12,8 +12,6 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
  * <p>Les sous-classes de {@code TypeFact} définissent des faits spécifiques en fonction du type de valeur qu'elles
  * contiennent, comme {@link IntegerFact}, {@link FloatFact}, ou {@link StringFact}.</p>
  * 
- * @param <T> Le type de la valeur associée au fait (ex. {@code Integer}, {@code Float}, {@code String}).
- * 
  * @see Fact
  * @see IntegerFact
  * @see FloatFact
@@ -22,7 +20,7 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
  * @author VotreNom
  * @version 1.0
  */
-abstract class TypeFact<T> implements Fact<T> {
+public abstract class TypeFact implements Fact {
     
     /**
      * Le nom du fait, par exemple "Température corporelle" ou "Symptômes".
@@ -32,7 +30,7 @@ abstract class TypeFact<T> implements Fact<T> {
     /**
      * La valeur du fait, de type générique {@code T}, par exemple 37.5 pour une température ou "Fièvre" pour un symptôme.
      */
-    protected final T value;
+    protected final Object value;
     
     /**
      * Le niveau d'importance du fait, utilisé pour prioriser ou filtrer les faits dans le raisonnement.
@@ -52,7 +50,7 @@ abstract class TypeFact<T> implements Fact<T> {
      * @param level Le niveau d'importance du fait.
      * @param question La question associée au fait.
      */
-    protected TypeFact(String name, T value, int level, String question) {
+    protected TypeFact(String name, Object value, int level, String question) {
         this.name = name;
         this.value = value;
         this.level = level;
@@ -75,7 +73,7 @@ abstract class TypeFact<T> implements Fact<T> {
      * @return La valeur du fait.
      */
     @Override
-    public T getValue() {
+    public Object getValue() {
         return value;
     }
 

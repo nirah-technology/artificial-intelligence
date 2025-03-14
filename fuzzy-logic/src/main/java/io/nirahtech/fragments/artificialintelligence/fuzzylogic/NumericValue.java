@@ -9,6 +9,9 @@ package io.nirahtech.fragments.artificialintelligence.fuzzylogic;
  * Un exemple typique d'utilisation pourrait être de lier une variable linguistique telle que "Température" avec une valeur
  * réelle comme 25.5°C dans un contexte d'inférence floue.
  * 
+ * @param variable Variable
+ * @param value Value
+ * 
  * @see LinguisticVariable
  */
 public record NumericValue(LinguisticVariable variable, double value) {

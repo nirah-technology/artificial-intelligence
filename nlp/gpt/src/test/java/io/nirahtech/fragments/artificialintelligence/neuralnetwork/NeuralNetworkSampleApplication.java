@@ -37,7 +37,7 @@ public class NeuralNetworkSampleApplication {
         MLPBuilder builder = NeuralNetworkFactory.multiLayerPerceptron();
         builder.inputLayerSize(2);
         builder.addHiddenLayer(6, ActivationFunctions.TANH.getFunction());
-        builder.outputLayerSize(1, ActivationFunctions.SIGMOIDE.getFunction());
+        builder.outputLayerSize(1, ActivationFunctions.SIGMOID.getFunction());
         builder.learningRate(0.1);
         // builder.learningRate(0.01);
         NeuralNetwork reseau = builder.build();

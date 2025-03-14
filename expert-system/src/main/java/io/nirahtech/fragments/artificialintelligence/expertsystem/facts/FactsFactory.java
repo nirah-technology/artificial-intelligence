@@ -59,8 +59,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour générer dynamiquement les valeurs.
      * @return Un nouvel objet {@link Fact} du type approprié, ou {@code null} si le type de fait n'est pas reconnu.
      */
-    public static final Fact<?> createFact(Fact<?> fact, InferenceEngine inferenceEngine) {
-        Fact<?> newFact = null;
+    public static final Fact createFact(Fact fact, InferenceEngine inferenceEngine) {
+        Fact newFact = null;
         try {
             Class<?> classe = fact.getClass();
             if (classe.equals(Class.forName(IntegerFact.class.getName()))) {
@@ -94,7 +94,7 @@ public final class FactsFactory {
      * @param factAsStringFormat La chaîne de caractères représentant le fait à créer.
      * @return Un objet {@link Fact} correspondant à la chaîne de caractères, ou {@code null} si le format est invalide.
      */
-    public static Fact<?> createFact(String factAsStringFormat) {
+    public static Fact createFact(String factAsStringFormat) {
         factAsStringFormat = factAsStringFormat.trim();
         
         if (factAsStringFormat.isEmpty()) {
@@ -142,7 +142,7 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link IntegerFact} avec la valeur obtenue.
      */
-    private static final Fact<Integer> createIntegerFact(Fact<?> fact, InferenceEngine inferenceEngine) {
+    private static final Fact createIntegerFact(Fact fact, InferenceEngine inferenceEngine) {
         int valeur = inferenceEngine.askIntegerValue(fact.getQuestion());
         return new IntegerFact(fact.getName(), valeur, 0, null);
     }
@@ -154,7 +154,7 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link BooleanFact} avec la valeur obtenue.
      */
-    private static final Fact<Boolean> createBooleanFact(Fact<?> fact, InferenceEngine inferenceEngine) {
+    private static final Fact createBooleanFact(Fact fact, InferenceEngine inferenceEngine) {
         Boolean valeur = inferenceEngine.askBooleanValue(fact.getQuestion());
         return new BooleanFact(fact.getName(), valeur, 0, null);
     }
@@ -166,7 +166,7 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link FloatFact} avec la valeur obtenue.
      */
-    private static final Fact<Float> createFloatFact(Fact<?> fact, InferenceEngine inferenceEngine) {
+    private static final Fact createFloatFact(Fact fact, InferenceEngine inferenceEngine) {
         Float valeur = inferenceEngine.askFloatValue(fact.getQuestion());
         return new FloatFact(fact.getName(), valeur, 0, null);
     }
@@ -178,7 +178,7 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link StringFact} avec la valeur obtenue.
      */
-    private static final Fact<String> createStringFact(Fact<?> fact, InferenceEngine inferenceEngine) {
+    private static final Fact createStringFact(Fact fact, InferenceEngine inferenceEngine) {
         String valeur = inferenceEngine.askStringValue(fact.getQuestion());
         return new StringFact(fact.getName(), valeur, 0, null);
     }
@@ -190,7 +190,7 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
      */
-    private static final Fact<LocalDateTime> createDateTimeFact(Fact<?> fact, InferenceEngine inferenceEngine) {
+    private static final Fact createDateTimeFact(Fact fact, InferenceEngine inferenceEngine) {
         LocalDateTime valeur = inferenceEngine.askDateTimeValue(fact.getQuestion());
         return new DateTimeFact(fact.getName(), valeur, 0, null);
     }

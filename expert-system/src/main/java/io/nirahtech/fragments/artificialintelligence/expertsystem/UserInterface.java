@@ -18,7 +18,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
  *   ui.displayRules(rules);
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 public interface UserInterface extends Interrogator {
@@ -28,7 +28,7 @@ public interface UserInterface extends Interrogator {
      * 
      * @param fact La liste des faits à afficher.
      */
-    void displayFacts(List<Fact<?>> fact);
+    void displayFacts(List<Fact> fact);
 
     /**
      * Affiche une liste de règles à l'utilisateur.

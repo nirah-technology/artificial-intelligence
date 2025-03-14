@@ -13,10 +13,10 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFac
  * pour déduire de nouveaux faits à partir de faits existants.
  * <p>
  * La structure de la règle suit le format logique :
+ * </p>
  * <pre>
  *   IF (prémisses) THEN (conclusion)
  * </pre>
- * </p>
  * La règle est composée de :
  * - Un nom {@code name}, pour identifier la règle.
  * - Une liste de prémisses {@code premisses}, qui sont les faits nécessaires pour appliquer la règle.
@@ -29,13 +29,13 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFac
  * 
  * La règle peut être convertie en chaîne de caractères et utilisée pour l'analyse de texte sous un format humain.
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 public class Rule {
     private final String name;
-    private final List<Fact<?>> premisses;
-    private Fact<?> conclusion;
+    private final List<Fact> premisses;
+    private Fact conclusion;
 
     /**
      * Crée une règle avec un nom, une liste de prémisses et une conclusion.
@@ -44,7 +44,7 @@ public class Rule {
      * @param premisses La liste des prémisses de la règle.
      * @param conclusion La conclusion de la règle.
      */
-    Rule(String name, List<Fact<?>> premisses, Fact<?> conclusion) {
+    public Rule(String name, List<Fact> premisses, Fact conclusion) {
         this.name = name;
         this.premisses = premisses;
         this.conclusion = conclusion;
@@ -64,7 +64,7 @@ public class Rule {
      * 
      * @return La liste des prémisses.
      */
-    List<Fact<?>> getPremisses() {
+    List<Fact> getPremisses() {
         return premisses;
     }
 
@@ -73,7 +73,7 @@ public class Rule {
      * 
      * @return La conclusion.
      */
-    Fact<?> getConclusion() {
+    Fact getConclusion() {
         return conclusion;
     }
 
@@ -82,7 +82,7 @@ public class Rule {
      * 
      * @param premisses La nouvelle liste des prémisses.
      */
-    void setPremisses(List<Fact<?>> premisses) {
+    void setPremisses(List<Fact> premisses) {
         this.premisses.clear();
         this.premisses.addAll(premisses);
     }
@@ -92,7 +92,7 @@ public class Rule {
      * 
      * @param conclusion La nouvelle conclusion.
      */
-    void setConclusion(Fact<?> conclusion) {
+    void setConclusion(Fact conclusion) {
         this.conclusion = conclusion;
     }
 
@@ -108,7 +108,7 @@ public class Rule {
         String chaine = this.name + " : IF (";
 
         StringJoiner sj = new StringJoiner(" AND ");
-        for (Fact<?> fait : this.premisses) {
+        for (Fact fait : this.premisses) {
             sj.add(fait.toString());
         }
 
@@ -139,15 +139,15 @@ public class Rule {
             String[] premissesConclusion = ruleAsString.split("THEN");
             if (premissesConclusion.length == 2) {
                 // Lecture des premisses
-                List<Fact<?>> premisses = new ArrayList<>();
+                List<Fact> premisses = new ArrayList<>();
                 String[] premissesStr = premissesConclusion[0].split(" AND ");
                 for (String chaine : premissesStr) {
-                    Fact<?> premisse = FactsFactory.createFact(chaine.trim());
+                    Fact premisse = FactsFactory.createFact(chaine.trim());
                     premisses.add(premisse);
                 }
                 // Lecture de la conclusion
                 String conclusionStr = premissesConclusion[1].trim();
-                Fact<?> conclusion = FactsFactory.createFact(conclusionStr);
+                Fact conclusion = FactsFactory.createFact(conclusionStr);
                 // Création de la règle et ajout à la base
                 rule = new Rule(name, premisses, conclusion);
             }

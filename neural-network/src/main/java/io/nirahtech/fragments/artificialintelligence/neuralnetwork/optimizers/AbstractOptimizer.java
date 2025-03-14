@@ -16,6 +16,16 @@ public abstract class AbstractOptimizer implements Optimizer {
     protected double learningRate;
 
     /**
+     * Constructeur par défaut pour la classe {@link AbstractOptimizer}.
+     * <p>
+     * Ce constructeur initialise le taux d'apprentissage à une valeur par défaut de 0.01.
+     * </p>
+     */
+    public AbstractOptimizer() {
+        this.learningRate = 0.01; // Valeur par défaut du taux d'apprentissage
+    }
+
+    /**
      * Obtient le taux d'apprentissage de l'optimiseur.
      * <p>
      * Cette méthode renvoie le taux d'apprentissage actuellement utilisé par l'optimiseur.

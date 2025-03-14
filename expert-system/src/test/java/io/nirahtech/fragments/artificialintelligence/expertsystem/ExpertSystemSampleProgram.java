@@ -102,12 +102,12 @@ public class ExpertSystemSampleProgram implements UserInterface {
 
 
     @Override
-    public void displayFacts(List<Fact<?>> facts) {
+    public void displayFacts(List<Fact> facts) {
         String res = "Solution(s) trouvée(s) : \n"; 
-        Collections.sort(facts, (Fact<?> f1, Fact<?> f2) -> {
+        Collections.sort(facts, (Fact f1, Fact f2) -> {
             return Integer.compare(f2.getLevel(), f1.getLevel());
         });
-        for(Fact<?> f : facts) {
+        for(Fact f : facts) {
             if (f.getLevel() != 0) {
                 res += f.toString() + "\n";
             }

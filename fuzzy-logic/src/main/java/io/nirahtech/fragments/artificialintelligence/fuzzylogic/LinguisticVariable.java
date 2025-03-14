@@ -13,6 +13,11 @@ import java.util.List;
  * "Basse", "Moyenne" et "Haute", chacune avec un ensemble flou qui décrit les degrés d'appartenance pour différentes
  * températures.
  * 
+ * @param name Name
+ * @param minValue MinValue
+ * @param maxValue Max Value
+ * @param values values
+ * 
  * @see LinguisticValue
  * @see FuzzySet
  */

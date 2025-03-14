@@ -10,6 +10,9 @@ package io.nirahtech.fragments.artificialintelligence.fuzzylogic;
  * Par exemple, une valeur linguistique pourrait être "Haute température" où l'ensemble flou représente les températures 
  * qui peuvent être considérées comme "hautes", en fonction du contexte (e.g., un ensemble flou en forme de triangle ou de trapèze).
  * 
+ * @param name name
+ * @param fuzzySet fuzzySet
+ * 
  * @see FuzzySet
  */
 public record LinguisticValue(String name, FuzzySet fuzzySet) {

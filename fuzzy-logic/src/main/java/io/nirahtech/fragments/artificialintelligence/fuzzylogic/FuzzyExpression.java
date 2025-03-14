@@ -6,6 +6,9 @@ package io.nirahtech.fragments.artificialintelligence.fuzzylogic;
  * 
  * Exemple : une expression floue pourrait être "Température IS Haute", où "Température" est une variable 
  * linguistique et "Haute" est une valeur linguistique associée à cette variable.
+ * 
+ * @param variable Variable
+ * @param linguisticValueName linguisticValueName
  */
 public record FuzzyExpression(LinguisticVariable variable, String linguisticValueName) {
 

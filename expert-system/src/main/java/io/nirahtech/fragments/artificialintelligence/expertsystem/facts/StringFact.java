@@ -16,12 +16,12 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
  * <p>La classe {@code StringFact} fournit un constructeur permettant de définir ces éléments lors de la création d'un fait.</p>
  * 
  * @see TypeFact
- * @see io.nirahtech.fragments.artificialintelligence.expertsystem.Fact
+ * @see Fact
  * 
  * @author VotreNom
  * @version 1.0
  */
-public final class StringFact extends TypeFact<String> {
+public final class StringFact extends TypeFact {
 
     /**
      * Constructeur permettant de créer un fait de type {@code String}.

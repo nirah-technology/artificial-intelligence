@@ -17,7 +17,7 @@ import java.util.List;
  *   List<Rule> allRules = registry.getRules();
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 final class RulesRegistry {

@@ -6,7 +6,7 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
  * <p>Un fait booléen est une déclaration qui peut être soit vraie soit fausse.
  * Par exemple, "Le moteur fonctionne-t-il ?" peut être un fait booléen avec les valeurs "true" ou "false".</p>
  */
-public final class BooleanFact extends TypeFact<Boolean> {
+public final class BooleanFact extends TypeFact {
 
     /**
      * Construit un fait booléen avec les informations fournies.
@@ -23,7 +23,7 @@ public final class BooleanFact extends TypeFact<Boolean> {
     @Override
     public String toString() { 
         String res = ""; 
-        if (!this.value.booleanValue()) { 
+        if (!(boolean)this.value) { 
             res += "!"; 
         } 
         res += this.name + " (" + this.level + ")"; 

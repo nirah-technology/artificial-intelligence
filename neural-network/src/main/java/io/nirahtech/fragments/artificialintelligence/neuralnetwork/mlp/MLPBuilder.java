@@ -6,7 +6,6 @@ import java.util.List;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralLayer;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.functions.ActivationFunction;
-import io.nirahtech.fragments.artificialintelligence.neuralnetwork.functions.ActivationFunctions;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.optimizers.Optimizer;
 
 /**
@@ -95,6 +94,13 @@ public final class MLPBuilder {
         return this;
     }
 
+    /**
+     * Définit la taille de la couche d'entrée du MLP et sa fonction d'activation.
+
+     * @param size Nombre de neurones dans la couche de sortie.
+     * @param function Fonction d'activation à utiliser.
+     * @return {@code this} pour un chaînage fluide.
+     */
     public MLPBuilder inputLayerSize(final int size, final ActivationFunction function) {
         this.activationFunctionForInputLayer = function;
         return this.inputLayerSize(size);
@@ -111,6 +117,12 @@ public final class MLPBuilder {
         return this;
     }
 
+    /**
+     * Définit la taille de la couche de sortie du MLP et sa fonction d'activation.
+     * @param size Nombre de neurones dans la couche de sortie.
+     * @param function Fonction d'activation à utiliser.
+     * @return {@code this} pour un chaînage fluide.
+     */
     public MLPBuilder outputLayerSize(final int size, final ActivationFunction function) {
         this.activationFunctionForOutputLayer = function;
         return this.outputLayerSize(size);
@@ -128,12 +140,23 @@ public final class MLPBuilder {
         return this;
     }
 
+    /**
+     * Ajoute une couche caché dans le model
+     * @param size Nombre de neuronnes à créer dans la couche.
+     * @param function Fonction d'activation à déclencher dans la couche.
+     * @return {@code this} pour un chaînage fluide.
+     */
     public MLPBuilder addHiddenLayer(final int size, ActivationFunction function) {
         this.hiddenLayersSizes.add(size);
         this.activationFunctionForHiddenLayers.add(function);
         return this;
     }
 
+    /**
+     * Défini le nombre de fonctionnalité (caractéristiques) que prendre en entré la couche d'entrée.
+     * @param size Nombre de neurones en entrée.
+     * @return {@code this} pour un chaînage fluide.
+     */
     public MLPBuilder featuresSize(final int size) {
         this.featuresSize = size;
         return this.inputLayerSize(size);

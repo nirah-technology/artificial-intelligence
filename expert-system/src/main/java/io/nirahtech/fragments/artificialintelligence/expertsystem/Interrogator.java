@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
  *   int age = interrogator.askIntegerValue("Quel est votre âge ?");
  * </pre>
  * 
- * @author [Votre nom]
+ * @author Nicolas METIVIER
  * @version 1.0
  */
 public interface Interrogator {

@@ -4,9 +4,8 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 /**
  * Interface générique représentant un fait dans le système expert.
  * 
- * @param <T> Type de la valeur du fait.
  */
-public interface Fact<T> {
+public interface Fact {
     
     /**
      * Retourne le nom du fait.
@@ -18,7 +17,7 @@ public interface Fact<T> {
      * Retourne la valeur associée au fait.
      * @return La valeur du fait.
      */
-    T getValue();
+    Object getValue();
     
     /**
      * Retourne le niveau d'importance du fait.

@@ -7,6 +7,9 @@ package io.nirahtech.fragments.artificialintelligence.fuzzylogic;
  * Elle est principalement utilisée dans le cadre des fonctions d'appartenance en logique floue, où chaque point représente
  * une valeur d'appartenance à un ensemble flou.
  * 
+ * @param x X
+ * @param y Y
+ * 
  * @see FuzzySet
  */
 public record Point(double x, double y) implements Comparable<Point> {

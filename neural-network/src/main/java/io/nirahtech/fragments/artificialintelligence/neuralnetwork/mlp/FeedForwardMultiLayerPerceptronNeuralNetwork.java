@@ -17,6 +17,9 @@ import io.nirahtech.fragments.artificialintelligence.neuralnetwork.optimizers.Op
 public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends AbstractNeuralNetwork {
     private static final long serialVersionUID = 1L;
 
+    /**
+     * FOnction d'optimisation.
+     */
     private final Optimizer optimizer;
 
 
@@ -27,6 +30,7 @@ public final class FeedForwardMultiLayerPerceptronNeuralNetwork extends Abstract
      * @param hiddenLayers les couches cachées du réseau de neurones.
      * @param outputLayer la couche de sortie du réseau de neurones.
      * @param learningRate le taux d'apprentissage pour l'optimisation des poids.
+     * @param optimizer la fonciton d'optimisation.
      */
     public FeedForwardMultiLayerPerceptronNeuralNetwork(final NeuralLayer inputLayer, final NeuralLayer[] hiddenLayers, final NeuralLayer outputLayer, final double learningRate, final Optimizer optimizer) {
         super(inputLayer, hiddenLayers, outputLayer, learningRate);

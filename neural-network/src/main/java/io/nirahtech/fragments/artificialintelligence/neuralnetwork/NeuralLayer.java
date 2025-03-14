@@ -211,6 +211,10 @@ public class NeuralLayer implements Serializable {
         return this.neurones.length;
     }
 
+    /**
+     * Compte le nombre de poids dans la couche.
+     * @return Le nombre de poids dans la couche.
+     */
     public int countWeights() {
         int totalWeights = 0;
         for (Neurone neurone : this.neurones) {
@@ -219,6 +223,10 @@ public class NeuralLayer implements Serializable {
         return totalWeights;
     }
 
+    /**
+     * Récupère tout les poids de la couche.
+     * @return Tableau qui contient les poids de la couche.
+     */
     public double[] getWeights() {
         double[] weights = new double[this.countWeights()];
         int index = 0;
@@ -230,6 +238,10 @@ public class NeuralLayer implements Serializable {
         return weights;
     }
 
+    /**
+     * Compte le nombre de paramètres dans la couche.
+     * @return Le nombre de paramètres dans la couche.
+     */
     public long countParameters() {
         /// Poids par neurone = inputSizePerNeurone
         // Biais par neurone = 1

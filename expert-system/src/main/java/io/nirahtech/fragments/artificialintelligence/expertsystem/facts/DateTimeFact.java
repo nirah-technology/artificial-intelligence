@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  * <p>Ce type de fait permet d'associer une valeur temporelle à un événement ou une condition,
  * par exemple : "Dernière révision technique de la machine = 2024-03-12".</p>
  */
-public final class DateTimeFact extends TypeFact<LocalDateTime> {
+public final class DateTimeFact extends TypeFact {
 
     /**
      * Construit un fait temporel avec les informations fournies.

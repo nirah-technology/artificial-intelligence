@@ -9,9 +9,14 @@ import java.util.List;
  * 
  * Les règles floues sont généralement de la forme :
  * <pre>
- * IF <prémisse1> AND <prémisse2> AND ... THEN <conclusion>
+ * IF [prémisse1] AND [prémisse2] AND ... THEN [conclusion]
  * </pre>
  * Une règle floue permet de déduire une valeur de sortie (conclusion) à partir de plusieurs conditions (prémisses) en utilisant la logique floue.
+
+ * @param antecedents Premisses
+ * @param conclusion Conclusion
+ * 
+ * @see FuzzyExpression
  */
 public record FuzzyRule(List<FuzzyExpression> antecedents, FuzzyExpression conclusion) {
 
@@ -19,7 +24,7 @@ public record FuzzyRule(List<FuzzyExpression> antecedents, FuzzyExpression concl
      * Parse une règle floue exprimée sous la forme d'une chaîne de caractères, dans un format humain.
      * Le format attendu pour la règle est le suivant :
      * <pre>
-     * IF <prémisse1> AND <prémisse2> AND ... THEN <conclusion>
+     * IF [prémisse1] AND [prémisse2] AND ... THEN [conclusion]
      * </pre>
      * 
      * Exemple de règle : "IF température IS HAUTE AND humidité IS BASSE THEN ventilation IS ON"

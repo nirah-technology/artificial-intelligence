@@ -117,12 +117,45 @@ public interface NeuralNetwork extends Trainer, Serializable {
      * @return Le nombre total de poids dans le réseau.
      */
     int countWeights();
-
+    /**
+     * Compte le nombre total de paramètres dans le réseau de neurones (poids + biais).
+     * 
+     * @return Le nombre total de paramètres.
+     */
     long countParameters();
 
+    /**
+     * Récupère la couche d'entrée du réseau de neurones.
+     * 
+     * @return La couche d'entrée.
+     */
     NeuralLayer getInputLayer();
+
+    /**
+     * Récupère toutes les couches cachées du réseau de neurones.
+     * 
+     * @return Une collection des couches cachées.
+     */
     Collection<NeuralLayer> getHiddenLayers();
+
+    /**
+     * Récupère la couche de sortie du réseau de neurones.
+     * 
+     * @return La couche de sortie.
+     */
     NeuralLayer getOutputLayer();
+
+    /**
+     * Récupère toutes les couches du réseau de neurones, y compris l'entrée, les couches cachées et la sortie.
+     * 
+     * @return Une collection de toutes les couches du réseau.
+     */
     Collection<NeuralLayer> getAllLayers();
+
+    /**
+     * Récupère les poids du réseau de neurones sous forme de tableau unidimensionnel.
+     * 
+     * @return Les poids du réseau sous forme de tableau unidimensionnel.
+     */
     double[] getWeights();
 }
