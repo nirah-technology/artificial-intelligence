@@ -1,10 +1,10 @@
 package io.nirahtech.fragments.artificialintelligence.neuralnetwork;
 
 import java.io.Console;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Logger;
-import java.util.stream.Stream;
 
 import javax.swing.JFrame;
 
@@ -39,8 +39,14 @@ public class NeuralNetworkSampleApplication {
 
         // Exemple: réseau pour le problème XOR (2 entrées, 1 couche cachée de 2 neurones, 1 sortie)
         MLPBuilder builder = NeuralNetworkFactory.multiLayerPerceptron();
+        
+        int totalNeuronsPerLayer = 6;
         builder.inputLayerSize(2);
-        builder.addHiddenLayer(6, ActivationFunctions.TANH.getFunction());
+
+        for (int i = 0; i < 1; i++) {
+            builder.addHiddenLayer(totalNeuronsPerLayer, ActivationFunctions.TANH.getFunction());
+        }
+
         builder.outputLayerSize(1, ActivationFunctions.SIGMOID.getFunction());
         builder.learningRate(0.1);
         // builder.learningRate(0.01);
@@ -48,25 +54,22 @@ public class NeuralNetworkSampleApplication {
         System.out.println(reseau.countParameters());
         
         // Données d'entraînement XOR
-        // List<double[]> inputs = new ArrayL
-        double[][] inputsData = {
-            {10, 10},
-            {0, 1},
-            {9, 4},
-            {1, 1},
-            {5, 6}
-        };
-        
-        double[][] expectedOutputs = {
-            {0},
-            {1},
-            {1},
-            {0},
-            {0}
-        };
+        List<double[]> inputs = new ArrayList<>();
+        List<double[]> expectedOutputs = new ArrayList<>();
+        final int min = 0;
+        final int max = 5;
+        for (int i = 0; i < 1_000; i++) {
+            int x = ThreadLocalRandom.current().nextInt(min, max + 1);
+            int y = ThreadLocalRandom.current().nextInt(min, max + 1);
+            int output = (x == y) ? 0 : 1;
+            inputs.add(new double[] {x, y});
+            expectedOutputs.add(new double[] {output});
+        }
+        double[][] inputsData = inputs.toArray(new double[0][0]);
+        double[][] outputs = expectedOutputs.toArray(new double[0][0]);
         
         // Entraîner le réseau
-        reseau.train(inputsData, expectedOutputs, 100_000, 0.001);
+        reseau.train(inputsData, outputs, 100_000, 0.001);
         
         long memApres = getUsedMemory();
         float memoryUsedInBytes = memApres - memAvant;
@@ -77,10 +80,6 @@ public class NeuralNetworkSampleApplication {
 
         // Tester le réseau
         System.out.println("Tests après entraînement:");
-        for (int i = 0; i < inputsData.length; i++) {
-            double[] sorties = reseau.evaluate(inputsData[i]);
-            System.out.println(inputsData[i][0] + " XOR " + inputsData[i][1] + " = " + sorties[0]);
-        }
 
         // Créer la fenêtre principale
         JFrame frame = new JFrame("Réseau de Neurones");

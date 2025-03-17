@@ -166,7 +166,7 @@ public class NeuralLayer implements Serializable {
             Softmax softmax = (Softmax) this.activationFunction;
             this.lastOutputs = softmax.applyToArray(this.lastOutputs);
             for (int i = 0; i < this.neurones.length; i++) {
-                this.neurones[i].output = this.lastOutputs[i];
+                this.neurones[i].output= (this.lastOutputs[i]);
             }
         }
 

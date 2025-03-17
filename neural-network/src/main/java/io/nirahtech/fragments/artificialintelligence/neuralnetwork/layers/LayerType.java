@@ -1,0 +1,29 @@
+package io.nirahtech.fragments.artificialintelligence.neuralnetwork.layers;
+
+public enum LayerType {
+    FULLY_CONNECTED,
+    INPUT,
+    OUTPUT,
+    EMBEDDING,
+    CONVOLUTIONAL_1D,
+    CONVOLUTIONAL_2D,
+    LSTM,
+    GRU,
+    RNN,
+    ATTENTION,
+    MULTI_HEAD_ATTENTION,
+    SELF_ATTENTION,
+    AVERAGE_POOLING,
+    MAX_POOLING,
+    BATCH_NORMALIZATION,
+    GROUP_NORMALIZATION,
+    INSTANCE_NORMALIZATION,
+    LAYER_NORMALIZATION,
+    DROPOUT,
+    SPATIAL_DROPOUT,
+    RESHAPE,
+    FLATTEN,
+    POSITIONAL_ENCODING,
+    ENCODER,
+    DECODER
+}

@@ -6,6 +6,7 @@ import java.util.List;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralLayer;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralNetwork;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.functions.ActivationFunction;
+import io.nirahtech.fragments.artificialintelligence.neuralnetwork.layers.LayerType;
 import io.nirahtech.fragments.artificialintelligence.neuralnetwork.optimizers.Optimizer;
 
 /**
@@ -106,6 +107,11 @@ public final class MLPBuilder {
         return this.inputLayerSize(size);
     }
 
+    public MLPBuilder inputLayerSize(final LayerType layerType, final int size, final ActivationFunction function) {
+        this.activationFunctionForInputLayer = function;
+        return this.inputLayerSize(size);
+    }
+
     /**
      * Définit la taille de la couche de sortie du MLP.
      *
@@ -116,6 +122,7 @@ public final class MLPBuilder {
         this.outputLayerSize = size;
         return this;
     }
+    
 
     /**
      * Définit la taille de la couche de sortie du MLP et sa fonction d'activation.
