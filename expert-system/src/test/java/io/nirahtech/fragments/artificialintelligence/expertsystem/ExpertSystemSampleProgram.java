@@ -1,9 +1,12 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Collections;
 import java.util.List;
 
@@ -22,17 +25,7 @@ public class ExpertSystemSampleProgram implements UserInterface {
         
         // Ajout des règles
         System.out.println("** Ajout des règles **");
-        expertSystem.addRule("R1 : IF (Ordre=3(Quel est l'ordre?)) THEN Triangle");
-        expertSystem.addRule("R2 : IF (Triangle AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Triangle Rectangle");
-        expertSystem.addRule("R3 : IF (Triangle AND Cotes Egaux=2(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Isocèle"); 
-        expertSystem.addRule("R4 : IF (Triangle Rectangle AND Triangle Isocèle) THEN Triangle Rectangle Isocèle"); 
-        expertSystem.addRule("R5 : IF (Triangle AND Cotes Egaux=3(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Equilateral"); 
-        expertSystem.addRule("R6 : IF (Ordre=4(Quel est l'ordre ?)) THEN Quadrilatère"); 
-        expertSystem.addRule("R7 : IF (Quadrilatère AND Cotes Paralleles=2(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Trapeze"); 
-        expertSystem.addRule("R8 : IF (Quadrilatère AND Cotes Paralleles=4(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Parallélogramme"); 
-        expertSystem.addRule("R9 : IF (Parallélogramme AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Rectangle"); 
-        expertSystem.addRule("R10 : IF (Parallélogramme AND Cotes Egaux=4(Combien la figure a-t-elle de côtés égaux ?)) THEN Losange"); 
-        expertSystem.addRule("R11 : IF (Rectangle AND Losange THEN Carré"); 
+        expertSystem.addRulesFromFile(new File("src/test/resources/rules.txt"));
          
         // Résolution
         System.out.println("\n** Résolution **");
@@ -40,8 +33,8 @@ public class ExpertSystemSampleProgram implements UserInterface {
     }
 
     @Override
-    public int askIntegerValue(String question) {
-        System.out.println(question);
+    public int askIntegerValue(Question question) {
+        System.out.print(question.text());
         try { 
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             return Integer.decode(br.readLine()); 
@@ -52,9 +45,9 @@ public class ExpertSystemSampleProgram implements UserInterface {
     }
 
     @Override
-    public boolean askBooleanValue(String question) {
+    public boolean askBooleanValue(Question question) {
         try {
-            System.out.println(question + " (oui, non)");
+            System.out.print(question.text() + " (oui, non)");
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             String res = br.readLine();
             return (res.equals("oui"));
@@ -65,8 +58,8 @@ public class ExpertSystemSampleProgram implements UserInterface {
     }
 
     @Override
-    public String askStringValue(String question) {
-        System.out.println(question);
+    public String askStringValue(Question question) {
+        System.out.print(question.text());
         try { 
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             return br.readLine(); 
@@ -77,8 +70,8 @@ public class ExpertSystemSampleProgram implements UserInterface {
     }
 
     @Override
-    public float askFloatValue(String question) {
-        System.out.println(question);
+    public float askFloatValue(Question question) {
+        System.out.print(question.text());
         try { 
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             return Float.parseFloat(br.readLine()); 
@@ -89,11 +82,35 @@ public class ExpertSystemSampleProgram implements UserInterface {
     }
 
     @Override
-    public LocalDateTime askDateTimeValue(String question) {
-        System.out.println(question+ " (YYYY-MM-DD HH:MM:SS, YYYY-MM-DD, HH:MM:SS)");
+    public LocalDateTime askDateTimeValue(Question question) {
+        System.out.print(question.text()+ " (YYYY-MM-DD HH:MM:SS)");
         try { 
             BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             return LocalDateTime.parse(br.readLine()); 
+        }
+        catch (Exception e) { 
+            return null; 
+        } 
+    }
+
+    @Override
+    public LocalDate askDateValue(Question question) {
+        System.out.print(question.text()+ " (YYYY-MM-DD)");
+        try { 
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            return LocalDate.parse(br.readLine()); 
+        }
+        catch (Exception e) { 
+            return null; 
+        } 
+    }
+
+    @Override
+    public LocalTime askTimeValue(Question question) {
+        System.out.print(question.text()+ " (HH:MM:SS)");
+        try { 
+            BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            return LocalTime.parse(br.readLine()); 
         }
         catch (Exception e) { 
             return null; 

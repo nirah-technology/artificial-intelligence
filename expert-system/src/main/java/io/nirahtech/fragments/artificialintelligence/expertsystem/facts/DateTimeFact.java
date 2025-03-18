@@ -2,6 +2,8 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
 import java.time.LocalDateTime;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * Représente un fait de type date et heure dans le système expert.
  * 
@@ -18,7 +20,7 @@ public final class DateTimeFact extends TypeFact {
      * @param level Le niveau d'importance du fait.
      * @param question La question associée au fait.
      */
-    public DateTimeFact(String name, LocalDateTime value, int level, String question) {
+    public DateTimeFact(String name, LocalDateTime value, int level, Question question) {
         super(name, value, level, question);
     }
     

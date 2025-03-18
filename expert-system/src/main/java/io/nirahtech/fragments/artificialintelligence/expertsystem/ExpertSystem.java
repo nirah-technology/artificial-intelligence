@@ -1,6 +1,10 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.util.List;
+
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 
 /**
@@ -45,6 +49,14 @@ public final class ExpertSystem {
      */
     public void addRule(final String ruleAsHumanFormat) {
         this.inferenceEngine.addRule(ruleAsHumanFormat);
+    }
+
+    public void addRulesFromFile(final File file) {
+        try (FileReader fileReader = new FileReader(file); BufferedReader bufferedReader = new BufferedReader(fileReader)) {
+            bufferedReader.lines().forEach(this::addRule);
+        } catch (Exception e) {
+            
+        }
     }
 
     /**

@@ -1,8 +1,11 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
+
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFactory;
 
@@ -57,7 +60,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur entière fournie par l'utilisateur.
      */
     @Override
-    public int askIntegerValue(String question) {
+    public int askIntegerValue(Question question) {
         return this.userInterface.askIntegerValue(question);
     }
 
@@ -70,7 +73,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur booléenne fournie par l'utilisateur.
      */
     @Override
-    public boolean askBooleanValue(String question) {
+    public boolean askBooleanValue(Question question) {
         return this.userInterface.askBooleanValue(question);
     }
 
@@ -83,7 +86,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur flottante fournie par l'utilisateur.
      */
     @Override
-    public float askFloatValue(String question) {
+    public float askFloatValue(Question question) {
         return this.userInterface.askFloatValue(question);
     }
 
@@ -96,7 +99,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
     @Override
-    public String askStringValue(String question) {
+    public String askStringValue(Question question) {
         return this.userInterface.askStringValue(question);
     }
 
@@ -109,8 +112,34 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalDateTime askDateTimeValue(String question) {
+    public LocalDateTime askDateTimeValue(Question question) {
         return this.userInterface.askDateTimeValue(question);
+    }
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
+     * 
+     * Cette méthode délègue la question à l'interface utilisateur.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
+     */
+    @Override
+    public LocalDate askDateValue(Question question) {
+        return this.userInterface.askDateValue(question);
+    }
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
+     * 
+     * Cette méthode délègue la question à l'interface utilisateur.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
+     */
+    @Override
+    public LocalTime askTimeValue(Question question) {
+        return this.userInterface.askTimeValue(question);
     }
 
     /**

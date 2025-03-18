@@ -1,12 +1,16 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.InferenceEngine;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
 
 /**
  * La classe {@code FactsFactory} fournit des méthodes pour créer des objets {@link Fact} à partir
@@ -78,6 +82,12 @@ public final class FactsFactory {
             else if (classe.equals(Class.forName(DateTimeFact.class.getName()))) {
                 newFact = createDateTimeFact(fact, inferenceEngine);
             }
+            else if (classe.equals(Class.forName(DateFact.class.getName()))) {
+                newFact = createDateFact(fact, inferenceEngine);
+            }
+            else if (classe.equals(Class.forName(TimeFact.class.getName()))) {
+                newFact = createTimeFact(fact, inferenceEngine);
+            }
             else {
                 newFact = null;
             }
@@ -106,7 +116,11 @@ public final class FactsFactory {
         if (matcher.find()) {
             String name = matcher.group(1).trim();
             String valueStr = matcher.group(2);
-            String question = matcher.group(3);
+            String questionAsString = matcher.group(3);
+            Question question = null;
+            if (Objects.nonNull(questionAsString)) {
+                question = Question.of(questionAsString);
+            }
             
             if (valueStr != null) {
                 valueStr = valueStr.trim();
@@ -121,6 +135,12 @@ public final class FactsFactory {
                     } else if (valueStr.matches("\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}")) {
                         LocalDateTime dateTime = LocalDateTime.parse(valueStr, DATE_FORMATTER);
                         return new DateTimeFact(name, dateTime, 0, question);
+                    } else if (valueStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                        LocalDate dateTime = LocalDate.parse(valueStr, DATE_FORMATTER);
+                        return new DateFact(name, dateTime, 0, question);
+                    } else if (valueStr.matches("\\d{2}:\\d{2}:\\d{2}")) {
+                        LocalTime dateTime = LocalTime.parse(valueStr, DATE_FORMATTER);
+                        return new TimeFact(name, dateTime, 0, question);
                     } else {
                         return new StringFact(name, valueStr, 0, question);
                     }
@@ -193,5 +213,29 @@ public final class FactsFactory {
     private static final Fact createDateTimeFact(Fact fact, InferenceEngine inferenceEngine) {
         LocalDateTime valeur = inferenceEngine.askDateTimeValue(fact.getQuestion());
         return new DateTimeFact(fact.getName(), valeur, 0, null);
+    }
+
+    /**
+     * Crée un fait de type {@link DateTimeFact} en interrogeant le moteur d'inférence.
+     * 
+     * @param fact L'objet {@link Fact} de type DateTime à créer.
+     * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
+     * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
+     */
+    private static final Fact createDateFact(Fact fact, InferenceEngine inferenceEngine) {
+        LocalDate valeur = inferenceEngine.askDateValue(fact.getQuestion());
+        return new DateFact(fact.getName(), valeur, 0, null);
+    }
+
+    /**
+     * Crée un fait de type {@link DateTimeFact} en interrogeant le moteur d'inférence.
+     * 
+     * @param fact L'objet {@link Fact} de type DateTime à créer.
+     * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
+     * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
+     */
+    private static final Fact createTimeFact(Fact fact, InferenceEngine inferenceEngine) {
+        LocalTime valeur = inferenceEngine.askTimeValue(fact.getQuestion());
+        return new TimeFact(fact.getName(), valeur, 0, null);
     }
 }

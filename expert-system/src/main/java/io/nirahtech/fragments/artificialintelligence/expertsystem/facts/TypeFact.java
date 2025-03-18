@@ -1,5 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * La classe abstraite {@code TypeFact} sert de base pour la création de faits de différents types
  * dans un système expert. Elle implémente l'interface {@link Fact}, permettant de définir les comportements
@@ -40,7 +42,7 @@ public abstract class TypeFact implements Fact {
     /**
      * La question associée au fait, utilisée pour clarifier ou interroger le fait dans un contexte donné.
      */
-    protected final String question;
+    protected final Question question;
 
     /**
      * Constructeur permettant d'initialiser un fait avec un nom, une valeur, un niveau d'importance et une question.
@@ -50,7 +52,7 @@ public abstract class TypeFact implements Fact {
      * @param level Le niveau d'importance du fait.
      * @param question La question associée au fait.
      */
-    protected TypeFact(String name, Object value, int level, String question) {
+    protected TypeFact(String name, Object value, int level, Question question) {
         this.name = name;
         this.value = value;
         this.level = level;
@@ -103,7 +105,7 @@ public abstract class TypeFact implements Fact {
      * @return La question associée au fait.
      */
     @Override
-    public String getQuestion() {
+    public Question getQuestion() {
         return question;
     }
 

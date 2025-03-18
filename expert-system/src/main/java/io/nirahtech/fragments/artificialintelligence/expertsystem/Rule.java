@@ -154,4 +154,8 @@ public class Rule {
         }
         return rule;
     }
+
+    public static RuleBuilder builder() {
+        return new RuleBuilder();
+    }
 }

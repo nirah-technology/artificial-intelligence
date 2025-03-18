@@ -1,6 +1,8 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 /**
  * L'interface {@code Interrogator} définit les méthodes permettant d'interroger un utilisateur
@@ -29,7 +31,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur entière fournie par l'utilisateur.
      */
-    int askIntegerValue(String question);
+    int askIntegerValue(Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur booléenne.
@@ -37,7 +39,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur booléenne fournie par l'utilisateur.
      */
-    boolean askBooleanValue(String question);
+    boolean askBooleanValue(Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur sous forme de chaîne de caractères.
@@ -45,7 +47,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
-    String askStringValue(String question);
+    String askStringValue(Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur flottante.
@@ -53,7 +55,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur flottante fournie par l'utilisateur.
      */
-    float askFloatValue(String question);
+    float askFloatValue(Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
@@ -61,5 +63,21 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
-    LocalDateTime askDateTimeValue(String question);
+    LocalDateTime askDateTimeValue(Question question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDate}.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur de type {@code LocalDate} fournie par l'utilisateur.
+     */
+    LocalDate askDateValue(Question question);
+
+    /**
+     * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalTime}.
+     * 
+     * @param question La question à poser à l'utilisateur.
+     * @return La valeur de type {@code LocalTime} fournie par l'utilisateur.
+     */
+    LocalTime askTimeValue(Question question);
 }

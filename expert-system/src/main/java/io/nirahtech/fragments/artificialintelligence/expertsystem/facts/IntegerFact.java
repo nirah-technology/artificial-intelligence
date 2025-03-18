@@ -1,5 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * La classe {@code IntegerFact} représente un fait de type {@code Integer}, utilisé dans un système expert.
  * Un fait dans ce contexte est une déclaration contenant une information sous forme d'un entier.
@@ -32,7 +34,7 @@ public final class IntegerFact extends TypeFact {
      * @param level Le niveau d'importance du fait, utilisé pour prioriser ou filtrer les faits.
      * @param question La question associée à ce fait, qui pourrait par exemple être utilisée pour clarifier ou vérifier l'information.
      */
-    public IntegerFact(String name, Integer value, int level, String question) {
+    public IntegerFact(String name, Integer value, int level, Question question) {
         super(name, value, level, question);
     }
     

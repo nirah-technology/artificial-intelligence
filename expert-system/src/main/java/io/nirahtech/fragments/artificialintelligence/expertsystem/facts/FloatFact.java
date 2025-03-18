@@ -1,5 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * La classe {@code FloatFact} représente un fait de type {@code Float}, utilisé dans un système expert.
  * Un fait dans ce contexte est une déclaration qui contient une information, ici sous forme d'un nombre à virgule flottante.
@@ -32,7 +34,7 @@ public final class FloatFact extends TypeFact {
      * @param level Le niveau d'importance du fait, utilisé pour prioriser ou filtrer les faits.
      * @param question La question associée à ce fait, qui pourrait par exemple être utilisée pour clarifier ou vérifier l'information.
      */
-    public FloatFact(String name, Float value, int level, String question) {
+    public FloatFact(String name, Float value, int level, Question question) {
         super(name, value, level, question);
     }
     

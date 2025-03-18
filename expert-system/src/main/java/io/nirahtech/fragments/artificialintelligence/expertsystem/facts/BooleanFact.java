@@ -1,5 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * Représente un fait de type booléen dans le système expert.
  * 
@@ -16,7 +18,7 @@ public final class BooleanFact extends TypeFact {
      * @param level Le niveau d'importance du fait.
      * @param question La question associée au fait.
      */
-    public BooleanFact(String name, Boolean value, int level, String question) {
+    public BooleanFact(String name, Boolean value, int level, Question question) {
         super(name, value, level, question);
     }
 

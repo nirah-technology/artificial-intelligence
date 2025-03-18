@@ -1,5 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+
 /**
  * La classe {@code StringFact} représente un fait de type {@code String}, utilisé dans un système expert.
  * Un fait dans ce contexte est une déclaration contenant une information sous forme de chaîne de caractères.
@@ -32,7 +34,7 @@ public final class StringFact extends TypeFact {
      * @param level Le niveau d'importance du fait, utilisé pour prioriser ou filtrer les faits.
      * @param question La question associée à ce fait, qui pourrait par exemple être utilisée pour clarifier ou vérifier l'information.
      */
-    public StringFact(String name, String value, int level, String question) {
+    public StringFact(String name, String value, int level, Question question) {
         super(name, value, level, question);
     }
     

@@ -1,5 +1,6 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.facts;
 
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
 
 /**
  * Interface générique représentant un fait dans le système expert.
@@ -29,7 +30,7 @@ public interface Fact {
      * Retourne la question associée au fait.
      * @return La question associée.
      */
-    String getQuestion();
+    Question getQuestion();
     
     /**
      * Modifie le niveau d'importance du fait.
