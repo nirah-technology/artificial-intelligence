@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
 
 /**
  * La classe {@code ExpertSystem} représente un système expert qui utilise un moteur d'inférence
@@ -24,6 +25,8 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
  */
 public final class ExpertSystem {
 
+    private static final Log LOGGER = Log.getLogger(ExpertSystem.class);
+
     /** Le moteur d'inférence utilisé pour ajouter des règles et résoudre des faits. */
     private final InferenceEngine inferenceEngine;
 
@@ -34,7 +37,13 @@ public final class ExpertSystem {
      * @throws NullPointerException Si {@code userInterface} est nul.
      */
     public ExpertSystem(final UserInterface userInterface) {
+        if (userInterface == null) {
+            LOGGER.error("L'interface utilisateur ne peut pas être nulle.");
+            throw new NullPointerException("UserInterface ne peut pas être nul");
+        }
+        LOGGER.info("Initialisation du système expert.");
         this.inferenceEngine = new InferenceEngine(userInterface);
+        LOGGER.info("Système expert initialisé avec succès.");
     }
 
     /**
@@ -48,14 +57,53 @@ public final class ExpertSystem {
      * @throws IllegalArgumentException Si la règle fournie est invalide ou ne peut pas être analysée.
      */
     public void addRule(final String ruleAsHumanFormat) {
+        if (ruleAsHumanFormat == null || ruleAsHumanFormat.isBlank()) {
+            LOGGER.warning("Tentative d'ajout d'une règle vide ou nulle.");
+            throw new IllegalArgumentException("La règle fournie est invalide.");
+        }
+        LOGGER.info("Ajout d'une règle: " + ruleAsHumanFormat);
         this.inferenceEngine.addRule(ruleAsHumanFormat);
+        LOGGER.info("Règle ajoutée avec succès.");
     }
 
-    public void addRulesFromFile(final File file) {
+    /**
+     * Ajoute une règle au moteur d'inférence.
+     * 
+     * Cette méthode permet d'ajouter une règle au moteur d'inférence. La règle est fournie
+     * sous forme d'un objet Java. Le moteur d'inférence utilisera cette règle pour tirer des conclusions lors de la résolution des faits.
+     * 
+     * @param rule La règle à ajouter.
+     * @throws IllegalArgumentException Si la règle fournie est invalide ou ne peut pas être analysée.
+     */
+    public void addRule(final Rule rule) {
+        if (rule == null) {
+            LOGGER.warning("Tentative d'ajout d'une règle nulle.");
+            throw new IllegalArgumentException("La règle ne peut pas être nulle.");
+        }
+        LOGGER.info("Ajout d'une règle objet: " + rule);
+        this.inferenceEngine.addRule(rule);
+        LOGGER.info("Règle ajoutée avec succès.");
+    }
+
+    /**
+     * Charge un ensemble de règles défini dans un fichier et les ajoute au moteur d'inférence.
+     * 
+     * @param file Le fichier qui contient des règles sous forme d'une chaîne de caractères dans un format lisible par un humain.
+     */
+    public void loadAndAddRules(final File file) {
+        if (file == null || !file.exists()) {
+            LOGGER.error("Fichier des règles introuvable: " + (file != null ? file.getAbsolutePath() : "null"));
+            throw new IllegalArgumentException("Le fichier des règles est invalide ou inexistant.");
+        }
+        LOGGER.info("Chargement des règles depuis le fichier: " + file.getAbsolutePath());
         try (FileReader fileReader = new FileReader(file); BufferedReader bufferedReader = new BufferedReader(fileReader)) {
-            bufferedReader.lines().forEach(this::addRule);
+            bufferedReader.lines().forEach(rule -> {
+                LOGGER.debug("Lecture de la règle: " + rule);
+                this.addRule(rule);
+            });
+            LOGGER.info("Toutes les règles ont été chargées avec succès.");
         } catch (Exception e) {
-            
+            LOGGER.error("Erreur lors du chargement des règles: " + e.getMessage());
         }
     }
 
@@ -69,6 +117,9 @@ public final class ExpertSystem {
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
     public List<Fact> resolve() {
-        return this.inferenceEngine.resolve();
+        LOGGER.info("Démarrage du processus de résolution des faits.");
+        List<Fact> results = this.inferenceEngine.resolve();
+        LOGGER.info("Résolution terminée. Nombre de faits trouvés: " + results.size());
+        return results;
     }
 }

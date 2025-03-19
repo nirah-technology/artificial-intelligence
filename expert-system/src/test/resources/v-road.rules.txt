@@ -1,0 +1,471 @@
+### 🔑 Problèmes de connexion au compte  
+R1 : IF (Problème=Connexion(Êtes-vous connecté à votre compte ?)) THEN VérifierIdentifiants
+R2 : IF (VérifierIdentifiants AND Échec(Le problème persiste après vérification des identifiants ?)) THEN RéinitialisationMotDePasse
+R3 : IF (RéinitialisationMotDePasse AND Succès(Nouveau mot de passe fonctionnel ?)) THEN ConnexionRéussie
+R4 : IF (RéinitialisationMotDePasse AND Échec(Nouveau mot de passe fonctionnel ?)) THEN ContacterSupportTechnique
+R5 : IF (Problème=Connexion(Le compte est-il bloqué ?)) THEN DébloquerCompte
+R6 : IF (DébloquerCompte AND Succès(Le compte est-il débloqué ?)) THEN ConnexionRéussie
+R7 : IF (DébloquerCompte AND Échec(Le compte n'est toujours pas débloqué ?)) THEN ContacterSupportTechnique
+R8 : IF (Problème=Connexion(Êtes-vous sur le bon réseau Wi-Fi ?)) THEN VérifierConnexionInternet
+R9 : IF (VérifierConnexionInternet AND Échec(Le réseau est-il stable ?)) THEN VérifierParamètresRéseau
+R10 : IF (VérifierParamètresRéseau AND Succès(Connexion stable ?)) THEN ConnexionRéussie
+R11 : IF (VérifierParamètresRéseau AND Échec(Connexion stable ?)) THEN ContacterSupportTechnique
+R12 : IF (Problème=Connexion(Le navigateur est-il à jour ?)) THEN MettreÀJourNavigateur
+R13 : IF (MettreÀJourNavigateur AND Succès(Le navigateur fonctionne-t-il correctement ?)) THEN ConnexionRéussie
+R14 : IF (MettreÀJourNavigateur AND Échec(Le navigateur ne fonctionne toujours pas ?)) THEN EssayerAutreNavigateur
+R15 : IF (EssayerAutreNavigateur AND Succès(Le problème est-il résolu ?)) THEN ConnexionRéussie
+R16 : IF (EssayerAutreNavigateur AND Échec(Le problème persiste ?)) THEN ContacterSupportTechnique
+
+### 🗺️ Problèmes d’itinéraire & navigation  
+R1 : IF (Problème=Itinéraire(Est-ce que l'itinéraire s'affiche correctement ?)) THEN VérifierParamètresItinéraire
+R2 : IF (VérifierParamètresItinéraire AND Succès(Itinéraire valide ?)) THEN AfficherItinéraire
+R3 : IF (VérifierParamètresItinéraire AND Échec(Itinéraire valide ?)) THEN RecalculerItinéraire
+R4 : IF (RecalculerItinéraire AND Succès(Itinéraire recalculé ?)) THEN AfficherItinéraire
+R5 : IF (RecalculerItinéraire AND Échec(Itinéraire recalculé ?)) THEN ContacterSupportTechnique
+R6 : IF (Problème=Navigation(Le GPS est-il actif et bien connecté ?)) THEN VérifierParamètresGPS
+R7 : IF (VérifierParamètresGPS AND Succès(GPS fonctionne correctement ?)) THEN NavigationCorrecte
+R8 : IF (VérifierParamètresGPS AND Échec(GPS ne fonctionne pas ?)) THEN RedémarrerAppareil
+R9 : IF (RedémarrerAppareil AND Succès(GPS fonctionne après redémarrage ?)) THEN NavigationCorrecte
+R10 : IF (RedémarrerAppareil AND Échec(GPS toujours inactif ?)) THEN VérifierMisesÀJour
+R11 : IF (VérifierMisesÀJour AND Succès(Mise à jour effectuée ?)) THEN VérifierGPS
+R12 : IF (VérifierMisesÀJour AND Échec(Mise à jour impossible ?)) THEN ContacterSupportTechnique
+R13 : IF (Problème=Itinéraire(Des points de passage sont-ils incorrects ?)) THEN VérifierCoordonnéesPointDePassage
+R14 : IF (VérifierCoordonnéesPointDePassage AND Succès(Coordonnées correctes ?)) THEN MettreÀJourItinéraire
+R15 : IF (VérifierCoordonnéesPointDePassage AND Échec(Coordonnées incorrectes ?)) THEN RechercherPointDePassage
+R16 : IF (RechercherPointDePassage AND Succès(Nouveau point de passage trouvé ?)) THEN MettreÀJourItinéraire
+R17 : IF (RechercherPointDePassage AND Échec(Nouveau point de passage introuvable ?)) THEN ContacterSupportTechnique
+R18 : IF (Problème=Navigation(Le recalcul de l’itinéraire prend trop de temps ?)) THEN VérifierConnexionInternet
+R19 : IF (VérifierConnexionInternet AND Succès(Connection stable ?)) THEN RéessayerRecalculItinéraire
+R20 : IF (VérifierConnexionInternet AND Échec(Connection instable ?)) THEN VérifierParamètresRéseau
+R21 : IF (VérifierParamètresRéseau AND Succès(Réseau stable ?)) THEN RéessayerRecalculItinéraire
+R22 : IF (VérifierParamètresRéseau AND Échec(Réseau instable ?)) THEN ContacterSupportTechnique
+
+### 📡 Problèmes d’affichage de la carte  
+R1 : IF (Problème=AffichageCarte(La carte ne s'affiche-t-elle pas du tout ?)) THEN VérifierConnexionInternet
+R2 : IF (VérifierConnexionInternet AND Échec(Connexion internet stable ?)) THEN VérifierParamètresRéseau
+R3 : IF (VérifierParamètresRéseau AND Succès(Réseau stable ?)) THEN RedémarrerAppareil
+R4 : IF (RedémarrerAppareil AND Succès(La carte s'affiche après redémarrage ?)) THEN AffichageCorrect
+R5 : IF (RedémarrerAppareil AND Échec(La carte ne s'affiche toujours pas ?)) THEN ContacterSupportTechnique
+R6 : IF (VérifierConnexionInternet AND Succès(Connexion internet stable ?)) THEN VérifierParamètresCarte
+R7 : IF (VérifierParamètresCarte AND Succès(Paramètres de la carte corrects ?)) THEN RedémarrerApplication
+R8 : IF (RedémarrerApplication AND Succès(La carte s'affiche après redémarrage de l'application ?)) THEN AffichageCorrect
+R9 : IF (RedémarrerApplication AND Échec(La carte ne s'affiche toujours pas ?)) THEN ContacterSupportTechnique
+R10 : IF (Problème=AffichageCarte(La carte est-elle figée ou ne bouge-t-elle pas ?)) THEN VérifierAccéléromètre
+R11 : IF (VérifierAccéléromètre AND Succès(Accéléromètre fonctionnel ?)) THEN VérifierParamètresCarte
+R12 : IF (VérifierParamètresCarte AND Succès(Paramètres de la carte corrects ?)) THEN VérifierMisesÀJourCarte
+R13 : IF (VérifierMisesÀJourCarte AND Succès(Mise à jour effectuée ?)) THEN AffichageCorrect
+R14 : IF (VérifierMisesÀJourCarte AND Échec(Mise à jour impossible ?)) THEN ContacterSupportTechnique
+R15 : IF (Problème=AffichageCarte(La carte est floue ou illisible ?)) THEN VérifierRésolutionÉcran
+R16 : IF (VérifierRésolutionÉcran AND Succès(Résolution correcte ?)) THEN AjusterZoomCarte
+R17 : IF (AjusterZoomCarte AND Succès(Zoom ajusté correctement ?)) THEN AffichageCorrect
+R18 : IF (AjusterZoomCarte AND Échec(Zoom ne s'ajuste pas correctement ?)) THEN RedémarrerAppareil
+R19 : IF (RedémarrerAppareil AND Succès(La carte est-elle lisible après redémarrage ?)) THEN AffichageCorrect
+R20 : IF (RedémarrerAppareil AND Échec(La carte reste floue ?)) THEN ContacterSupportTechnique
+R21 : IF (Problème=AffichageCarte(Les éléments de la carte ne sont pas chargés ?)) THEN VérifierParamètresCarte
+R22 : IF (VérifierParamètresCarte AND Succès(Paramètres de la carte corrects ?)) THEN VérifierConnexionInternet
+R23 : IF (VérifierConnexionInternet AND Échec(Connexion stable ?)) THEN VérifierRéseauLocal
+R24 : IF (VérifierRéseauLocal AND Succès(Réseau stable ?)) THEN RedémarrerApplication
+R25 : IF (RedémarrerApplication AND Succès(La carte se charge correctement après redémarrage ?)) THEN AffichageCorrect
+R26 : IF (RedémarrerApplication AND Échec(La carte ne se charge toujours pas ?)) THEN ContacterSupportTechnique 
+
+### 🚀 Problèmes de performance & stabilité  
+R1 : IF (Problème=Performance(Le temps de réponse est-il trop long ?)) THEN VérifierConnexionInternet
+R2 : IF (VérifierConnexionInternet AND Échec(Connexion internet stable ?)) THEN VérifierParamètresRéseau
+R3 : IF (VérifierParamètresRéseau AND Succès(Réseau stable ?)) THEN VérifierChargeServeur
+R4 : IF (VérifierChargeServeur AND Succès(Serveur sous charge acceptable ?)) THEN VérifierUtilisationMémoire
+R5 : IF (VérifierUtilisationMémoire AND Échec(Mémoire insuffisante ?)) THEN LibérerMémoire
+R6 : IF (LibérerMémoire AND Succès(Mémoire libérée ?) AND Succès(Temps de réponse amélioré ?)) THEN PerformanceOptimale
+R7 : IF (LibérerMémoire AND Échec(Mémoire libérée ?) OR Échec(Temps de réponse amélioré ?)) THEN RedémarrerAppareil
+R8 : IF (RedémarrerAppareil AND Succès(Temps de réponse amélioré après redémarrage ?)) THEN PerformanceOptimale
+R9 : IF (RedémarrerAppareil AND Échec(Temps de réponse toujours lent après redémarrage ?)) THEN ContacterSupportTechnique
+R10 : IF (Problème=Stabilité(L'application se ferme-t-elle de manière inattendue ?)) THEN VérifierMisesÀJourApplication
+R11 : IF (VérifierMisesÀJourApplication AND Succès(Mise à jour effectuée ?)) THEN TesterStabilité
+R12 : IF (TesterStabilité AND Succès(Application stable après mise à jour ?)) THEN StabilitéOk
+R13 : IF (TesterStabilité AND Échec(Application toujours instable après mise à jour ?)) THEN RéinstallerApplication
+R14 : IF (RéinstallerApplication AND Succès(Application stable après réinstallation ?)) THEN StabilitéOk
+R15 : IF (RéinstallerApplication AND Échec(Application toujours instable après réinstallation ?)) THEN ContacterSupportTechnique
+R16 : IF (Problème=Performance(L'application est-elle lente à démarrer ?)) THEN VérifierProcessusEnCours
+R17 : IF (VérifierProcessusEnCours AND Succès(Processus inutiles arrêtés ?)) THEN VérifierUtilisationProcesseur
+R18 : IF (VérifierUtilisationProcesseur AND Échec(Utilisation excessive du processeur ?)) THEN FermerApplicationsSecondaires
+R19 : IF (FermerApplicationsSecondaires AND Succès(Processeur moins sollicité ?)) THEN TesterDémarrage
+R20 : IF (TesterDémarrage AND Succès(Application démarre plus rapidement ?)) THEN PerformanceOptimale
+R21 : IF (FermerApplicationsSecondaires AND Échec(Processeur toujours sollicité ?)) THEN VérifierParamètresSystème
+R22 : IF (VérifierParamètresSystème AND Succès(Système optimisé ?)) THEN TesterDémarrage
+R23 : IF (VérifierParamètresSystème AND Échec(Système non optimisé ?)) THEN ContacterSupportTechnique
+R24 : IF (Problème=Stabilité(Des erreurs ou crashs récurrents se produisent ?)) THEN VérifierLogsApplication
+R25 : IF (VérifierLogsApplication AND Succès(Erreurs identifiées ?)) THEN AnalyserErreur
+R26 : IF (AnalyserErreur AND Succès(Cause identifiée ?)) THEN AppliquerCorrection
+R27 : IF (AppliquerCorrection AND Succès(Application stable après correction ?)) THEN StabilitéOk
+R28 : IF (AppliquerCorrection AND Échec(Application toujours instable ?)) THEN ContacterSupportTechnique
+R29 : IF (Problème=Performance(Le temps de réponse est-il plus lent en dehors de certaines zones ?)) THEN VérifierProblèmesRéseauLocal
+R30 : IF (VérifierProblèmesRéseauLocal AND Succès(Réseau local stable ?)) THEN VérifierServeurLocal
+R31 : IF (VérifierServeurLocal AND Succès(Serveur local fonctionnel ?)) THEN TesterPerformanceGénérale
+R32 : IF (TesterPerformanceGénérale AND Succès(Performance améliorée ?)) THEN PerformanceOptimale
+R33 : IF (VérifierProblèmesRéseauLocal AND Échec(Réseau local instable ?)) THEN VérifierParamètresRéseau
+R34 : IF (VérifierParamètresRéseau AND Succès(Réseau stable ?)) THEN TesterPerformanceGénérale
+R35 : IF (VérifierParamètresRéseau AND Échec(Réseau instable ?)) THEN ContacterSupportTechnique 
+
+### 💳 Problèmes de paiement  
+R1 : IF (Problème=Paiement(Le paiement a-t-il échoué ?)) THEN VérifierInformationsCarte
+R2 : IF (VérifierInformationsCarte AND Succès(Informations valides ?)) THEN VérifierSoldeCompte
+R3 : IF (VérifierSoldeCompte AND Succès(Solde suffisant ?)) THEN VérifierMéthodePaiement
+R4 : IF (VérifierMéthodePaiement AND Succès(Méthode de paiement valide ?)) THEN RéessayerPaiement
+R5 : IF (RéessayerPaiement AND Succès(Paiement réussi après réessai ?)) THEN PaiementReussi
+R6 : IF (RéessayerPaiement AND Échec(Paiement toujours échoué ?)) THEN ContacterSupportTechnique
+R7 : IF (VérifierInformationsCarte AND Échec(Informations incorrectes ?)) THEN MettreÀJourInformationsCarte
+R8 : IF (MettreÀJourInformationsCarte AND Succès(Informations mises à jour ?)) THEN RéessayerPaiement
+R9 : IF (MettreÀJourInformationsCarte AND Échec(Mise à jour échouée ?)) THEN ContacterSupportTechnique
+R10 : IF (Problème=Paiement(Paiement est-il en attente ?)) THEN VérifierStatutPaiement
+R11 : IF (VérifierStatutPaiement AND Succès(Paiement en cours de traitement ?)) THEN AttendreConfirmationPaiement
+R12 : IF (AttendreConfirmationPaiement AND Succès(Paiement confirmé ?)) THEN PaiementReussi
+R13 : IF (AttendreConfirmationPaiement AND Échec(Paiement toujours en attente ?)) THEN ContacterSupportTechnique
+R14 : IF (Problème=Paiement(Les frais de transaction sont-ils appliqués ?) ) THEN VérifierConditionsTarification
+R15 : IF (VérifierConditionsTarification AND Succès(Conditions correctes ?)) THEN VérifierTarifAppliqué
+R16 : IF (VérifierTarifAppliqué AND Succès(Tarif correct ?)) THEN PaiementReussi
+R17 : IF (VérifierTarifAppliqué AND Échec(Tarif incorrect ?)) THEN ContacterSupportTechnique
+R18 : IF (Problème=Paiement(Le mode de paiement est-il rejeté ?)) THEN VérifierLimitesCarte
+R19 : IF (VérifierLimitesCarte AND Succès(Limites suffisantes ?)) THEN ContacterBanque
+R20 : IF (ContacterBanque AND Succès(Réponse de la banque reçue ?)) THEN VérifierPaiementRejeté
+R21 : IF (VérifierPaiementRejeté AND Succès(Paiement rejeté par la banque ?)) THEN RéessayerPaiement
+R22 : IF (VérifierPaiementRejeté AND Échec(Paiement toujours rejeté ?)) THEN ContacterSupportTechnique
+R23 : IF (Problème=Paiement(Le paiement a-t-il été facturé deux fois ?)) THEN VérifierHistoriquePaiement
+R24 : IF (VérifierHistoriquePaiement AND Succès(Paiement facturé une fois seulement ?)) THEN PaiementReussi
+R25 : IF (VérifierHistoriquePaiement AND Échec(Paiement facturé deux fois ?)) THEN ContacterSupportTechnique
+R26 : IF (Problème=Paiement(Le code de sécurité a-t-il été refusé ?)) THEN VérifierCodeDeSécurité
+R27 : IF (VérifierCodeDeSécurité AND Succès(Code correct ?)) THEN RéessayerPaiement
+R28 : IF (VérifierCodeDeSécurité AND Échec(Code incorrect ?)) THEN MettreÀJourCodeSécurité
+R29 : IF (MettreÀJourCodeSécurité AND Succès(Code mis à jour ?)) THEN RéessayerPaiement
+R30 : IF (MettreÀJourCodeSécurité AND Échec(Mise à jour échouée ?)) THEN ContacterSupportTechnique
+R31 : IF (Problème=Paiement(Paiement effectué, mais accès non accordé ?)) THEN VérifierStatutAbonnement
+R32 : IF (VérifierStatutAbonnement AND Succès(Abonnement actif ?)) THEN VérifierActivationAccès
+R33 : IF (VérifierActivationAccès AND Succès(Accès activé ?)) THEN AccèsValidé
+R34 : IF (VérifierActivationAccès AND Échec(Accès non activé ?)) THEN ContacterSupportTechnique
+R35 : IF (Problème=Paiement(Le mode de paiement n'est-il pas accepté ?) ) THEN VérifierMéthodeDePaiementDisponible
+R36 : IF (VérifierMéthodeDePaiementDisponible AND Succès(Méthode valide ?)) THEN RéessayerPaiement
+R37 : IF (VérifierMéthodeDePaiementDisponible AND Échec(Méthode non valide ?)) THEN ContacterSupportTechnique
+
+### 🔋 Problèmes d'autonomie de la batterie
+R1 : IF (Problème=Autonomie faible(Êtes-vous en train d'utiliser une fonctionnalité de V-Road nécessitant une consommation élevée de batterie, comme la navigation en temps réel ?)) THEN VérifierModeEconomieBatterie
+R2 : IF (VérifierModeEconomieBatterie AND ModeEconomieBatterie=OFF(Le mode d’économie d’énergie est-il activé ?)) THEN ActiverModeEconomieBatterie
+R3 : IF (ModeEconomieBatterie=ON(Le mode d’économie d’énergie est-il activé ?)) THEN VérifierApplicationsEnArrièrePlan
+R4 : IF (VérifierApplicationsEnArrièrePlan AND ApplicationsEnArrièrePlan>0(Le nombre d'applications en arrière-plan est-il élevé ?)) THEN FermerApplicationsEnArrièrePlan
+R5 : IF (ApplicationsEnArrièrePlan=0(Le nombre d'applications en arrière-plan est-il élevé ?)) THEN VérifierUtilisationGPS
+R6 : IF (VérifierUtilisationGPS AND GPSUtilisé(Le GPS est-il activé en permanence ?)) THEN DésactiverGPS
+R7 : IF (GPSUtilisé=NON(Le GPS est-il activé en permanence ?)) THEN VérifierParamètresDeLocalisation
+R8 : IF (VérifierParamètresDeLocalisation AND LocalisationHighAccuracy(Le mode "Haute précision" est-il activé ?)) THEN PasserModeEconomiqueDeLocalisation
+R9 : IF (PasserModeEconomiqueDeLocalisation(Le mode économique de localisation est-il sélectionné ?)) THEN VérifierApplicationsDemandantLocalisation
+R10 : IF (VérifierApplicationsDemandantLocalisation AND ApplicationsDemandantLocalisation>0(Le nombre d'applications demandant la localisation est-il élevé ?)) THEN DésactiverAccèsLocalisationApplicationsNonEssentielles
+R11 : IF (ApplicationsDemandantLocalisation=0(Le nombre d'applications demandant la localisation est-il élevé ?)) THEN VérifierBrillanceEcran
+R12 : IF (VérifierBrillanceEcran AND BrillanceEcran>80%(La brillance de l'écran est-elle réglée à plus de 80% ?)) THEN RéduireBrillanceEcran
+R13 : IF (BrillanceEcran<=80%(La brillance de l'écran est-elle réglée à plus de 80% ?)) THEN VérifierConnexionsSansFil
+R14 : IF (VérifierConnexionsSansFil AND ConnexionBluetooth=ON(Le Bluetooth est-il activé en permanence ?)) THEN DésactiverBluetooth
+R15 : IF (ConnexionBluetooth=OFF(Le Bluetooth est-il activé en permanence ?)) THEN VérifierModeAvion
+R16 : IF (VérifierModeAvion AND ModeAvion=OFF(Le mode avion est-il activé ?)) THEN ActiverModeAvion
+R17 : IF (ModeAvion=ON(Le mode avion est-il activé ?)) THEN VérifierNotifications
+R18 : IF (VérifierNotifications AND NotificationsEcran=ON(Les notifications sont-elles activées pour toutes les applications ?)) THEN DésactiverNotificationsNonEssentielles
+R19 : IF (NotificationsEcran=OFF(Les notifications sont-elles activées pour toutes les applications ?)) THEN VérifierMisesAJourAutomatiques
+R20 : IF (VérifierMisesAJourAutomatiques AND MisesAJourAutomatiques=ON(Les mises à jour automatiques des applications sont-elles activées ?)) THEN DésactiverMisesAJourAutomatiques
+R21 : IF (MisesAJourAutomatiques=OFF(Les mises à jour automatiques des applications sont-elles activées ?)) THEN VérifierEtatBatterie
+R22 : IF (VérifierEtatBatterie AND ÉtatBatterie=Faible(Le pourcentage de batterie est-il faible ?)) THEN RechargerBatterie
+R23 : IF (ÉtatBatterie=Chargée(Le pourcentage de batterie est-il faible ?)) THEN VérifierComportementBatterie
+R24 : IF (VérifierComportementBatterie AND BatterieDégonflée(La batterie présente-t-elle des signes de dégradation, comme une forme gonflée ?)) THEN RemplacerBatterie
+R25 : IF (BatterieDégonflée=NON(La batterie présente-t-elle des signes de dégradation, comme une forme gonflée ?)) THEN VérifierUsageLongTerme
+R26 : IF (VérifierUsageLongTerme AND UsageIntensif(Le téléphone est-il utilisé intensivement pendant de longues périodes ?)) THEN EncouragerReposeBatterie
+
+### 🔒 Problèmes de sécurité & confidentialité
+R1 : IF (Problème=AccèsNonAutorisé(Êtes-vous sûr que votre compte est sécurisé par un mot de passe fort ?)) THEN VérifierMotDePasseFort
+R2 : IF (VérifierMotDePasseFort AND MotDePasseFort=NON(Le mot de passe est-il complexe ?)) THEN RecommanderChangementMotDePasse
+R3 : IF (MotDePasseFort=OUI(Le mot de passe est-il complexe ?)) THEN VérifierAuthentificationDeuxFacteurs
+R4 : IF (VérifierAuthentificationDeuxFacteurs AND AuthentificationDeuxFacteurs=OFF(La vérification en deux étapes est-elle activée ?)) THEN ActiverAuthentificationDeuxFacteurs
+R5 : IF (AuthentificationDeuxFacteurs=ON(La vérification en deux étapes est-elle activée ?)) THEN VérifierConnexionSecurisée
+R6 : IF (VérifierConnexionSecurisée AND ConnexionSecurisée=NON(La connexion est-elle sécurisée par HTTPS ?)) THEN RecommanderConnexionVPN
+R7 : IF (ConnexionSecurisée=OUI(La connexion est-elle sécurisée par HTTPS ?)) THEN VérifierAccèsApplicationsSuspicieuses
+R8 : IF (VérifierAccèsApplicationsSuspicieuses AND ApplicationsSuspicieuses=OUI(Avez-vous récemment installé des applications suspectes ou inconnues ?)) THEN DésinstallerApplicationsSuspicieuses
+R9 : IF (ApplicationsSuspicieuses=NON(Avez-vous récemment installé des applications suspectes ou inconnues ?)) THEN VérifierPartageDeDonnees
+R10 : IF (VérifierPartageDeDonnees AND PartageDeDonnees=OUI(Avez-vous partagé des données sensibles avec des applications non sécurisées ?)) THEN RevoirPermissionsApplications
+R11 : IF (PartageDeDonnees=NON(Avez-vous partagé des données sensibles avec des applications non sécurisées ?)) THEN VérifierLogicielsMalveillants
+R12 : IF (VérifierLogicielsMalveillants AND LogicielsMalveillants=OUI(Avez-vous détecté un logiciel malveillant ou des comportements inhabituels ?)) THEN LancerScanAntivirus
+R13 : IF (LogicielsMalveillants=NON(Avez-vous détecté un logiciel malveillant ou des comportements inhabituels ?)) THEN VérifierHistoriqueConnexion
+R14 : IF (VérifierHistoriqueConnexion AND HistoriqueConnexionInhabituel=OUI(Avez-vous remarqué des connexions inhabituelles sur votre compte ?)) THEN BloquerAccesNonAutorise
+R15 : IF (HistoriqueConnexionInhabituel=NON(Avez-vous remarqué des connexions inhabituelles sur votre compte ?)) THEN VérifierConnexionWiFiPublic
+R16 : IF (VérifierConnexionWiFiPublic AND ConnexionWiFiPublic=OUI(Êtes-vous connecté à un réseau Wi-Fi public ou non sécurisé ?)) THEN SeDeconnecterWiFiPublic
+R17 : IF (ConnexionWiFiPublic=NON(Êtes-vous connecté à un réseau Wi-Fi public ou non sécurisé ?)) THEN VérifierSécurisationAppareil
+R18 : IF (VérifierSécurisationAppareil AND SécurisationAppareil=NON(L'appareil est-il sécurisé avec un code PIN, un schéma ou une empreinte digitale ?)) THEN ActiverVerrouillageEcran
+R19 : IF (SécurisationAppareil=OUI(L'appareil est-il sécurisé avec un code PIN, un schéma ou une empreinte digitale ?)) THEN VérifierPermissionsApplications
+R20 : IF (VérifierPermissionsApplications AND PermissionsApplicationsExcessives=OUI(Les applications ont-elles des permissions excessives ou non nécessaires ?)) THEN RevoquerPermissionsApplications
+R21 : IF (PermissionsApplicationsExcessives=NON(Les applications ont-elles des permissions excessives ou non nécessaires ?)) THEN VérifierMisesAJourSysteme
+R22 : IF (VérifierMisesAJourSysteme AND MisesAJourSysteme=NON(Avez-vous effectué les dernières mises à jour de sécurité du système ?)) THEN EffectuerMiseAJourSysteme
+R23 : IF (MisesAJourSysteme=OUI(Avez-vous effectué les dernières mises à jour de sécurité du système ?)) THEN VérifierUtilisationVPN
+R24 : IF (VérifierUtilisationVPN AND UtilisationVPN=NON(Utilisez-vous un VPN pour sécuriser votre connexion Internet ?)) THEN RecommanderUtilisationVPN
+R25 : IF (UtilisationVPN=OUI(Utilisez-vous un VPN pour sécuriser votre connexion Internet ?)) THEN VérifierProtectionAntivirus
+R26 : IF (VérifierProtectionAntivirus AND ProtectionAntivirus=NON(Avez-vous un antivirus actif et à jour sur votre appareil ?)) THEN InstallerAntivirus
+R27 : IF (ProtectionAntivirus=OUI(Avez-vous un antivirus actif et à jour sur votre appareil ?)) THEN VérifierAccesUtilisateursNonAutorises
+R28 : IF (VérifierAccesUtilisateursNonAutorises AND AccesUtilisateursNonAutorises=OUI(Des utilisateurs non autorisés ont-ils accès à votre appareil ?)) THEN RevoquerAccesUtilisateursNonAutorises
+
+### 🔄 Problèmes de synchronisation et de sauvegarde
+R1 : IF (Problème=Synchronisation(La synchronisation des données entre vos appareils fonctionne-t-elle correctement ?)) THEN VérifierConnexionInternet
+R2 : IF (VérifierConnexionInternet AND ConnexionInternet=NON(Êtes-vous connecté à Internet ?)) THEN VérifierConnexionWiFi
+R3 : IF (ConnexionInternet=OUI(Êtes-vous connecté à Internet ?)) THEN VérifierParametresSynchronisation
+R4 : IF (VérifierParametresSynchronisation AND ParametresSynchronisationCorrects=NON(Les paramètres de synchronisation sont-ils correctement configurés ?)) THEN ReconfigurerSynchronisation
+R5 : IF (ParametresSynchronisationCorrects=OUI(Les paramètres de synchronisation sont-ils correctement configurés ?)) THEN VérifierServeurSynchronisation
+R6 : IF (VérifierServeurSynchronisation AND ServeurSynchronisationEnPanne=OUI(Le serveur de synchronisation est-il en panne ?)) THEN VérifierStatusServeur
+R7 : IF (ServeurSynchronisationEnPanne=NON(Le serveur de synchronisation est-il en panne ?)) THEN VérifierErreursSynchronisation
+R8 : IF (VérifierErreursSynchronisation AND ErreursSynchronisation=OUI(Avez-vous rencontré des erreurs lors de la synchronisation ?)) THEN AnalyserLogsSynchronisation
+R9 : IF (ErreursSynchronisation=NON(Avez-vous rencontré des erreurs lors de la synchronisation ?)) THEN VérifierEspaceStockage
+R10 : IF (VérifierEspaceStockage AND EspaceStockageInsuffisant=OUI(L'espace de stockage disponible est-il suffisant ?)) THEN LibérerEspaceStockage
+R11 : IF (EspaceStockageInsuffisant=NON(L'espace de stockage disponible est-il suffisant ?)) THEN VérifierVersionApplication
+R12 : IF (VérifierVersionApplication AND VersionApplicationObsolete=OUI(Avez-vous la dernière version de l'application ?)) THEN MettreAJourApplication
+R13 : IF (VersionApplicationObsolete=NON(Avez-vous la dernière version de l'application ?)) THEN VérifierCompresseurDonnees
+R14 : IF (VérifierCompresseurDonnees AND CompresseurDonnees=OUI(La compression des données est-elle activée pour la synchronisation ?)) THEN DésactiverCompression
+R15 : IF (CompresseurDonnees=NON(La compression des données est-elle activée pour la synchronisation ?)) THEN VérifierCompatibiliteAppareils
+R16 : IF (VérifierCompatibiliteAppareils AND CompatibiliteAppareils=NON(Les appareils sont-ils compatibles pour la synchronisation ?)) THEN VérifierMiseAJourSysteme
+R17 : IF (CompatibiliteAppareils=OUI(Les appareils sont-ils compatibles pour la synchronisation ?)) THEN VérifierModeAvion
+R18 : IF (VérifierModeAvion AND ModeAvion=OUI(L'appareil est-il en mode avion ?)) THEN DésactiverModeAvion
+R19 : IF (ModeAvion=NON(L'appareil est-il en mode avion ?)) THEN VérifierParametresSauvegarde
+R20 : IF (VérifierParametresSauvegarde AND ParametresSauvegardeIncorrects=OUI(Les paramètres de sauvegarde sont-ils correctement configurés ?)) THEN ReconfigurerSauvegarde
+R21 : IF (ParametresSauvegardeIncorrects=NON(Les paramètres de sauvegarde sont-ils correctement configurés ?)) THEN VérifierSauvegardeCloud
+R22 : IF (VérifierSauvegardeCloud AND SauvegardeCloudNonEffectuee=OUI(Avez-vous effectué une sauvegarde dans le cloud récemment ?)) THEN EffectuerSauvegardeCloud
+R23 : IF (SauvegardeCloudNonEffectuee=NON(Avez-vous effectué une sauvegarde dans le cloud récemment ?)) THEN VérifierEchecSauvegarde
+R24 : IF (VérifierEchecSauvegarde AND EchecSauvegarde=OUI(Avez-vous reçu un message d'échec de sauvegarde ?)) THEN AnalyserLogsSauvegarde
+R25 : IF (EchecSauvegarde=NON(Avez-vous reçu un message d'échec de sauvegarde ?)) THEN VérifierHistoriqueSynchronisation
+R26 : IF (VérifierHistoriqueSynchronisation AND HistoriqueSynchronisationAnomalies=OUI(Avez-vous remarqué des anomalies dans l'historique de synchronisation ?)) THEN CorrigerAnomaliesHistorique
+R27 : IF (HistoriqueSynchronisationAnomalies=NON(Avez-vous remarqué des anomalies dans l'historique de synchronisation ?)) THEN VérifierEtatSauvegardeAuto
+R28 : IF (VérifierEtatSauvegardeAuto AND SauvegardeAutoDésactivée=OUI(Avez-vous désactivé la sauvegarde automatique ?)) THEN ActiverSauvegardeAuto
+R29 : IF (SauvegardeAutoDésactivée=NON(Avez-vous désactivé la sauvegarde automatique ?)) THEN VérifierSynchronisationManuelle
+R30 : IF (VérifierSynchronisationManuelle AND SynchronisationManuelleNonEffectuée=OUI(Avez-vous tenté une synchronisation manuelle ?)) THEN LancerSynchronisationManuelle
+
+### 📱 Problèmes d'intégration avec d'autres appareils et accessoires
+R1 : IF (Problème=AppareilNonConnecté(Est-ce que l'appareil est correctement connecté à l'application V-Road ?)) THEN VérifierConnexionBluetooth
+R2 : IF (VérifierConnexionBluetooth AND ConnexionBluetooth=NON(L'appareil est-il connecté via Bluetooth ?)) THEN RéinitialiserConnexionBluetooth
+R3 : IF (ConnexionBluetooth=OUI(L'appareil est-il connecté via Bluetooth ?)) THEN VérifierCompatibiliteAppareil
+R4 : IF (VérifierCompatibiliteAppareil AND CompatibiliteAppareil=NON(L'appareil est-il compatible avec l'application ?)) THEN VérifierVersionFirmwareAppareil
+R5 : IF (CompatibiliteAppareil=OUI(L'appareil est-il compatible avec l'application ?)) THEN VérifierMiseAJourApplication
+R6 : IF (VérifierMiseAJourApplication AND VersionApplicationObsolete=OUI(Avez-vous la dernière version de l'application ?)) THEN MettreAJourApplication
+R7 : IF (VersionApplicationObsolete=NON(Avez-vous la dernière version de l'application ?)) THEN VérifierMiseAJourFirmwareAppareil
+R8 : IF (VérifierMiseAJourFirmwareAppareil AND MiseAJourFirmwareAppareil=NON(Avez-vous mis à jour le firmware de l'appareil ?)) THEN MettreAJourFirmwareAppareil
+R9 : IF (MiseAJourFirmwareAppareil=OUI(Avez-vous mis à jour le firmware de l'appareil ?)) THEN VérifierParametresAppareil
+R10 : IF (VérifierParametresAppareil AND ParametresAppareilIncorrects=OUI(Sont-ils correctement configurés pour l'intégration avec V-Road ?)) THEN ReconfigurerParametresAppareil
+R11 : IF (ParametresAppareilIncorrects=NON(Sont-ils correctement configurés pour l'intégration avec V-Road ?)) THEN VérifierParametresApplication
+R12 : IF (VérifierParametresApplication AND ParametresApplicationIncorrects=OUI(Sont-ils correctement configurés pour l'intégration avec l'appareil ?)) THEN ReconfigurerParametresApplication
+R13 : IF (ParametresApplicationIncorrects=NON(Sont-ils correctement configurés pour l'intégration avec l'appareil ?)) THEN VérifierConnexionWiFi
+R14 : IF (VérifierConnexionWiFi AND ConnexionWiFi=NON(Est-ce que l'appareil est connecté à un réseau WiFi stable ?)) THEN VérifierRéseauWiFi
+R15 : IF (ConnexionWiFi=OUI(Est-ce que l'appareil est connecté à un réseau WiFi stable ?)) THEN VérifierApplicationsConflit
+R16 : IF (VérifierApplicationsConflit AND ApplicationsConflit=OUI(Y a-t-il d'autres applications qui pourraient interférer avec la connexion ?)) THEN FermerAutresApplications
+R17 : IF (ApplicationsConflit=NON(Y a-t-il d'autres applications qui pourraient interférer avec la connexion ?)) THEN VérifierAutorisationsApplication
+R18 : IF (VérifierAutorisationsApplication AND AutorisationsApplicationIncorrectes=OUI(L'application a-t-elle toutes les autorisations nécessaires pour interagir avec l'appareil ?)) THEN ReconfigurerAutorisationsApplication
+R19 : IF (AutorisationsApplicationIncorrectes=NON(L'application a-t-elle toutes les autorisations nécessaires pour interagir avec l'appareil ?)) THEN VérifierPilesAppareil
+R20 : IF (VérifierPilesAppareil AND PilesAppareil=NON(L'appareil a-t-il des piles suffisantes ou est-il bien chargé ?)) THEN RechargerAppareil
+R21 : IF (PilesAppareil=OUI(L'appareil a-t-il des piles suffisantes ou est-il bien chargé ?)) THEN VérifierConnecteursAppareil
+R22 : IF (VérifierConnecteursAppareil AND ConnecteursAppareil=NON(L'appareil est-il bien connecté aux ports ou aux accessoires ?)) THEN VérifierConnecteursPhysiques
+R23 : IF (ConnecteursAppareil=OUI(L'appareil est-il bien connecté aux ports ou aux accessoires ?)) THEN VérifierSynchronisationAccessoires
+R24 : IF (VérifierSynchronisationAccessoires AND SynchronisationAccessoires=NON(L'appareil synchronise-t-il correctement avec les accessoires ?)) THEN SynchroniserManuellement
+R25 : IF (SynchronisationAccessoires=OUI(L'appareil synchronise-t-il correctement avec les accessoires ?)) THEN VérifierModeAvion
+R26 : IF (VérifierModeAvion AND ModeAvion=OUI(L'appareil est-il en mode avion ?)) THEN DésactiverModeAvion
+R27 : IF (ModeAvion=NON(L'appareil est-il en mode avion ?)) THEN VérifierInterférencesRadio
+R28 : IF (VérifierInterférencesRadio AND InterférencesRadio=OUI(L'appareil subit-il des interférences radio ?)) THEN DéplacerAppareilZoneLibérée
+R29 : IF (InterférencesRadio=NON(L'appareil subit-il des interférences radio ?)) THEN VérifierConnectivitéBluetoothAccessoires
+R30 : IF (VérifierConnectivitéBluetoothAccessoires AND ConnectivitéBluetoothAccessoires=NON(L'accessoire est-il bien connecté via Bluetooth ?)) THEN RéinitialiserConnexionBluetoothAccessoires
+
+### 🧑‍🤝‍🧑 Problèmes d'interaction sociale (Groupes, Partage, Notifications)
+R1 : IF (Problème=ImpossibleCréerGroupe(Êtes-vous dans l'interface permettant de créer un groupe ?)) THEN VérifierConnexionCompte
+R2 : IF (VérifierConnexionCompte AND CompteNonConnecté=OUI(Êtes-vous connecté à votre compte ?)) THEN VérifierIdentifiants
+R3 : IF (CompteNonConnecté=NON(Êtes-vous connecté à votre compte ?)) THEN VérifierRôleUtilisateur
+R4 : IF (VérifierRôleUtilisateur AND RôleUtilisateur=NON(Avez-vous les droits nécessaires pour créer un groupe ?)) THEN MettreAJourRôlesUtilisateur
+R5 : IF (RôleUtilisateur=OUI(Avez-vous les droits nécessaires pour créer un groupe ?)) THEN VérifierLimiteGroupes
+R6 : IF (VérifierLimiteGroupes AND LimiteGroupesAtteinte=OUI(Avez-vous atteint le nombre maximum de groupes ?)) THEN SupprimerAncienGroupe
+R7 : IF (LimiteGroupesAtteinte=NON(Avez-vous atteint le nombre maximum de groupes ?)) THEN CréerNouveauGroupe
+R8 : IF (Problème=PartageImpossible(Est-ce que vous avez sélectionné les éléments à partager ?)) THEN VérifierAccèsDonnées
+R9 : IF (VérifierAccèsDonnées AND AccèsDonnées=NON(Avez-vous les droits nécessaires pour partager ces données ?)) THEN VérifierAutorisationsPartage
+R10 : IF (AccèsDonnées=OUI(Avez-vous les droits nécessaires pour partager ces données ?)) THEN VérifierConnexionInternet
+R11 : IF (VérifierConnexionInternet AND ConnexionInternet=NON(Avez-vous une connexion Internet stable ?)) THEN VérifierRéseauWiFi
+R12 : IF (ConnexionInternet=OUI(Avez-vous une connexion Internet stable ?)) THEN VérifierParametresPartage
+R13 : IF (VérifierParametresPartage AND ParametresPartageIncorrects=OUI(Sont-ils correctement configurés pour permettre le partage ?)) THEN ReconfigurerPartage
+R14 : IF (ParametresPartageIncorrects=NON(Sont-ils correctement configurés pour permettre le partage ?)) THEN VérifierCompatibilitéAppareil
+R15 : IF (VérifierCompatibilitéAppareil AND CompatibilitéAppareil=NON(L'appareil est-il compatible avec le type de partage que vous essayez de faire ?)) THEN VérifierVersionAppareil
+R16 : IF (CompatibilitéAppareil=OUI(L'appareil est-il compatible avec le type de partage que vous essayez de faire ?)) THEN VérifierCanalPartage
+R17 : IF (VérifierCanalPartage AND CanalPartage=NON(Avez-vous choisi un canal approprié pour partager ?)) THEN SélectionnerCanalPartageCorrect
+R18 : IF (CanalPartage=OUI(Avez-vous choisi un canal approprié pour partager ?)) THEN VérifierPermissionsPartage
+R19 : IF (VérifierPermissionsPartage AND PermissionsPartage=NON(Les permissions de partage sont-elles activées pour l'utilisateur cible ?)) THEN ActiverPermissionsPartage
+R20 : IF (PermissionsPartage=OUI(Les permissions de partage sont-elles activées pour l'utilisateur cible ?)) THEN ConfirmerPartageRéussi
+R21 : IF (Problème=NotificationNonReçue(Est-ce que la notification a bien été envoyée ?)) THEN VérifierParamètresNotifications
+R22 : IF (VérifierParamètresNotifications AND ParamètresNotifications=NON(Sont-ils activés pour recevoir des notifications ?)) THEN ActiverNotifications
+R23 : IF (ParamètresNotifications=OUI(Sont-ils activés pour recevoir des notifications ?)) THEN VérifierModeNe Pas Déranger
+R24 : IF (VérifierModeNe Pas Déranger AND ModeNePasDéranger=OUI(Le mode "Ne pas déranger" est-il activé ?)) THEN DésactiverModeNePasDéranger
+R25 : IF (ModeNePasDéranger=NON(Le mode "Ne pas déranger" est-il activé ?)) THEN VérifierConnexionNotifications
+R26 : IF (VérifierConnexionNotifications AND ConnexionNotifications=NON(Avez-vous une connexion Internet stable pour recevoir des notifications ?)) THEN VérifierRéseauWiFi
+R27 : IF (ConnexionNotifications=OUI(Avez-vous une connexion Internet stable pour recevoir des notifications ?)) THEN VérifierParamètresApplicationNotifications
+R28 : IF (VérifierParamètresApplicationNotifications AND ParamètresApplicationNotifications=NON(Sont-ils activés pour l'application V-Road ?)) THEN ActiverNotificationsApplication
+R29 : IF (ParamètresApplicationNotifications=OUI(Sont-ils activés pour l'application V-Road ?)) THEN VérifierNotificationsPush
+R30 : IF (VérifierNotificationsPush AND NotificationsPush=NON(Sont-elles activées sur votre appareil ?)) THEN ActiverNotificationsPush
+R31 : IF (NotificationsPush=OUI(Sont-elles activées sur votre appareil ?)) THEN VérifierConfigurationNotificationsUtilisateurs
+R32 : IF (VérifierConfigurationNotificationsUtilisateurs AND ConfigurationNotificationsUtilisateurs=NON(Sont-elles correctement configurées pour vos contacts ?)) THEN ReconfigurerNotificationsUtilisateurs
+R33 : IF (ConfigurationNotificationsUtilisateurs=OUI(Sont-elles correctement configurées pour vos contacts ?)) THEN VérifierReçuNotification
+R34 : IF (VérifierReçuNotification AND ReçuNotification=NON(Avez-vous bien reçu la notification sur votre appareil ?)) THEN RéessayerEnvoiNotification
+R35 : IF (ReçuNotification=OUI(Avez-vous bien reçu la notification sur votre appareil ?)) THEN VérifierProblèmeNotificationAppareil
+
+### 🎨 Problèmes d’interface utilisateur & personnalisation
+R1 : IF (Problème=InterfaceNonRéactive(Avez-vous remarqué que l'interface ne répond pas correctement ?)) THEN VérifierConnexionInternet
+R2 : IF (VérifierConnexionInternet AND ConnexionInternet=NON(Avez-vous une connexion Internet stable ?)) THEN VérifierRéseauWiFi
+R3 : IF (ConnexionInternet=OUI(Avez-vous une connexion Internet stable ?)) THEN VérifierPerformanceAppareil
+R4 : IF (VérifierPerformanceAppareil AND PerformanceAppareil=NON(L'appareil est-il assez performant pour utiliser l'application ?)) THEN FermerApplicationsArrièrePlan
+R5 : IF (PerformanceAppareil=OUI(L'appareil est-il assez performant pour utiliser l'application ?)) THEN VérifierParamètresAffichage
+R6 : IF (VérifierParamètresAffichage AND ParamètresAffichage=NON(Les paramètres d'affichage sont-ils configurés correctement ?)) THEN ReconfigurerParamètresAffichage
+R7 : IF (ParamètresAffichage=OUI(Les paramètres d'affichage sont-ils configurés correctement ?)) THEN VérifierModeSombreLumineux
+R8 : IF (VérifierModeSombreLumineux AND ModeSombreLumineux=NON(Avez-vous activé le mode sombre ou lumineux ?)) THEN ActiverModeSombreLumineux
+R9 : IF (ModeSombreLumineux=OUI(Avez-vous activé le mode sombre ou lumineux ?)) THEN VérifierPersonnalisationÉcranAccueil
+R10 : IF (VérifierPersonnalisationÉcranAccueil AND PersonnalisationÉcranAccueil=NON(L'écran d'accueil est-il personnalisé comme souhaité ?)) THEN PersonnaliserÉcranAccueil
+R11 : IF (PersonnalisationÉcranAccueil=OUI(L'écran d'accueil est-il personnalisé comme souhaité ?)) THEN VérifierMiseEnPageIcônes
+R12 : IF (VérifierMiseEnPageIcônes AND MiseEnPageIcônes=NON(L'agencement des icônes est-il correct ?)) THEN RéorganiserIcônes
+R13 : IF (MiseEnPageIcônes=OUI(L'agencement des icônes est-il correct ?)) THEN VérifierParamètresLangue
+R14 : IF (VérifierParamètresLangue AND ParamètresLangue=NON(Langue de l'application est-elle configurée selon vos préférences ?)) THEN ChangerLangueApplication
+R15 : IF (ParamètresLangue=OUI(Langue de l'application est-elle configurée selon vos préférences ?)) THEN VérifierThèmeCouleurs
+R16 : IF (VérifierThèmeCouleurs AND ThèmeCouleurs=NON(Le thème de couleurs est-il configuré comme vous le souhaitez ?)) THEN ModifierThèmeCouleurs
+R17 : IF (ThèmeCouleurs=OUI(Le thème de couleurs est-il configuré comme vous le souhaitez ?)) THEN VérifierPersonnalisationNotifications
+R18 : IF (VérifierPersonnalisationNotifications AND PersonnalisationNotifications=NON(Avez-vous personnalisé les notifications selon vos préférences ?)) THEN PersonnaliserNotifications
+R19 : IF (PersonnalisationNotifications=OUI(Avez-vous personnalisé les notifications selon vos préférences ?)) THEN VérifierDispositionMenu
+R20 : IF (VérifierDispositionMenu AND DispositionMenu=NON(Le menu est-il disposé comme vous le souhaitez ?)) THEN RéorganiserMenu
+R21 : IF (DispositionMenu=OUI(Le menu est-il disposé comme vous le souhaitez ?)) THEN VérifierIcônesRaccourcis
+R22 : IF (VérifierIcônesRaccourcis AND IcônesRaccourcis=NON(Les icônes de raccourcis sont-elles configurées comme vous le souhaitez ?)) THEN PersonnaliserIcônesRaccourcis
+R23 : IF (IcônesRaccourcis=OUI(Les icônes de raccourcis sont-elles configurées comme vous le souhaitez ?)) THEN VérifierAffichageMultitâches
+R24 : IF (VérifierAffichageMultitâches AND AffichageMultitâches=NON(Le multitâche est-il activé et fonctionnel ?)) THEN ActiverMultitâche
+R25 : IF (AffichageMultitâches=OUI(Le multitâche est-il activé et fonctionnel ?)) THEN VérifierBarreOutilsPersonnalisée
+R26 : IF (VérifierBarreOutilsPersonnalisée AND BarreOutilsPersonnalisée=NON(La barre d'outils est-elle personnalisée comme vous le souhaitez ?)) THEN PersonnaliserBarreOutils
+R27 : IF (BarreOutilsPersonnalisée=OUI(La barre d'outils est-elle personnalisée comme vous le souhaitez ?)) THEN VérifierParamètresAccessibilité
+R28 : IF (VérifierParamètresAccessibilité AND ParamètresAccessibilité=NON(Les paramètres d'accessibilité sont-ils activés correctement ?)) THEN ActiverAccessibilité
+R29 : IF (ParamètresAccessibilité=OUI(Les paramètres d'accessibilité sont-ils activés correctement ?)) THEN VérifierRéactivitéInterface
+R30 : IF (VérifierRéactivitéInterface AND RéactivitéInterface=NON(L'interface est-elle réactive et rapide ?)) THEN FermerApplicationsArrièrePlan
+R31 : IF (RéactivitéInterface=OUI(L'interface est-elle réactive et rapide ?)) THEN ConfirmerPersonnalisationTerminée
+
+### 📦 Problèmes liés aux mises à jour & versions
+R1 : IF (Problème=MiseÀJourÉchouée(Avez-vous rencontré des erreurs lors de la mise à jour de l'application ?)) THEN VérifierConnexionInternet
+R2 : IF (VérifierConnexionInternet AND ConnexionInternet=NON(Avez-vous une connexion Internet stable ?)) THEN VérifierRéseauWiFi
+R3 : IF (ConnexionInternet=OUI(Avez-vous une connexion Internet stable ?)) THEN VérifierEspaceStockageDisponible
+R4 : IF (VérifierEspaceStockageDisponible AND EspaceStockageDisponible=NON(Avez-vous suffisamment d'espace sur votre appareil ?)) THEN LibérerEspaceStockage
+R5 : IF (EspaceStockageDisponible=OUI(Avez-vous suffisamment d'espace sur votre appareil ?)) THEN VérifierVersionCompatible
+R6 : IF (VérifierVersionCompatible AND VersionCompatible=NON(Avez-vous la version minimale requise pour la mise à jour ?)) THEN VérifierMiseÀJourSystème
+R7 : IF (VersionCompatible=OUI(Avez-vous la version minimale requise pour la mise à jour ?)) THEN RedémarrerAppareil
+R8 : IF (RedémarrerAppareil AND MiseÀJourÉchouée=OUI(Avez-vous essayé de redémarrer votre appareil ?)) THEN RéessayerMiseÀJour
+R9 : IF (MiseÀJourÉchouée=OUI(Avez-vous rencontré des erreurs lors de la mise à jour de l'application ?)) THEN ContacterSupportTechnique
+R10 : IF (ContacterSupportTechnique AND RéponseSupport=NON(Avez-vous reçu une réponse du support technique ?)) THEN RelancerSupport
+R11 : IF (RéponseSupport=OUI(Avez-vous reçu une réponse du support technique ?)) THEN SuivreInstructionsMiseÀJour
+R12 : IF (MiseÀJourÉchouée=NON(Avez-vous rencontré des erreurs lors de la mise à jour de l'application ?)) THEN VérifierNouveauxFonctionnalités
+R13 : IF (VérifierNouveauxFonctionnalités AND FonctionnalitésManquantes=OUI(Avez-vous remarqué l'absence de nouvelles fonctionnalités après la mise à jour ?)) THEN VérifierPatchNotes
+R14 : IF (FonctionnalitésManquantes=NON(Avez-vous remarqué l'absence de nouvelles fonctionnalités après la mise à jour ?)) THEN VérifierCompatibilitéAccessoires
+R15 : IF (VérifierCompatibilitéAccessoires AND AccessoiresIncompatibles=OUI(Avez-vous des accessoires qui ne fonctionnent plus après la mise à jour ?)) THEN VérifierPilotesAccessoires
+R16 : IF (AccessoiresIncompatibles=NON(Avez-vous des accessoires qui ne fonctionnent plus après la mise à jour ?)) THEN TesterAutresFonctionnalités
+R17 : IF (TesterAutresFonctionnalités AND ProblèmePersistant=OUI(Le problème persiste après la mise à jour ?)) THEN RéinstallerApplication
+R18 : IF (RéinstallerApplication AND ProblèmePersistant=OUI(Le problème persiste après la mise à jour ?)) THEN EffectuerRéinitialisationUsine
+R19 : IF (RéinstallerApplication AND ProblèmeRésolu=OUI(Le problème a-t-il été résolu après réinstallation ?)) THEN ConfirmerMiseÀJourTerminée
+R20 : IF (ProblèmeRésolu=NON(Le problème a-t-il été résolu après réinstallation ?)) THEN RelancerDemandeSupport
+
+### 🧑‍💻 Problèmes techniques pour les développeurs & intégrateurs
+R1 : IF (Problème=ErreurCompilation(Avez-vous des erreurs de compilation lors de l'intégration du projet ?)) THEN VérifierDépendances
+R2 : IF (VérifierDépendances AND DépendancesManquantes=OUI(Avez-vous vérifié que toutes les dépendances sont correctement installées ?)) THEN InstallerDépendances
+R3 : IF (DépendancesManquantes=NON(Avez-vous vérifié que toutes les dépendances sont correctement installées ?)) THEN VérifierVersionJava
+R4 : IF (VérifierVersionJava AND VersionJavaIncompatible=OUI(Avez-vous la bonne version de Java pour le projet ?)) THEN InstallerVersionJavaCompatible
+R5 : IF (VersionJavaIncompatible=NON(Avez-vous la bonne version de Java pour le projet ?)) THEN VérifierFichiersConfiguration
+R6 : IF (VérifierFichiersConfiguration AND ErreurConfiguration=OUI(Avez-vous vérifié les fichiers de configuration du projet ?)) THEN CorrigerFichiersConfiguration
+R7 : IF (ErreurConfiguration=NON(Avez-vous vérifié les fichiers de configuration du projet ?)) THEN VérifierAPIAppels
+R8 : IF (VérifierAPIAppels AND ErreurAppelAPI=OUI(Avez-vous rencontré des erreurs lors des appels à l'API V-Road ?)) THEN VérifierParamètresAPI
+R9 : IF (ErreurAppelAPI=NON(Avez-vous rencontré des erreurs lors des appels à l'API V-Road ?)) THEN TesterFonctionnalitésAPI
+R10 : IF (TesterFonctionnalitésAPI AND FonctionnalitésNonRéactives=OUI(Avez-vous testé toutes les fonctionnalités de l'API ?)) THEN VérifierLogsServeur
+R11 : IF (FonctionnalitésNonRéactives=NON(Avez-vous testé toutes les fonctionnalités de l'API ?)) THEN VérifierGestionErreurs
+R12 : IF (VérifierGestionErreurs AND GestionErreursDéfaillante=OUI(Avez-vous une gestion des erreurs efficace dans votre code ?)) THEN CorrigerGestionErreurs
+R13 : IF (GestionErreursDéfaillante=NON(Avez-vous une gestion des erreurs efficace dans votre code ?)) THEN VérifierTestsUnitaires
+R14 : IF (VérifierTestsUnitaires AND TestsUnitairesÉchoués=OUI(Avez-vous des tests unitaires échoués ?)) THEN RéécrireTestsUnitaires
+R15 : IF (TestsUnitairesÉchoués=NON(Avez-vous des tests unitaires échoués ?)) THEN VérifierLogsErreurs
+R16 : IF (VérifierLogsErreurs AND LogsInutiles=OUI(Avez-vous des logs inutiles dans votre code ?)) THEN NettoyerLogs
+R17 : IF (LogsInutiles=NON(Avez-vous des logs inutiles dans votre code ?)) THEN VérifierIntégrationContinue
+R18 : IF (VérifierIntégrationContinue AND ProblèmePipeline=OUI(Avez-vous des problèmes d'intégration continue ?)) THEN VérifierConfigurationPipeline
+R19 : IF (ProblèmePipeline=NON(Avez-vous des problèmes d'intégration continue ?)) THEN VérifierCodeDéploiement
+R20 : IF (VérifierCodeDéploiement AND ProblèmeDéploiement=OUI(Avez-vous des erreurs lors du déploiement du projet ?)) THEN VérifierEnvironnementDeDéploiement
+R21 : IF (ProblèmeDéploiement=NON(Avez-vous des erreurs lors du déploiement du projet ?)) THEN VérifierParamètresServeur
+R22 : IF (VérifierParamètresServeur AND ServeurInaccessible=OUI(Avez-vous accès à votre serveur de déploiement ?)) THEN VérifierConnexionServeur
+R23 : IF (ServeurInaccessible=NON(Avez-vous accès à votre serveur de déploiement ?)) THEN VérifierConfigurationRéseau
+R24 : IF (VérifierConfigurationRéseau AND ProblèmeRéseau=OUI(Avez-vous des problèmes de connexion réseau ?)) THEN VérifierRéseauServeur
+R25 : IF (ProblèmeRéseau=NON(Avez-vous des problèmes de connexion réseau ?)) THEN VérifierLogsDéploiement
+R26 : IF (VérifierLogsDéploiement AND LogsProblèmeDéploiement=OUI(Avez-vous des logs relatifs à un problème de déploiement ?)) THEN RésoudreProblèmeDéploiement
+
+### 🏍️ Fonctionnalités spécifiques V-Road  
+R1 : IF (Problème=Fonctionnalité(Le réseau Wi-Fi maillé est-il disponible ?)) THEN VérifierConnectivitéWiFi
+R2 : IF (VérifierConnectivitéWiFi AND Succès(Réseau connecté ?)) THEN VérifierConfigurationRéseauMaillé
+R3 : IF (VérifierConfigurationRéseauMaillé AND Succès(Réseau maillé configuré correctement ?)) THEN ConnexionRéussie
+R4 : IF (VérifierConfigurationRéseauMaillé AND Échec(Réseau mal configuré ?)) THEN ReconfigurerRéseauMaillé
+R5 : IF (ReconfigurerRéseauMaillé AND Succès(Réseau reconfiguré ?)) THEN RéessayerConnexionWiFi
+R6 : IF (ReconfigurerRéseauMaillé AND Échec(Reconfiguration échouée ?)) THEN ContacterSupportTechnique
+R7 : IF (Problème=Fonctionnalité(L'itinéraire proposé est-il incorrect ?)) THEN VérifierSourceDonnéesItinéraire
+R8 : IF (VérifierSourceDonnéesItinéraire AND Succès(Données valides ?)) THEN VérifierParamètresItinéraire
+R9 : IF (VérifierParamètresItinéraire AND Succès(Paramètres corrects ?)) THEN RéessayerGénérationItinéraire
+R10 : IF (RéessayerGénérationItinéraire AND Succès(Itinéraire généré correctement ?)) THEN ItinéraireValidé
+R11 : IF (RéessayerGénérationItinéraire AND Échec(Itinéraire toujours incorrect ?)) THEN ContacterSupportTechnique
+R12 : IF (VérifierSourceDonnéesItinéraire AND Échec(Données incorrectes ?)) THEN VérifierBaseDeDonnéesItinéraire
+R13 : IF (VérifierBaseDeDonnéesItinéraire AND Succès(Données mises à jour ?)) THEN RéessayerGénérationItinéraire
+R14 : IF (VérifierBaseDeDonnéesItinéraire AND Échec(Données incorrectes ou absentes ?)) THEN ContacterSupportTechnique
+R15 : IF (Problème=Fonctionnalité(Les capteurs Android ne fonctionnent-ils pas ?) ) THEN VérifierPermissionsCapteurs
+R16 : IF (VérifierPermissionsCapteurs AND Succès(Permissions accordées ?)) THEN VérifierCompatibilitéCapteurs
+R17 : IF (VérifierCompatibilitéCapteurs AND Succès(Capteurs compatibles ?)) THEN VérifierConfigurationCapteurs
+R18 : IF (VérifierConfigurationCapteurs AND Succès(Capteurs correctement configurés ?)) THEN CapteursValidés
+R19 : IF (VérifierConfigurationCapteurs AND Échec(Capteurs mal configurés ?)) THEN ReconfigurerCapteurs
+R20 : IF (ReconfigurerCapteurs AND Succès(Capteurs reconfigurés ?)) THEN RéessayerFonctionnalité
+R21 : IF (ReconfigurerCapteurs AND Échec(Reconfiguration échouée ?)) THEN ContacterSupportTechnique
+R22 : IF (Problème=Fonctionnalité(La navigation ne suit-elle pas les trajets ?) ) THEN VérifierParamètresNavigation
+R23 : IF (VérifierParamètresNavigation AND Succès(Paramètres corrects ?)) THEN VérifierConnexionGPS
+R24 : IF (VérifierConnexionGPS AND Succès(GPS connecté ?)) THEN VérifierSignalGPS
+R25 : IF (VérifierSignalGPS AND Succès(Signal GPS suffisant ?)) THEN RéessayerNavigation
+R26 : IF (VérifierSignalGPS AND Échec(Signal faible ou perdu ?)) THEN DéplacerVersZoneAvecMeilleurSignal
+R27 : IF (Problème=Fonctionnalité(Le suivi en temps réel ne fonctionne-t-il pas ?) ) THEN VérifierPermissionsSuiviTempsRéel
+R28 : IF (VérifierPermissionsSuiviTempsRéel AND Succès(Permissions accordées ?)) THEN VérifierConfigurationSuiviTempsRéel
+R29 : IF (VérifierConfigurationSuiviTempsRéel AND Succès(Configuration correcte ?)) THEN VérifierServeurSuiviTempsRéel
+R30 : IF (VérifierServeurSuiviTempsRéel AND Succès(Serveur accessible ?)) THEN SuiviTempsRéelActivé
+R31 : IF (VérifierServeurSuiviTempsRéel AND Échec(Serveur inaccessibe ?)) THEN ContacterSupportTechnique
+R32 : IF (VérifierConfigurationSuiviTempsRéel AND Échec(Configuration incorrecte ?)) THEN ReconfigurerSuiviTempsRéel
+R33 : IF (ReconfigurerSuiviTempsRéel AND Succès(Configuration mise à jour ?)) THEN RéessayerSuiviTempsRéel
+R34 : IF (ReconfigurerSuiviTempsRéel AND Échec(Reconfiguration échouée ?)) THEN ContacterSupportTechnique
+R35 : IF (Problème=Fonctionnalité(Le partage d’itinéraire avec d’autres motards ne fonctionne pas ?) ) THEN VérifierPermissionsPartageItinéraire
+R36 : IF (VérifierPermissionsPartageItinéraire AND Succès(Permissions accordées ?)) THEN VérifierConnexionsRéseauMotards
+R37 : IF (VérifierConnexionsRéseauMotards AND Succès(Réseau connecté ?)) THEN VérifierParamètresPartage
+R38 : IF (VérifierParamètresPartage AND Succès(Paramètres corrects ?)) THEN RéessayerPartageItinéraire
+R39 : IF (RéessayerPartageItinéraire AND Succès(Itinéraire partagé avec succès ?)) THEN PartageRéussi
+R40 : IF (RéessayerPartageItinéraire AND Échec(Itinéraire non partagé ?)) THEN ContacterSupportTechnique
+
+### 🆘 Assistance avancée  
+R1 : IF (Problème=AssistanceAvancée(Le système ne répond-il pas après plusieurs tentatives ?)) THEN VérifierÉtatServeurPrincipal
+R2 : IF (VérifierÉtatServeurPrincipal AND Succès(Serveur en ligne ?)) THEN VérifierConnexionBaseDeDonnées
+R3 : IF (VérifierConnexionBaseDeDonnées AND Succès(Base de données accessible ?)) THEN VérifierLogsErreur
+R4 : IF (VérifierLogsErreur AND Succès(Logs sans anomalies ?)) THEN RéinitialiserSystème
+R5 : IF (RéinitialiserSystème AND Succès(Réinitialisation réussie ?)) THEN TesterFonctionnalité
+R6 : IF (RéinitialiserSystème AND Échec(Réinitialisation échouée ?)) THEN ContacterSupportTechniqueAvancé
+R7 : IF (VérifierConnexionBaseDeDonnées AND Échec(Base de données inaccessible ?)) THEN VérifierParamètresConnexionBase
+R8 : IF (VérifierParamètresConnexionBase AND Succès(Paramètres corrects ?)) THEN TesterConnexionBase
+R9 : IF (TesterConnexionBase AND Succès(Connexion réussie ?)) THEN VérifierRécupérationDonnées
+R10 : IF (TesterConnexionBase AND Échec(Connexion échouée ?)) THEN ReconfigurerConnexionBase
+R11 : IF (ReconfigurerConnexionBase AND Succès(Connexion reconfigurée ?)) THEN TesterConnexionBase
+R12 : IF (ReconfigurerConnexionBase AND Échec(Reconfiguration échouée ?)) THEN ContacterSupportTechniqueAvancé
+R13 : IF (Problème=AssistanceAvancée(L’application se bloque lors de l’utilisation d’une fonctionnalité avancée ?)) THEN VérifierVersionLogicielle
+R14 : IF (VérifierVersionLogicielle AND Succès(Version à jour ?)) THEN VérifierCompatibilitéFonctionnalité
+R15 : IF (VérifierCompatibilitéFonctionnalité AND Succès(Fonctionnalité compatible avec l’appareil ?)) THEN VérifierLogsApplication
+R16 : IF (VérifierLogsApplication AND Succès(Logs sans erreurs critiques ?)) THEN RéessayerFonctionnalité
+R17 : IF (RéessayerFonctionnalité AND Succès(Fonctionnalité fonctionnelle ?)) THEN FonctionnalitéRéparée
+R18 : IF (RéessayerFonctionnalité AND Échec(Fonctionnalité toujours bloquée ?)) THEN ContacterSupportTechniqueAvancé
+R19 : IF (VérifierLogsApplication AND Échec(Erreurs critiques dans les logs ?)) THEN AnalyserErreurSystème
+R20 : IF (AnalyserErreurSystème AND Succès(Erreur identifiée ?)) THEN AppliquerSolutionErreur
+R21 : IF (AppliquerSolutionErreur AND Succès(Solution appliquée ?)) THEN RéessayerFonctionnalité
+R22 : IF (AppliquerSolutionErreur AND Échec(Solution non appliquée ?)) THEN ContacterSupportTechniqueAvancé
+R23 : IF (Problème=AssistanceAvancée(Le système rencontre des ralentissements importants ?)) THEN VérifierRessourcesSystème
+R24 : IF (VérifierRessourcesSystème AND Succès(Ressources suffisantes ?)) THEN VérifierProcessusEnCours
+R25 : IF (VérifierProcessusEnCours AND Succès(Aucun processus anormalement gourmand ?)) THEN RéinitialiserSystème
+R26 : IF (RéinitialiserSystème AND Succès(Réinitialisation réussie ?)) THEN VérifierAméliorationPerformance
+R27 : IF (RéinitialiserSystème AND Échec(Réinitialisation échouée ?)) THEN ContacterSupportTechniqueAvancé
+R28 : IF (VérifierProcessusEnCours AND Échec(Processus anormalement gourmand ?)) THEN ArrêterProcessusSuspicion
+R29 : IF (ArrêterProcessusSuspicion AND Succès(Processus arrêté ?)) THEN VérifierPerformance
+R30 : IF (ArrêterProcessusSuspicion AND Échec(Processus non arrêté ?)) THEN ContacterSupportTechniqueAvancé
+R31 : IF (VérifierRessourcesSystème AND Échec(Ressources insuffisantes ?)) THEN LibérerEspaceDisque
+R32 : IF (LibérerEspaceDisque AND Succès(Espace libéré ?)) THEN VérifierPerformance
+R33 : IF (LibérerEspaceDisque AND Échec(Espace non libéré ?)) THEN ContacterSupportTechniqueAvancé
+R34 : IF (Problème=AssistanceAvancée(L’application plante en raison d’un problème d’intégration ?)) THEN VérifierModificationsRécentes
+R35 : IF (VérifierModificationsRécentes AND Succès(Aucune modification majeure ?)) THEN VérifierSystèmeDépendances
+R36 : IF (VérifierSystèmeDépendances AND Succès(Système de dépendances valide ?)) THEN TesterIntégration
+R37 : IF (TesterIntégration AND Succès(Intégration réussie ?)) THEN RéessayerFonctionnalitéAvancée
+R38 : IF (RéessayerFonctionnalitéAvancée AND Succès(Fonctionnalité fonctionnelle ?)) THEN FonctionnalitéAvancéeRéparée
+R39 : IF (RéessayerFonctionnalitéAvancée AND Échec(Fonctionnalité toujours défectueuse ?)) THEN ContacterSupportTechniqueAvancé
+R40 : IF (VérifierSystèmeDépendances AND Échec(Système de dépendances invalide ?)) THEN RéinstallerSystèmeDépendances

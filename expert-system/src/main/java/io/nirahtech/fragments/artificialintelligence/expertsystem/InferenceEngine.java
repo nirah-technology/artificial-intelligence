@@ -8,6 +8,7 @@ import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFactory;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
 
 /**
  * La classe {@code InferenceEngine} représente le moteur d'inférence d'un système expert. 
@@ -32,6 +33,9 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFac
  * @version 1.0
  */
 public final class InferenceEngine implements Interrogator {
+
+    private static final Log LOGGER = Log.getLogger(InferenceEngine.class);
+
     private final FactsRegistry factsRegistry;
     private final RulesRegistry rulesRegistry;
     private final UserInterface userInterface;
@@ -49,6 +53,8 @@ public final class InferenceEngine implements Interrogator {
         this.userInterface = userInterface;
         this.factsRegistry = new FactsRegistry(new ArrayList<>());
         this.rulesRegistry = new RulesRegistry();
+        LOGGER.info("Moteur d'inférence initialisé.");
+
     }
 
     /**
@@ -153,25 +159,32 @@ public final class InferenceEngine implements Interrogator {
      * @return Le niveau auquel la règle peut être appliquée, ou -1 si la règle ne peut pas être appliquée.
      */
     private int retrieveLevelIfRuleCanBeApplyed(Rule rule) {
+        LOGGER.debug("Vérification du niveau d'application pour la règle : " + rule.getPremisses());
         int maxLevel = -1;
         for (Fact fact : rule.getPremisses()) {
             Fact factFound = this.factsRegistry.searchByName(fact.getName());
             if (factFound == null) {
+                LOGGER.warning("Fait manquant : " + fact.getName() + ". Demande à l'utilisateur.");
                 if (fact.getQuestion() != null) {
                     factFound = FactsFactory.createFact(fact, this);
                     this.factsRegistry.add(factFound);
+                    LOGGER.info("Fait ajouté : " + factFound);
                 } else {
+                    LOGGER.warning("Impossible d'appliquer la règle sans fait : " + fact.getName());
                     return -1;
                 }
             }
             if (!factFound.getValue().equals(fact.getValue())) {
+                LOGGER.warning("Valeur du fait incorrecte pour " + fact.getName() + ". Attendu : " + fact.getValue() + ", trouvé : " + factFound.getValue());
                 return -1;
             } else {
                 maxLevel = Math.max(maxLevel, factFound.getLevel());
+                LOGGER.debug("Niveau mis à jour pour " + fact.getName() + " : " + maxLevel);
             }
         }
-
+        LOGGER.debug("Niveau d'application de la règle : " + maxLevel);
         return maxLevel;
+
     }
 
     /**
@@ -184,16 +197,23 @@ public final class InferenceEngine implements Interrogator {
      * @return La règle pouvant être appliquée, ou {@code null} si aucune règle ne peut être appliquée.
      */
     private Rule findRule(RulesRegistry rulesRegistry) {
+        LOGGER.debug("Recherche de la première règle applicable...");
         Rule ruleFound = null;
         for (Rule rule : rulesRegistry.getRules()) {
             int level = this.retrieveLevelIfRuleCanBeApplyed(rule);
             if (level != -1) {
                 this.maxRuleLevel = level;
                 ruleFound = rule;
+                LOGGER.info("Règle trouvée : " + ruleFound.getPremisses() + " avec niveau " + level);
+                ruleFound.getOnEvaluationSucceededCallback().ifPresent(Runnable::run);
                 break;
             }
         }
+        if (ruleFound == null) {
+            LOGGER.debug("Aucune règle applicable trouvée.");
+        }
         return ruleFound;
+
     }
 
     /**
@@ -205,6 +225,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La liste des faits après résolution des règles.
      */
     public List<Fact> resolve() {
+        LOGGER.info("Démarrage de la résolution des règles...");
         RulesRegistry localRulesRegistry = new RulesRegistry();
         localRulesRegistry.setRules(this.rulesRegistry.getRules());
         this.rulesRegistry.clear();
@@ -214,10 +235,12 @@ public final class InferenceEngine implements Interrogator {
             Fact newFact = rule.getConclusion();
             newFact.setLevel(this.maxRuleLevel + 1);
             this.factsRegistry.add(newFact);
+            LOGGER.info("Nouvel fait généré : " + newFact);
             localRulesRegistry.remove(rule);
             rule = this.findRule(localRulesRegistry);
         }
 
+        LOGGER.info("Affichage des faits résolus : " + this.factsRegistry.facts());
         this.userInterface.displayFacts(this.factsRegistry.facts());
         return this.factsRegistry.facts();
     }
@@ -231,9 +254,23 @@ public final class InferenceEngine implements Interrogator {
      * @param ruleAsHumanFormat La règle à ajouter sous forme de texte humain.
      */
     public void addRule(final String ruleAsHumanFormat) {
+        LOGGER.info("Ajout de la règle : " + ruleAsHumanFormat);
         Rule rule = Rule.parseRuleAsHumanFormat(ruleAsHumanFormat);
         if (rule != null) {
-            this.rulesRegistry.add(rule);
+            this.addRule(rule);
         }
+
+    }
+    
+    /**
+     * Ajoute une règle au moteur d'inférence.
+     * 
+     * Cette méthode ajoute au registre des règles si elle est valide.
+     * 
+     * @param rule La règle à ajouter.
+     */
+    public void addRule(Rule rule) {
+        this.rulesRegistry.add(rule);
+        LOGGER.info("Règle ajoutée : " + rule.getPremisses());
     }
 }

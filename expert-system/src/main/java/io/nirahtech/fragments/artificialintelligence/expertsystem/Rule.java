@@ -2,10 +2,12 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.StringJoiner;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.FactsFactory;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.rulebuilder.RuleBuilder;
 
 /**
  * Représente une règle dans un système expert.
@@ -36,6 +38,7 @@ public class Rule {
     private final String name;
     private final List<Fact> premisses;
     private Fact conclusion;
+    private Runnable onEvaluationSucceededCallback;
 
     /**
      * Crée une règle avec un nom, une liste de prémisses et une conclusion.
@@ -48,6 +51,14 @@ public class Rule {
         this.name = name;
         this.premisses = premisses;
         this.conclusion = conclusion;
+    }
+
+    public void setOnEvaluationSucceededCallback(final Runnable onEvaluationSucceededCallback) {
+        this.onEvaluationSucceededCallback = onEvaluationSucceededCallback;
+    }
+
+    public Optional<Runnable> getOnEvaluationSucceededCallback() {
+        return Optional.ofNullable(this.onEvaluationSucceededCallback);
     }
 
     /**

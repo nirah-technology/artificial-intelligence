@@ -1,7 +1,6 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.time.LocalDate;
@@ -11,25 +10,19 @@ import java.util.Collections;
 import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
 
 public class ExpertSystemSampleProgram implements UserInterface {
 
+    private static final Log LOGGER = Log.getLogger(ExpertSystemSampleProgram.class);
+
     public static void main(String[] args) {
         ExpertSystemSampleProgram app = new ExpertSystemSampleProgram();
-        app.Run();
+        app.run();
     }
 
-    public void Run() {
-        System.out.println("** Création du moteur **");
-        ExpertSystem expertSystem = new ExpertSystem(this);
-        
-        // Ajout des règles
-        System.out.println("** Ajout des règles **");
-        expertSystem.addRulesFromFile(new File("src/test/resources/rules.txt"));
-         
-        // Résolution
-        System.out.println("\n** Résolution **");
-        expertSystem.resolve();
+    public void run() {
+        Server server = new Server(8888);
     }
 
     @Override
@@ -116,7 +109,6 @@ public class ExpertSystemSampleProgram implements UserInterface {
             return null; 
         } 
     }
-
 
     @Override
     public void displayFacts(List<Fact> facts) {

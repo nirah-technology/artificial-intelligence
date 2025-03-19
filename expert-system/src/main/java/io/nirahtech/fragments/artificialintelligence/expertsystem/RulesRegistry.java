@@ -48,7 +48,10 @@ final class RulesRegistry {
      */
     void setRules(List<Rule> rules) {
         for (Rule rule : rules) {
-            Rule copy = new Rule(rule.getName(), rule.getPremisses(), rule.getConclusion());
+            final Rule copy = new Rule(rule.getName(), rule.getPremisses(), rule.getConclusion());
+            rule.getOnEvaluationSucceededCallback().ifPresent(callback -> {
+                copy.setOnEvaluationSucceededCallback(callback);
+            });
             this.rules.add(copy);
         }
     }
