@@ -33,16 +33,10 @@ public final class ExpertSystem {
     /**
      * Constructeur de la classe {@code ExpertSystem}.
      * 
-     * @param userInterface L'interface utilisateur à utiliser pour interagir avec le moteur d'inférence.
-     * @throws NullPointerException Si {@code userInterface} est nul.
      */
-    public ExpertSystem(final UserInterface userInterface) {
-        if (userInterface == null) {
-            LOGGER.error("L'interface utilisateur ne peut pas être nulle.");
-            throw new NullPointerException("UserInterface ne peut pas être nul");
-        }
+    public ExpertSystem() {
         LOGGER.info("Initialisation du système expert.");
-        this.inferenceEngine = new InferenceEngine(userInterface);
+        this.inferenceEngine = new InferenceEngine();
         LOGGER.info("Système expert initialisé avec succès.");
     }
 
@@ -116,9 +110,9 @@ public final class ExpertSystem {
      * 
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
-    public List<Fact> resolve() {
+    public List<Fact> resolve(final UserInterface userInterface) {
         LOGGER.info("Démarrage du processus de résolution des faits.");
-        List<Fact> results = this.inferenceEngine.resolve();
+        List<Fact> results = this.inferenceEngine.resolve(userInterface);
         LOGGER.info("Résolution terminée. Nombre de faits trouvés: " + results.size());
         return results;
     }

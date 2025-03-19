@@ -31,7 +31,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur entière fournie par l'utilisateur.
      */
-    int askIntegerValue(Question question);
+    int askIntegerValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur booléenne.
@@ -39,7 +39,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur booléenne fournie par l'utilisateur.
      */
-    boolean askBooleanValue(Question question);
+    boolean askBooleanValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur sous forme de chaîne de caractères.
@@ -47,7 +47,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
-    String askStringValue(Question question);
+    String askStringValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur flottante.
@@ -55,7 +55,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur flottante fournie par l'utilisateur.
      */
-    float askFloatValue(Question question);
+    float askFloatValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
@@ -63,7 +63,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
-    LocalDateTime askDateTimeValue(Question question);
+    LocalDateTime askDateTimeValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDate}.
@@ -71,7 +71,7 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDate} fournie par l'utilisateur.
      */
-    LocalDate askDateValue(Question question);
+    LocalDate askDateValue(UserInterface userInterface, Question question);
 
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalTime}.
@@ -79,5 +79,5 @@ public interface Interrogator {
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalTime} fournie par l'utilisateur.
      */
-    LocalTime askTimeValue(Question question);
+    LocalTime askTimeValue(UserInterface userInterface, Question question);
 }

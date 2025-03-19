@@ -38,7 +38,6 @@ public final class InferenceEngine implements Interrogator {
 
     private final FactsRegistry factsRegistry;
     private final RulesRegistry rulesRegistry;
-    private final UserInterface userInterface;
     private int maxRuleLevel;
 
     /**
@@ -47,10 +46,8 @@ public final class InferenceEngine implements Interrogator {
      * Initialise le moteur d'inférence avec l'interface utilisateur fournie, un registre de faits vide
      * et un registre de règles vide.
      * 
-     * @param userInterface L'interface utilisateur permettant d'interroger l'utilisateur.
      */
-    InferenceEngine(final UserInterface userInterface) {
-        this.userInterface = userInterface;
+    InferenceEngine() {
         this.factsRegistry = new FactsRegistry(new ArrayList<>());
         this.rulesRegistry = new RulesRegistry();
         LOGGER.info("Moteur d'inférence initialisé.");
@@ -66,8 +63,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur entière fournie par l'utilisateur.
      */
     @Override
-    public int askIntegerValue(Question question) {
-        return this.userInterface.askIntegerValue(question);
+    public int askIntegerValue(UserInterface userInterface, Question question) {
+        return userInterface.askIntegerValue(question);
     }
 
     /**
@@ -79,8 +76,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur booléenne fournie par l'utilisateur.
      */
     @Override
-    public boolean askBooleanValue(Question question) {
-        return this.userInterface.askBooleanValue(question);
+    public boolean askBooleanValue(UserInterface userInterface, Question question) {
+        return userInterface.askBooleanValue(question);
     }
 
     /**
@@ -92,8 +89,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur flottante fournie par l'utilisateur.
      */
     @Override
-    public float askFloatValue(Question question) {
-        return this.userInterface.askFloatValue(question);
+    public float askFloatValue(UserInterface userInterface, Question question) {
+        return userInterface.askFloatValue(question);
     }
 
     /**
@@ -105,8 +102,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
     @Override
-    public String askStringValue(Question question) {
-        return this.userInterface.askStringValue(question);
+    public String askStringValue(UserInterface userInterface, Question question) {
+        return userInterface.askStringValue(question);
     }
 
     /**
@@ -118,8 +115,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalDateTime askDateTimeValue(Question question) {
-        return this.userInterface.askDateTimeValue(question);
+    public LocalDateTime askDateTimeValue(UserInterface userInterface, Question question) {
+        return userInterface.askDateTimeValue(question);
     }
 
     /**
@@ -131,8 +128,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalDate askDateValue(Question question) {
-        return this.userInterface.askDateValue(question);
+    public LocalDate askDateValue(UserInterface userInterface, Question question) {
+        return userInterface.askDateValue(question);
     }
 
     /**
@@ -144,8 +141,8 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalTime askTimeValue(Question question) {
-        return this.userInterface.askTimeValue(question);
+    public LocalTime askTimeValue(UserInterface userInterface, Question question) {
+        return userInterface.askTimeValue(question);
     }
 
     /**
@@ -158,7 +155,7 @@ public final class InferenceEngine implements Interrogator {
      * @param rule La règle à vérifier.
      * @return Le niveau auquel la règle peut être appliquée, ou -1 si la règle ne peut pas être appliquée.
      */
-    private int retrieveLevelIfRuleCanBeApplyed(Rule rule) {
+    private int retrieveLevelIfRuleCanBeApplyed(UserInterface userInterface, Rule rule) {
         LOGGER.debug("Vérification du niveau d'application pour la règle : " + rule.getPremisses());
         int maxLevel = -1;
         for (Fact fact : rule.getPremisses()) {
@@ -166,7 +163,7 @@ public final class InferenceEngine implements Interrogator {
             if (factFound == null) {
                 LOGGER.warning("Fait manquant : " + fact.getName() + ". Demande à l'utilisateur.");
                 if (fact.getQuestion() != null) {
-                    factFound = FactsFactory.createFact(fact, this);
+                    factFound = FactsFactory.createFact(userInterface, fact, this);
                     this.factsRegistry.add(factFound);
                     LOGGER.info("Fait ajouté : " + factFound);
                 } else {
@@ -196,11 +193,11 @@ public final class InferenceEngine implements Interrogator {
      * @param rulesRegistry Le registre des règles dans lequel rechercher.
      * @return La règle pouvant être appliquée, ou {@code null} si aucune règle ne peut être appliquée.
      */
-    private Rule findRule(RulesRegistry rulesRegistry) {
+    private Rule findRule(UserInterface userInterface, RulesRegistry rulesRegistry) {
         LOGGER.debug("Recherche de la première règle applicable...");
         Rule ruleFound = null;
         for (Rule rule : rulesRegistry.getRules()) {
-            int level = this.retrieveLevelIfRuleCanBeApplyed(rule);
+            int level = this.retrieveLevelIfRuleCanBeApplyed(userInterface, rule);
             if (level != -1) {
                 this.maxRuleLevel = level;
                 ruleFound = rule;
@@ -224,24 +221,24 @@ public final class InferenceEngine implements Interrogator {
      * 
      * @return La liste des faits après résolution des règles.
      */
-    public List<Fact> resolve() {
+    public List<Fact> resolve(final UserInterface userInterface) {
         LOGGER.info("Démarrage de la résolution des règles...");
         RulesRegistry localRulesRegistry = new RulesRegistry();
         localRulesRegistry.setRules(this.rulesRegistry.getRules());
         this.rulesRegistry.clear();
 
-        Rule rule = this.findRule(localRulesRegistry);
+        Rule rule = this.findRule(userInterface, localRulesRegistry);
         while (rule != null) {
             Fact newFact = rule.getConclusion();
             newFact.setLevel(this.maxRuleLevel + 1);
             this.factsRegistry.add(newFact);
             LOGGER.info("Nouvel fait généré : " + newFact);
             localRulesRegistry.remove(rule);
-            rule = this.findRule(localRulesRegistry);
+            rule = this.findRule(userInterface, localRulesRegistry);
         }
 
         LOGGER.info("Affichage des faits résolus : " + this.factsRegistry.facts());
-        this.userInterface.displayFacts(this.factsRegistry.facts());
+        userInterface.displayFacts(this.factsRegistry.facts());
         return this.factsRegistry.facts();
     }
 

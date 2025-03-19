@@ -11,6 +11,7 @@ import java.util.regex.Pattern;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.InferenceEngine;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.UserInterface;
 
 /**
  * La classe {@code FactsFactory} fournit des méthodes pour créer des objets {@link Fact} à partir
@@ -63,30 +64,30 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour générer dynamiquement les valeurs.
      * @return Un nouvel objet {@link Fact} du type approprié, ou {@code null} si le type de fait n'est pas reconnu.
      */
-    public static final Fact createFact(Fact fact, InferenceEngine inferenceEngine) {
+    public static final Fact createFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
         Fact newFact = null;
         try {
             Class<?> classe = fact.getClass();
             if (classe.equals(Class.forName(IntegerFact.class.getName()))) {
-                newFact = createIntegerFact(fact, inferenceEngine);
+                newFact = createIntegerFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(BooleanFact.class.getName()))) {
-                newFact = createBooleanFact(fact, inferenceEngine);
+                newFact = createBooleanFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(Float.class.getName()))) {
-                newFact = createFloatFact(fact, inferenceEngine);
+                newFact = createFloatFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(StringFact.class.getName()))) {
-                newFact = createStringFact(fact, inferenceEngine);
+                newFact = createStringFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(DateTimeFact.class.getName()))) {
-                newFact = createDateTimeFact(fact, inferenceEngine);
+                newFact = createDateTimeFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(DateFact.class.getName()))) {
-                newFact = createDateFact(fact, inferenceEngine);
+                newFact = createDateFact(userInterface, fact, inferenceEngine);
             }
             else if (classe.equals(Class.forName(TimeFact.class.getName()))) {
-                newFact = createTimeFact(fact, inferenceEngine);
+                newFact = createTimeFact(userInterface, fact, inferenceEngine);
             }
             else {
                 newFact = null;
@@ -162,8 +163,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link IntegerFact} avec la valeur obtenue.
      */
-    private static final Fact createIntegerFact(Fact fact, InferenceEngine inferenceEngine) {
-        int valeur = inferenceEngine.askIntegerValue(fact.getQuestion());
+    private static final Fact createIntegerFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        int valeur = inferenceEngine.askIntegerValue(userInterface, fact.getQuestion());
         return new IntegerFact(fact.getName(), valeur, 0, null);
     }
 
@@ -174,8 +175,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link BooleanFact} avec la valeur obtenue.
      */
-    private static final Fact createBooleanFact(Fact fact, InferenceEngine inferenceEngine) {
-        Boolean valeur = inferenceEngine.askBooleanValue(fact.getQuestion());
+    private static final Fact createBooleanFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        Boolean valeur = inferenceEngine.askBooleanValue(userInterface, fact.getQuestion());
         return new BooleanFact(fact.getName(), valeur, 0, null);
     }
 
@@ -186,8 +187,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link FloatFact} avec la valeur obtenue.
      */
-    private static final Fact createFloatFact(Fact fact, InferenceEngine inferenceEngine) {
-        Float valeur = inferenceEngine.askFloatValue(fact.getQuestion());
+    private static final Fact createFloatFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        Float valeur = inferenceEngine.askFloatValue(userInterface, fact.getQuestion());
         return new FloatFact(fact.getName(), valeur, 0, null);
     }
 
@@ -198,8 +199,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link StringFact} avec la valeur obtenue.
      */
-    private static final Fact createStringFact(Fact fact, InferenceEngine inferenceEngine) {
-        String valeur = inferenceEngine.askStringValue(fact.getQuestion());
+    private static final Fact createStringFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        String valeur = inferenceEngine.askStringValue(userInterface, fact.getQuestion());
         return new StringFact(fact.getName(), valeur, 0, null);
     }
 
@@ -210,8 +211,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
      */
-    private static final Fact createDateTimeFact(Fact fact, InferenceEngine inferenceEngine) {
-        LocalDateTime valeur = inferenceEngine.askDateTimeValue(fact.getQuestion());
+    private static final Fact createDateTimeFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        LocalDateTime valeur = inferenceEngine.askDateTimeValue(userInterface, fact.getQuestion());
         return new DateTimeFact(fact.getName(), valeur, 0, null);
     }
 
@@ -222,8 +223,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
      */
-    private static final Fact createDateFact(Fact fact, InferenceEngine inferenceEngine) {
-        LocalDate valeur = inferenceEngine.askDateValue(fact.getQuestion());
+    private static final Fact createDateFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        LocalDate valeur = inferenceEngine.askDateValue(userInterface, fact.getQuestion());
         return new DateFact(fact.getName(), valeur, 0, null);
     }
 
@@ -234,8 +235,8 @@ public final class FactsFactory {
      * @param inferenceEngine Le moteur d'inférence utilisé pour poser la question et obtenir la valeur.
      * @return Un nouvel objet {@link DateTimeFact} avec la valeur obtenue.
      */
-    private static final Fact createTimeFact(Fact fact, InferenceEngine inferenceEngine) {
-        LocalTime valeur = inferenceEngine.askTimeValue(fact.getQuestion());
+    private static final Fact createTimeFact(UserInterface userInterface, Fact fact, InferenceEngine inferenceEngine) {
+        LocalTime valeur = inferenceEngine.askTimeValue(userInterface, fact.getQuestion());
         return new TimeFact(fact.getName(), valeur, 0, null);
     }
 }

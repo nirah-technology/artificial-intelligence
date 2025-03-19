@@ -1,15 +1,17 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.Scanner;
 
 public class Client {
-    
+
     private Socket socket;
     private DataInputStream inputStream;
     private DataOutputStream outputStream;
@@ -42,31 +44,35 @@ public class Client {
 
     private void handleUserInput() {
         String userMessage = "";
-        String welcomeMessage;
         try {
-            welcomeMessage = inputStream.readUTF();
-            System.out.println("Support: " + welcomeMessage);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        while (!userMessage.equalsIgnoreCase("Over")) {
-            try {
-                String messageFromSupport = inputStream.readUTF();
-                System.out.println("Support: " + messageFromSupport);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+            System.out.println("Support: " + reader.readLine()); // Lire le message de bienvenue
+
+            while (!userMessage.equalsIgnoreCase("Over")) {
+                // Lire le message complet du serveur avant l'input utilisateur
+                do {
+                    String messageFromSupport = reader.readLine();
+                    System.out.println("Support: " + messageFromSupport);
+                } while (reader.ready()); // Vérifie s'il y a un message en attente
+
                 System.out.print("Me: ");
                 userMessage = scanner.nextLine();
                 outputStream.writeUTF(userMessage);
-            } catch (IOException e) {
-                System.err.println("[CLIENT] Erreur lors de l'envoi du message: " + e.getMessage());
+                outputStream.flush();
             }
+        } catch (IOException e) {
+            System.err.println("[CLIENT] Erreur : " + e.getMessage());
         }
     }
 
     private void closeConnections() {
         try {
-            if (scanner != null) scanner.close();
-            if (outputStream != null) outputStream.close();
-            if (socket != null) socket.close();
+            if (scanner != null)
+                scanner.close();
+            if (outputStream != null)
+                outputStream.close();
+            if (socket != null)
+                socket.close();
             System.out.println("[CLIENT] Connexion fermée.");
         } catch (IOException e) {
             System.err.println("[CLIENT] Erreur lors de la fermeture des connexions: " + e.getMessage());

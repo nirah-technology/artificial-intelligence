@@ -22,8 +22,8 @@ public final class Builder {
     public final Rule build() {
         final String ruleAsStringFormat = this.statements.stream().collect(Collectors.joining(""));
         final Rule rule = Rule.parseRuleAsHumanFormat(ruleAsStringFormat);
-        System.out.println(this.onEvaluationSucceededCallback);
         rule.setOnEvaluationSucceededCallback(this.onEvaluationSucceededCallback);
+        this.statements.clear();
         return rule;
     }
 }
