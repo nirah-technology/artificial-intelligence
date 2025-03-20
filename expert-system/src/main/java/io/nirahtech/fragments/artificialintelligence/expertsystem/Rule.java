@@ -149,7 +149,6 @@ public final class Rule {
      * @return Une instance de {@code Rule} si le format est valide, {@code null} sinon.
      */
     public static Rule parseRuleAsHumanFormat(String ruleAsHumanFormat) {
-        System.out.println(ruleAsHumanFormat);
         Rule rule = null;
         // Séparation nom:règle
         String[] ruleName = ruleAsHumanFormat.split(":");

@@ -6,6 +6,41 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.visualizer.mermaid.Main",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.Main",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "RulexParser",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.RulexParser",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "RulexMermaidParser",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.RulexMermaidParser",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "RulexToMermaidParser",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.RulexToMermaidParser",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
             "name": "Server",
             "request": "launch",
             "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.Server",

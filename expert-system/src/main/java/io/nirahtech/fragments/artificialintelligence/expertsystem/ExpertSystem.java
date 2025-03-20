@@ -3,6 +3,8 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
@@ -64,6 +66,10 @@ public final class ExpertSystem {
         LOGGER.info("Règle ajoutée avec succès.");
     }
 
+    public final Collection<Rule> listRules() {
+        return Collections.unmodifiableCollection(this.inferenceEngine.getRules());
+    }
+
     /**
      * Ajoute une règle au moteur d'inférence.
      * 
@@ -103,6 +109,9 @@ public final class ExpertSystem {
         } catch (Exception e) {
             LOGGER.error("Erreur lors du chargement des règles: " + e.getMessage());
         }
+    }
+    public String generateRulesMermaidGraph() {
+        return null;
     }
 
     /**

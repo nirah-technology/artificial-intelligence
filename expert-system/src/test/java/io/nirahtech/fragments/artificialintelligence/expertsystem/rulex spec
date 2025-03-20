@@ -1,0 +1,61 @@
+Je travaille sur des fichiers de règles pour un moteur d'inférence d'un système expert.
+
+Les règles sont écrite au format RULEX.
+
+Voici un exemple concret d'à quoi peut resembler un fichier au format .rulex : 
+
+R1 : IF (Cotes=3(Quel est le nombre de cotés?)) THEN Triangle
+R2 : IF (Triangle AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Triangle Rectangle
+R3 : IF (Triangle AND Cotes Egaux=2(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Isocèle
+R4 : IF (Triangle Rectangle AND Triangle Isocèle) THEN Triangle Rectangle Isocèle
+R5 : IF (Triangle AND Cotes Egaux=3(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Equilateral
+R6 : IF (Cotes=4(Quel est le nombre de cotés?)) THEN Quadrilatère
+R7 : IF (Quadrilatère AND Cotes Paralleles=2(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Trapeze
+R8 : IF (Quadrilatère AND Cotes Paralleles=4(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Parallélogramme
+R9 : IF (Parallélogramme AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Rectangle
+R10 : IF (Parallélogramme AND Cotes Egaux=4(Combien la figure a-t-elle de côtés égaux ?)) THEN Losange
+R11 : IF (Rectangle AND Losange) THEN Carré
+
+Maintenant, on va explication le format d'une ligne qui décrit une règle : 
+
+"RX" = Nom de la règle. C'est aussi son identifiant. Il est unique. Il est composé de "R" et d'un nombre (X). Le nombre défini -entre autre- l'ordre  d'éxécution de la règle dans le moteur de règles. C'est le niveau de priorité de la règle.
+
+":" = Un champs séparateur qui indique qu'on va attaquer la condition pour que la règle s'éxécute.
+
+"IF" = Permet de définir la condition de la règle.
+
+"IF (...) THEN ..." = La premiere paire de parenthèse englobe un ensemble de conditions et peut-être une question qui sera elle même sans une sous-paire de parehthèse dans la paire englobante.
+
+"IF (A=B(Q?)) THEN C" = "A" est un 'fait', une prémisse, une condition booléenne. B est une valeur qui peut être saisie par l"utilisateur en réponse à la question qui est posée (Q?) pour cette règle. En même temps, "A=B" va affecter la valeur B à A. Si la condition (A=C) est vérifié, on créé un nouveau fait (C) qui est forcément un booléan à true, puisque c'est un fait. Quand un question est posée, c'est pour définir la valeur de la prémission qui est collée à la question, à gauche de la question.
+Si la prémise fait une comparaision égalitaire (ex: Coté=3(...?)), ca veut dire qu'on pose la question, et que si la réponse donnée  est égale à ce qui est dans le test (ex: Cotes=3), alors on va pouvoir définir le fait qui sera dans le THEN.
+
+"IF (... AND ...()) THEN ..." = On a plusieurs fait à vérifier pour valider la règle.
+
+Si une règle n'a pas de question, c'est que c'est la fin.
+
+J'ai besoin d'un outil en python qui soit capable de me générer un graphique mermaid.
+
+Par exemple, pour les données RULEX que je t'ai donnée, voici le graphique mermaid qui doit être généré :
+
+graph TD
+    R1["R1: Quel est le nombre de cotés ?"] --> |"Cotes=3"| R2["R2: Triangle"]
+    R1 --> |"Cotes=4"| R6["R6: Quadrilatère"]
+    
+    R2 --> |"La figure a-t-elle au moins un angle droit ?"| R3["R3: Triangle Rectangle"]
+    R2 --> |"Combien la figure a-t-elle de côtés égaux ?"| R4["R4: Triangle Isocèle"]
+    R3 --> |"Triangle Rectangle AND Triangle Isocèle"| R5["R5: Triangle Rectangle Isocèle"]
+    R2 --> |"Combien la figure a-t-elle de côtés égaux ?"| R5["R5: Triangle Equilateral"]
+    
+    R6 --> |"Combien y a-t-il de côtés parallèles entre eux ?"| R7["R7: Trapeze"]
+    R6 --> |"Combien y a-t-il de côtés parallèles entre eux ?"| R8["R8: Parallélogramme"]
+    
+    R8 --> |"La figure a-t-elle au moins un angle droit ?"| R9["R9: Rectangle"]
+    R8 --> |"Combien la figure a-t-elle de côtés égaux ?"| R10["R10: Losange"]
+    
+    R9 --> |"Rectangle AND Losange"| R11["R11: Carré"]
+    
+    classDef success fill:#d1f0d1,stroke:#176f17
+    classDef failure fill:#f0d1d1,stroke:#6f1717
+    
+    class R2,R3,R5,R7,R8,R9,R10,R11 success
+    class R4 failure

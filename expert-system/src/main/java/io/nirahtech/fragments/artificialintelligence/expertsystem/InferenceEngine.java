@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
@@ -150,6 +152,10 @@ public final class InferenceEngine implements Interrogator {
     @Override
     public LocalTime askTimeValue(UserInterface userInterface, Question question) {
         return userInterface.askTimeValue(question);
+    }
+
+    public Collection<Rule> getRules() {
+        return Collections.unmodifiableCollection(this.rulesRegistry.getRules());
     }
 
     /**
