@@ -3,11 +3,7 @@ package io.nirahtech.fragments.artificialintelligence.expertsystem;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
@@ -31,16 +27,18 @@ public final class ExpertSystem {
 
     private static final Log LOGGER = Log.getLogger(ExpertSystem.class);
 
-    private static final Map<UUID, ExpertSystemSession> SESSIONS = new HashMap<>();
-
     /** Le moteur d'inférence utilisé pour ajouter des règles et résoudre des faits. */
     private final InferenceEngine inferenceEngine;
+
+    public static ExpertSystem newInstance() {
+        return new ExpertSystem();
+    }
 
     /**
      * Constructeur de la classe {@code ExpertSystem}.
      * 
      */
-    public ExpertSystem() {
+    private ExpertSystem() {
         LOGGER.info("Initialisation du système expert.");
         this.inferenceEngine = new InferenceEngine();
         LOGGER.info("Système expert initialisé avec succès.");
@@ -116,20 +114,11 @@ public final class ExpertSystem {
      * 
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
-    public List<Fact> resolve(final UserInterface userInterface, final ExpertSystemSession session) {
+    public List<Fact> resolve(final UserInterface userInterface) {
         LOGGER.info("Démarrage du processus de résolution des faits.");
-        List<Fact> results = this.inferenceEngine.resolve(userInterface, session);
+        List<Fact> results = this.inferenceEngine.resolve(userInterface);
         LOGGER.info("Résolution terminée. Nombre de faits trouvés: " + results.size());
         return results;
-    }
-
-    public ExpertSystemSession newSession() {
-        final ExpertSystemSession session = new ExpertSystemSession();
-        SESSIONS.put(session.getSessionId(), session);
-        return session;
-    }
-    public Optional<ExpertSystemSession> getSession(final UUID sessionId) {
-        return Optional.ofNullable(SESSIONS.get(sessionId));
     }
 
 }

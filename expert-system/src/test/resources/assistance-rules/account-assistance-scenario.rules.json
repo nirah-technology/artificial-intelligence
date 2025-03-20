@@ -1,0 +1,85 @@
+{
+    "category": "Problèmes de connexion",
+    "rules": [
+        {
+            "question": "Êtes-vous connecté à votre compte ?",
+            "if": "Connexion",
+            "then": "VérifierIdentifiants"
+        },
+        {
+            "question": "Le problème persiste après vérification des identifiants ?",
+            "if": "VérifierIdentifiants AND Échec",
+            "then": "RéinitialisationMotDePasse"
+        },
+        {
+            "question": "Nouveau mot de passe fonctionnel ?",
+            "if": "RéinitialisationMotDePasse AND Succès",
+            "then": "ConnexionRéussie"
+        },
+        {
+            "question": "Nouveau mot de passe fonctionnel ?",
+            "if": "RéinitialisationMotDePasse AND Échec",
+            "then": "ContacterSupportTechnique"
+        },
+        {
+            "question": "Le compte est-il bloqué ?",
+            "if": "VérifierIdentifiants",
+            "then": "DébloquerCompte"
+        },
+        {
+            "question": "Le compte est-il débloqué ?",
+            "if": "DébloquerCompte AND Succès",
+            "then": "ConnexionRéussie"
+        },
+        {
+            "question": "Le compte n'est toujours pas débloqué ?",
+            "if": "DébloquerCompte AND Échec",
+            "then": "ContacterSupportTechnique"
+        },
+        {
+            "question": "Êtes-vous sur le bon réseau Wi-Fi ?",
+            "if": "Connexion=VérifierConnexionInternet",
+            "then": "VérifierConnexionInternet"
+        },
+        {
+            "question": "Le réseau est-il stable ?",
+            "if": "VérifierConnexionInternet AND Échec",
+            "then": "VérifierParamètresRéseau"
+        },
+        {
+            "question": "Connexion stable ?",
+            "if": "VérifierParamètresRéseau AND Succès",
+            "then": "ConnexionRéussie"
+        },
+        {
+            "question": "Connexion stable ?",
+            "if": "VérifierParamètresRéseau AND Échec",
+            "then": "ContacterSupportTechnique"
+        },
+        {
+            "question": "Le navigateur est-il à jour ?",
+            "if": "Connexion=MettreÀJourNavigateur",
+            "then": "MettreÀJourNavigateur"
+        },
+        {
+            "question": "Le navigateur fonctionne-t-il correctement ?",
+            "if": "MettreÀJourNavigateur AND Succès",
+            "then": "ConnexionRéussie"
+        },
+        {
+            "question": "Le navigateur ne fonctionne toujours pas ?",
+            "if": "MettreÀJourNavigateur AND Échec",
+            "then": "EssayerAutreNavigateur"
+        },
+        {
+            "question": "Le problème est-il résolu ?",
+            "if": "EssayerAutreNavigateur AND Succès",
+            "then": "ConnexionRéussie"
+        },
+        {
+            "question": "Le problème persiste ?",
+            "if": "EssayerAutreNavigateur AND Échec",
+            "then": "ContacterSupportTechnique"
+        }
+    ]
+}

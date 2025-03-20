@@ -6,6 +6,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Server",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.Server",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
             "name": "NeuralNetworkSampleApplication",
             "request": "launch",
             "mainClass": "io.nirahtech.fragments.artificialintelligence.neuralnetwork.NeuralNetworkSampleApplication",

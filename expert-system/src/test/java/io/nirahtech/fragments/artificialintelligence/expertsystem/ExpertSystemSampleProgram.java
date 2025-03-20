@@ -1,6 +1,5 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem;
 
-import io.nirahtech.fragments.artificialintelligence.expertsystem.rulebuilder.ScopedRulesContextBuilder;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
 
 public class ExpertSystemSampleProgram {
@@ -13,9 +12,8 @@ public class ExpertSystemSampleProgram {
     }
 
     public void run() {
-        ExpertSystem expertSystem = new ExpertSystem();
-        ExpertSystemSession session = expertSystem.newSession();
-        expertSystem.resolve(null, session);
+        ExpertSystem expertSystem = ExpertSystem.newInstance();
+        expertSystem.resolve(null);
     }
 
 }
