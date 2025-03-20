@@ -110,9 +110,6 @@ public final class ExpertSystem {
             LOGGER.error("Erreur lors du chargement des règles: " + e.getMessage());
         }
     }
-    public String generateRulesMermaidGraph() {
-        return null;
-    }
 
     /**
      * Résout les faits en utilisant les règles et les données disponibles dans le moteur d'inférence.

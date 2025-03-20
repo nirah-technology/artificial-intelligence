@@ -23,6 +23,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
  * @version 1.0
  */
 public abstract class TypeFact implements Fact {
+
     
     /**
      * Le nom du fait, par exemple "Température corporelle" ou "Symptômes".
@@ -119,4 +120,46 @@ public abstract class TypeFact implements Fact {
     public String toString() {
         return this.name + "=" + this.value + " (" + this.level + ")";
     }
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((value == null) ? 0 : value.hashCode());
+        result = prime * result + level;
+        result = prime * result + ((question == null) ? 0 : question.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        TypeFact other = (TypeFact) obj;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (value == null) {
+            if (other.value != null)
+                return false;
+        } else if (!value.equals(other.value))
+            return false;
+        if (level != other.level)
+            return false;
+        if (question == null) {
+            if (other.question != null)
+                return false;
+        } else if (!question.equals(other.question))
+            return false;
+        return true;
+    }
+
+    
 }

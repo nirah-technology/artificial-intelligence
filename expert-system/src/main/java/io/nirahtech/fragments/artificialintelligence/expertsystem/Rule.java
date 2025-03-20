@@ -35,6 +35,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.rulebuilder.Ru
  * @version 1.0
  */
 public final class Rule {
+    private final int priorityLevel;
     private final String name;
     private final List<Fact> premisses;
     private Fact conclusion;
@@ -43,16 +44,20 @@ public final class Rule {
     /**
      * Crée une règle avec un nom, une liste de prémisses et une conclusion.
      * 
+     * @param priorityLevel Niveau de priorité de la règle.
      * @param name Le nom de la règle.
      * @param premisses La liste des prémisses de la règle.
      * @param conclusion La conclusion de la règle.
      */
-    public Rule(String name, List<Fact> premisses, Fact conclusion) {
+    public Rule(int priorityLevel, final String name, List<Fact> premisses, Fact conclusion) {
+        this.priorityLevel = priorityLevel;
         this.name = name;
         this.premisses = premisses;
         this.conclusion = conclusion;
     }
-    
+
+
+
     /**
      * Définit le callback à exécuter lorsque l'évaluation de la règle réussit.
      * 
@@ -78,6 +83,15 @@ public final class Rule {
      */
     public final String getName() {
         return name;
+    }
+
+    /**
+     * Retourne le niveau de priorité de la règle.
+     * 
+     * @return Le niveau de priorité de la règle.
+     */
+    public int getPriorityLevel() {
+        return priorityLevel;
     }
 
     /**
@@ -116,6 +130,59 @@ public final class Rule {
     public final void setConclusion(Fact conclusion) {
         this.conclusion = conclusion;
     }
+
+    
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + priorityLevel;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((premisses == null) ? 0 : premisses.hashCode());
+        result = prime * result + ((conclusion == null) ? 0 : conclusion.hashCode());
+        result = prime * result
+                + ((onEvaluationSucceededCallback == null) ? 0 : onEvaluationSucceededCallback.hashCode());
+        return result;
+    }
+
+
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Rule other = (Rule) obj;
+        if (priorityLevel != other.priorityLevel)
+            return false;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (premisses == null) {
+            if (other.premisses != null)
+                return false;
+        } else if (!premisses.equals(other.premisses))
+            return false;
+        if (conclusion == null) {
+            if (other.conclusion != null)
+                return false;
+        } else if (!conclusion.equals(other.conclusion))
+            return false;
+        if (onEvaluationSucceededCallback == null) {
+            if (other.onEvaluationSucceededCallback != null)
+                return false;
+        } else if (!onEvaluationSucceededCallback.equals(other.onEvaluationSucceededCallback))
+            return false;
+        return true;
+    }
+
+
 
     /**
      * Retourne la représentation sous forme de chaîne de caractères de la règle
@@ -170,7 +237,7 @@ public final class Rule {
                 String conclusionStr = premissesConclusion[1].trim();
                 Fact conclusion = FactsFactory.createFact(conclusionStr);
                 // Création de la règle et ajout à la base
-                rule = new Rule(name, premisses, conclusion);
+                rule = new Rule(Integer.parseInt(name.replace("R", "")), name, premisses, conclusion);
             }
         }
         return rule;

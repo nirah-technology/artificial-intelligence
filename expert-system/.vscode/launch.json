@@ -8,6 +8,20 @@
             "type": "java",
             "name": "Main",
             "request": "launch",
+            "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph.Main",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
+            "mainClass": "io.nirahtech.fragments.graph.Main",
+            "projectName": "expert-system"
+        },
+        {
+            "type": "java",
+            "name": "Main",
+            "request": "launch",
             "mainClass": "io.nirahtech.fragments.artificialintelligence.expertsystem.visualizer.mermaid.Main",
             "projectName": "expert-system"
         },
