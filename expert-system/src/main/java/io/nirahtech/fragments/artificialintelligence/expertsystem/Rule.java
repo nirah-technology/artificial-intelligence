@@ -34,7 +34,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.rulebuilder.Ru
  * @author Nicolas METIVIER
  * @version 1.0
  */
-public class Rule {
+public final class Rule {
     private final String name;
     private final List<Fact> premisses;
     private Fact conclusion;
@@ -58,7 +58,7 @@ public class Rule {
      * 
      * @param onEvaluationSucceededCallback Le callback à exécuter lors d'une évaluation réussie.
      */
-    public void setOnEvaluationSucceededCallback(final Runnable onEvaluationSucceededCallback) {
+    public final void setOnEvaluationSucceededCallback(final Runnable onEvaluationSucceededCallback) {
         this.onEvaluationSucceededCallback = onEvaluationSucceededCallback;
     }
 
@@ -67,7 +67,7 @@ public class Rule {
      * 
      * @return Un {@link Optional} contenant le callback s'il est défini, sinon un {@link Optional#empty()}.
      */
-    public Optional<Runnable> getOnEvaluationSucceededCallback() {
+    public final Optional<Runnable> getOnEvaluationSucceededCallback() {
         return Optional.ofNullable(this.onEvaluationSucceededCallback);
     }
 
@@ -76,7 +76,7 @@ public class Rule {
      * 
      * @return Le nom de la règle.
      */
-    String getName() {
+    public final String getName() {
         return name;
     }
 
@@ -85,7 +85,7 @@ public class Rule {
      * 
      * @return La liste des prémisses.
      */
-    List<Fact> getPremisses() {
+    public final List<Fact> getPremisses() {
         return premisses;
     }
 
@@ -94,7 +94,7 @@ public class Rule {
      * 
      * @return La conclusion.
      */
-    Fact getConclusion() {
+    public final Fact getConclusion() {
         return conclusion;
     }
 
@@ -103,7 +103,7 @@ public class Rule {
      * 
      * @param premisses La nouvelle liste des prémisses.
      */
-    void setPremisses(List<Fact> premisses) {
+    public final void setPremisses(List<Fact> premisses) {
         this.premisses.clear();
         this.premisses.addAll(premisses);
     }
@@ -113,7 +113,7 @@ public class Rule {
      * 
      * @param conclusion La nouvelle conclusion.
      */
-    void setConclusion(Fact conclusion) {
+    public final void setConclusion(Fact conclusion) {
         this.conclusion = conclusion;
     }
 
