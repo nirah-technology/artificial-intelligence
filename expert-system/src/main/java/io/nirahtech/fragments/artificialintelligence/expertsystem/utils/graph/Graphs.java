@@ -13,4 +13,8 @@ public class Graphs {
         return generator.generate(rules);
     }
 
+    public static String generateMermaidGraphOfRules(List<Rule> rules) {
+        return MermaidGraphGenerator.generate(generateGraphOfRules(rules));
+    }
+
 }
