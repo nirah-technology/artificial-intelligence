@@ -1,15 +1,15 @@
-R1 : IF (Problème=Connexion(Êtes-vous connecté à votre compte ?)) THEN VérifierIdentifiants
+R1 : IF (Connexion(Êtes-vous connecté à votre compte ?)) THEN VérifierIdentifiants
 R2 : IF (VérifierIdentifiants AND Échec(Le problème persiste après vérification des identifiants ?)) THEN RéinitialisationMotDePasse
 R3 : IF (RéinitialisationMotDePasse AND Succès(Nouveau mot de passe fonctionnel ?)) THEN ConnexionRéussie
 R4 : IF (RéinitialisationMotDePasse AND Échec(Nouveau mot de passe fonctionnel ?)) THEN ContacterSupportTechnique
-R5 : IF (Problème=Connexion(Le compte est-il bloqué ?)) THEN DébloquerCompte
+R5 : IF (VérifierIdentifiants(Le compte est-il bloqué ?)) THEN DébloquerCompte
 R6 : IF (DébloquerCompte AND Succès(Le compte est-il débloqué ?)) THEN ConnexionRéussie
 R7 : IF (DébloquerCompte AND Échec(Le compte n'est toujours pas débloqué ?)) THEN ContacterSupportTechnique
-R8 : IF (Problème=Connexion(Êtes-vous sur le bon réseau Wi-Fi ?)) THEN VérifierConnexionInternet
+R8 : IF (Connexion=VérifierConnexionInternet(Êtes-vous sur le bon réseau Wi-Fi ?)) THEN VérifierConnexionInternet
 R9 : IF (VérifierConnexionInternet AND Échec(Le réseau est-il stable ?)) THEN VérifierParamètresRéseau
 R10 : IF (VérifierParamètresRéseau AND Succès(Connexion stable ?)) THEN ConnexionRéussie
 R11 : IF (VérifierParamètresRéseau AND Échec(Connexion stable ?)) THEN ContacterSupportTechnique
-R12 : IF (Problème=Connexion(Le navigateur est-il à jour ?)) THEN MettreÀJourNavigateur
+R12 : IF (Connexion=MettreÀJourNavigateur(Le navigateur est-il à jour ?)) THEN MettreÀJourNavigateur
 R13 : IF (MettreÀJourNavigateur AND Succès(Le navigateur fonctionne-t-il correctement ?)) THEN ConnexionRéussie
 R14 : IF (MettreÀJourNavigateur AND Échec(Le navigateur ne fonctionne toujours pas ?)) THEN EssayerAutreNavigateur
 R15 : IF (EssayerAutreNavigateur AND Succès(Le problème est-il résolu ?)) THEN ConnexionRéussie

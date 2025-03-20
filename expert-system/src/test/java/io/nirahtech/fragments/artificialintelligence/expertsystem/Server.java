@@ -18,7 +18,7 @@ public class Server {
     public Server(int port) {
         this.port = port;
         this.expertSystem = new ExpertSystem();
-        this.expertSystem.loadAndAddRules(new File("src/test/resources/original.rules.txt"));
+        this.expertSystem.loadAndAddRules(new File("src/test/resources/assistance-rules/account-assistance-scenario.rules.txt"));
         System.out.println("[INFO] Server initialized with port " + port);
     }
 
@@ -42,9 +42,10 @@ public class Server {
 
 
     private void handleClientCommunication(Socket clientSocket) throws IOException {
-        DataInputStream inputStream = new DataInputStream(new BufferedInputStream(clientSocket.getInputStream()));
-        DataOutputStream outputStream = new DataOutputStream(clientSocket.getOutputStream());
-        ClientConnection clientConnection = new ClientConnection(clientSocket, outputStream, inputStream);
+        final DataInputStream inputStream = new DataInputStream(new BufferedInputStream(clientSocket.getInputStream()));
+        final DataOutputStream outputStream = new DataOutputStream(clientSocket.getOutputStream());
+        final ClientConnection clientConnection = new ClientConnection(clientSocket, outputStream, inputStream);
+        final ExpertSystemSession session = this.expertSystem.newSession();
         try {
             String welcomeMessage = Files.readString(Paths.get("src/test/resources/welcome.txt"));
             System.out.println("[INFO] Sending welcome message to client...");
@@ -52,7 +53,7 @@ public class Server {
             outputStream.flush();
 
             System.out.println("[INFO] Starting Expert System resolution...");
-            this.expertSystem.resolve(clientConnection);
+            this.expertSystem.resolve(clientConnection, session);
             System.out.println("[INFO] Expert System resolution completed.");
         } catch (IOException e) {
             System.err.println("[ERROR] Communication issue: " + e.getMessage());

@@ -1,0 +1,27 @@
+### 🔋 Problèmes d'autonomie de la batterie
+R1 : IF (Problème=Autonomie faible(Êtes-vous en train d'utiliser une fonctionnalité de V-Road nécessitant une consommation élevée de batterie, comme la navigation en temps réel ?)) THEN VérifierModeEconomieBatterie
+R2 : IF (VérifierModeEconomieBatterie AND ModeEconomieBatterie=OFF(Le mode d’économie d’énergie est-il activé ?)) THEN ActiverModeEconomieBatterie
+R3 : IF (ModeEconomieBatterie=ON(Le mode d’économie d’énergie est-il activé ?)) THEN VérifierApplicationsEnArrièrePlan
+R4 : IF (VérifierApplicationsEnArrièrePlan AND ApplicationsEnArrièrePlan>0(Le nombre d'applications en arrière-plan est-il élevé ?)) THEN FermerApplicationsEnArrièrePlan
+R5 : IF (ApplicationsEnArrièrePlan=0(Le nombre d'applications en arrière-plan est-il élevé ?)) THEN VérifierUtilisationGPS
+R6 : IF (VérifierUtilisationGPS AND GPSUtilisé(Le GPS est-il activé en permanence ?)) THEN DésactiverGPS
+R7 : IF (GPSUtilisé=NON(Le GPS est-il activé en permanence ?)) THEN VérifierParamètresDeLocalisation
+R8 : IF (VérifierParamètresDeLocalisation AND LocalisationHighAccuracy(Le mode "Haute précision" est-il activé ?)) THEN PasserModeEconomiqueDeLocalisation
+R9 : IF (PasserModeEconomiqueDeLocalisation(Le mode économique de localisation est-il sélectionné ?)) THEN VérifierApplicationsDemandantLocalisation
+R10 : IF (VérifierApplicationsDemandantLocalisation AND ApplicationsDemandantLocalisation>0(Le nombre d'applications demandant la localisation est-il élevé ?)) THEN DésactiverAccèsLocalisationApplicationsNonEssentielles
+R11 : IF (ApplicationsDemandantLocalisation=0(Le nombre d'applications demandant la localisation est-il élevé ?)) THEN VérifierBrillanceEcran
+R12 : IF (VérifierBrillanceEcran AND BrillanceEcran>80%(La brillance de l'écran est-elle réglée à plus de 80% ?)) THEN RéduireBrillanceEcran
+R13 : IF (BrillanceEcran<=80%(La brillance de l'écran est-elle réglée à plus de 80% ?)) THEN VérifierConnexionsSansFil
+R14 : IF (VérifierConnexionsSansFil AND ConnexionBluetooth=ON(Le Bluetooth est-il activé en permanence ?)) THEN DésactiverBluetooth
+R15 : IF (ConnexionBluetooth=OFF(Le Bluetooth est-il activé en permanence ?)) THEN VérifierModeAvion
+R16 : IF (VérifierModeAvion AND ModeAvion=OFF(Le mode avion est-il activé ?)) THEN ActiverModeAvion
+R17 : IF (ModeAvion=ON(Le mode avion est-il activé ?)) THEN VérifierNotifications
+R18 : IF (VérifierNotifications AND NotificationsEcran=ON(Les notifications sont-elles activées pour toutes les applications ?)) THEN DésactiverNotificationsNonEssentielles
+R19 : IF (NotificationsEcran=OFF(Les notifications sont-elles activées pour toutes les applications ?)) THEN VérifierMisesAJourAutomatiques
+R20 : IF (VérifierMisesAJourAutomatiques AND MisesAJourAutomatiques=ON(Les mises à jour automatiques des applications sont-elles activées ?)) THEN DésactiverMisesAJourAutomatiques
+R21 : IF (MisesAJourAutomatiques=OFF(Les mises à jour automatiques des applications sont-elles activées ?)) THEN VérifierEtatBatterie
+R22 : IF (VérifierEtatBatterie AND ÉtatBatterie=Faible(Le pourcentage de batterie est-il faible ?)) THEN RechargerBatterie
+R23 : IF (ÉtatBatterie=Chargée(Le pourcentage de batterie est-il faible ?)) THEN VérifierComportementBatterie
+R24 : IF (VérifierComportementBatterie AND BatterieDégonflée(La batterie présente-t-elle des signes de dégradation, comme une forme gonflée ?)) THEN RemplacerBatterie
+R25 : IF (BatterieDégonflée=NON(La batterie présente-t-elle des signes de dégradation, comme une forme gonflée ?)) THEN VérifierUsageLongTerme
+R26 : IF (VérifierUsageLongTerme AND UsageIntensif(Le téléphone est-il utilisé intensivement pendant de longues périodes ?)) THEN EncouragerReposeBatterie

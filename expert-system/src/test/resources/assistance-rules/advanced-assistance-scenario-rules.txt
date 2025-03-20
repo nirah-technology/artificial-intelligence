@@ -1,0 +1,41 @@
+### 🆘 Assistance avancée  
+R1 : IF (Problème=AssistanceAvancée(Le système ne répond-il pas après plusieurs tentatives ?)) THEN VérifierÉtatServeurPrincipal
+R2 : IF (VérifierÉtatServeurPrincipal AND Succès(Serveur en ligne ?)) THEN VérifierConnexionBaseDeDonnées
+R3 : IF (VérifierConnexionBaseDeDonnées AND Succès(Base de données accessible ?)) THEN VérifierLogsErreur
+R4 : IF (VérifierLogsErreur AND Succès(Logs sans anomalies ?)) THEN RéinitialiserSystème
+R5 : IF (RéinitialiserSystème AND Succès(Réinitialisation réussie ?)) THEN TesterFonctionnalité
+R6 : IF (RéinitialiserSystème AND Échec(Réinitialisation échouée ?)) THEN ContacterSupportTechniqueAvancé
+R7 : IF (VérifierConnexionBaseDeDonnées AND Échec(Base de données inaccessible ?)) THEN VérifierParamètresConnexionBase
+R8 : IF (VérifierParamètresConnexionBase AND Succès(Paramètres corrects ?)) THEN TesterConnexionBase
+R9 : IF (TesterConnexionBase AND Succès(Connexion réussie ?)) THEN VérifierRécupérationDonnées
+R10 : IF (TesterConnexionBase AND Échec(Connexion échouée ?)) THEN ReconfigurerConnexionBase
+R11 : IF (ReconfigurerConnexionBase AND Succès(Connexion reconfigurée ?)) THEN TesterConnexionBase
+R12 : IF (ReconfigurerConnexionBase AND Échec(Reconfiguration échouée ?)) THEN ContacterSupportTechniqueAvancé
+R13 : IF (Problème=AssistanceAvancée(L’application se bloque lors de l’utilisation d’une fonctionnalité avancée ?)) THEN VérifierVersionLogicielle
+R14 : IF (VérifierVersionLogicielle AND Succès(Version à jour ?)) THEN VérifierCompatibilitéFonctionnalité
+R15 : IF (VérifierCompatibilitéFonctionnalité AND Succès(Fonctionnalité compatible avec l’appareil ?)) THEN VérifierLogsApplication
+R16 : IF (VérifierLogsApplication AND Succès(Logs sans erreurs critiques ?)) THEN RéessayerFonctionnalité
+R17 : IF (RéessayerFonctionnalité AND Succès(Fonctionnalité fonctionnelle ?)) THEN FonctionnalitéRéparée
+R18 : IF (RéessayerFonctionnalité AND Échec(Fonctionnalité toujours bloquée ?)) THEN ContacterSupportTechniqueAvancé
+R19 : IF (VérifierLogsApplication AND Échec(Erreurs critiques dans les logs ?)) THEN AnalyserErreurSystème
+R20 : IF (AnalyserErreurSystème AND Succès(Erreur identifiée ?)) THEN AppliquerSolutionErreur
+R21 : IF (AppliquerSolutionErreur AND Succès(Solution appliquée ?)) THEN RéessayerFonctionnalité
+R22 : IF (AppliquerSolutionErreur AND Échec(Solution non appliquée ?)) THEN ContacterSupportTechniqueAvancé
+R23 : IF (Problème=AssistanceAvancée(Le système rencontre des ralentissements importants ?)) THEN VérifierRessourcesSystème
+R24 : IF (VérifierRessourcesSystème AND Succès(Ressources suffisantes ?)) THEN VérifierProcessusEnCours
+R25 : IF (VérifierProcessusEnCours AND Succès(Aucun processus anormalement gourmand ?)) THEN RéinitialiserSystème
+R26 : IF (RéinitialiserSystème AND Succès(Réinitialisation réussie ?)) THEN VérifierAméliorationPerformance
+R27 : IF (RéinitialiserSystème AND Échec(Réinitialisation échouée ?)) THEN ContacterSupportTechniqueAvancé
+R28 : IF (VérifierProcessusEnCours AND Échec(Processus anormalement gourmand ?)) THEN ArrêterProcessusSuspicion
+R29 : IF (ArrêterProcessusSuspicion AND Succès(Processus arrêté ?)) THEN VérifierPerformance
+R30 : IF (ArrêterProcessusSuspicion AND Échec(Processus non arrêté ?)) THEN ContacterSupportTechniqueAvancé
+R31 : IF (VérifierRessourcesSystème AND Échec(Ressources insuffisantes ?)) THEN LibérerEspaceDisque
+R32 : IF (LibérerEspaceDisque AND Succès(Espace libéré ?)) THEN VérifierPerformance
+R33 : IF (LibérerEspaceDisque AND Échec(Espace non libéré ?)) THEN ContacterSupportTechniqueAvancé
+R34 : IF (Problème=AssistanceAvancée(L’application plante en raison d’un problème d’intégration ?)) THEN VérifierModificationsRécentes
+R35 : IF (VérifierModificationsRécentes AND Succès(Aucune modification majeure ?)) THEN VérifierSystèmeDépendances
+R36 : IF (VérifierSystèmeDépendances AND Succès(Système de dépendances valide ?)) THEN TesterIntégration
+R37 : IF (TesterIntégration AND Succès(Intégration réussie ?)) THEN RéessayerFonctionnalitéAvancée
+R38 : IF (RéessayerFonctionnalitéAvancée AND Succès(Fonctionnalité fonctionnelle ?)) THEN FonctionnalitéAvancéeRéparée
+R39 : IF (RéessayerFonctionnalitéAvancée AND Échec(Fonctionnalité toujours défectueuse ?)) THEN ContacterSupportTechniqueAvancé
+R40 : IF (VérifierSystèmeDépendances AND Échec(Système de dépendances invalide ?)) THEN RéinstallerSystèmeDépendances

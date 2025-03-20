@@ -155,16 +155,16 @@ public final class InferenceEngine implements Interrogator {
      * @param rule La règle à vérifier.
      * @return Le niveau auquel la règle peut être appliquée, ou -1 si la règle ne peut pas être appliquée.
      */
-    private int retrieveLevelIfRuleCanBeApplyed(UserInterface userInterface, Rule rule) {
+    private int retrieveLevelIfRuleCanBeApplyed(UserInterface userInterface, Rule rule, final ExpertSystemSession session) {
         LOGGER.debug("Vérification du niveau d'application pour la règle : " + rule.getPremisses());
         int maxLevel = -1;
         for (Fact fact : rule.getPremisses()) {
-            Fact factFound = this.factsRegistry.searchByName(fact.getName());
+            Fact factFound = session.getFactsRegistry().searchByName(fact.getName());
             if (factFound == null) {
                 LOGGER.warning("Fait manquant : " + fact.getName() + ". Demande à l'utilisateur.");
                 if (fact.getQuestion() != null) {
                     factFound = FactsFactory.createFact(userInterface, fact, this);
-                    this.factsRegistry.add(factFound);
+                    session.getFactsRegistry().add(factFound);
                     LOGGER.info("Fait ajouté : " + factFound);
                 } else {
                     LOGGER.warning("Impossible d'appliquer la règle sans fait : " + fact.getName());
@@ -193,11 +193,11 @@ public final class InferenceEngine implements Interrogator {
      * @param rulesRegistry Le registre des règles dans lequel rechercher.
      * @return La règle pouvant être appliquée, ou {@code null} si aucune règle ne peut être appliquée.
      */
-    private Rule findRule(UserInterface userInterface, RulesRegistry rulesRegistry) {
+    private Rule findRule(UserInterface userInterface, RulesRegistry rulesRegistry, final ExpertSystemSession session) {
         LOGGER.debug("Recherche de la première règle applicable...");
         Rule ruleFound = null;
         for (Rule rule : rulesRegistry.getRules()) {
-            int level = this.retrieveLevelIfRuleCanBeApplyed(userInterface, rule);
+            int level = this.retrieveLevelIfRuleCanBeApplyed(userInterface, rule, session);
             if (level != -1) {
                 this.maxRuleLevel = level;
                 ruleFound = rule;
@@ -218,28 +218,29 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode parcourt les règles du registre, applique celles qui peuvent être appliquées,
      * et génère de nouveaux faits. Les faits sont ajoutés au registre et affichés à l'utilisateur.
+     * @param session 
      * 
      * @return La liste des faits après résolution des règles.
      */
-    public List<Fact> resolve(final UserInterface userInterface) {
+    public List<Fact> resolve(final UserInterface userInterface, final ExpertSystemSession session) {
         LOGGER.info("Démarrage de la résolution des règles...");
         RulesRegistry localRulesRegistry = new RulesRegistry();
         localRulesRegistry.setRules(this.rulesRegistry.getRules());
-        this.rulesRegistry.clear();
+        // this.rulesRegistry.clear();
 
-        Rule rule = this.findRule(userInterface, localRulesRegistry);
+        Rule rule = this.findRule(userInterface, localRulesRegistry, session);
         while (rule != null) {
             Fact newFact = rule.getConclusion();
             newFact.setLevel(this.maxRuleLevel + 1);
-            this.factsRegistry.add(newFact);
+            session.getFactsRegistry().add(newFact);
             LOGGER.info("Nouvel fait généré : " + newFact);
             localRulesRegistry.remove(rule);
-            rule = this.findRule(userInterface, localRulesRegistry);
+            rule = this.findRule(userInterface, localRulesRegistry, session);
         }
 
-        LOGGER.info("Affichage des faits résolus : " + this.factsRegistry.facts());
-        userInterface.displayFacts(this.factsRegistry.facts());
-        return this.factsRegistry.facts();
+        LOGGER.info("Affichage des faits résolus : " + session.getFactsRegistry().facts());
+        userInterface.displayFacts(session.getFactsRegistry().facts());
+        return session.getFactsRegistry().facts();
     }
 
     /**
