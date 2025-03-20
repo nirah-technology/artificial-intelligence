@@ -60,6 +60,7 @@ public final class FactsFactory {
      * Crée un fait à partir d'un objet de type {@link Fact}. Cette méthode utilise l'objet {@link InferenceEngine}
      * pour créer un fait du type spécifique en fonction de la classe de l'objet passé en paramètre.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param fact L'objet {@link Fact} à utiliser pour créer un nouveau fait.
      * @param inferenceEngine Le moteur d'inférence utilisé pour générer dynamiquement les valeurs.
      * @return Un nouvel objet {@link Fact} du type approprié, ou {@code null} si le type de fait n'est pas reconnu.

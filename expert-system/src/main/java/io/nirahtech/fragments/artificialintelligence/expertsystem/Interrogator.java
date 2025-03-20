@@ -28,6 +28,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur entière.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur entière fournie par l'utilisateur.
      */
@@ -36,6 +37,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur booléenne.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur booléenne fournie par l'utilisateur.
      */
@@ -44,6 +46,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur sous forme de chaîne de caractères.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
@@ -52,6 +55,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur flottante.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur flottante fournie par l'utilisateur.
      */
@@ -60,6 +64,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDateTime}.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
@@ -68,6 +73,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalDate}.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDate} fournie par l'utilisateur.
      */
@@ -76,6 +82,7 @@ public interface Interrogator {
     /**
      * Pose une question à l'utilisateur pour obtenir une valeur de type {@code LocalTime}.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalTime} fournie par l'utilisateur.
      */

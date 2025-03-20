@@ -112,6 +112,7 @@ public final class ExpertSystem {
      * faits déjà disponibles. Elle retourne une liste de faits qui représentent les conclusions tirées
      * par le moteur d'inférence.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
     public List<Fact> resolve(final UserInterface userInterface) {

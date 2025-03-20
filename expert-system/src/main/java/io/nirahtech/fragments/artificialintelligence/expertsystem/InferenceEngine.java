@@ -59,6 +59,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur entière fournie par l'utilisateur.
      */
@@ -72,6 +73,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur booléenne fournie par l'utilisateur.
      */
@@ -85,6 +87,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur flottante fournie par l'utilisateur.
      */
@@ -98,6 +101,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
@@ -111,6 +115,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
@@ -124,6 +129,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
@@ -137,6 +143,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode délègue la question à l'interface utilisateur.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param question La question à poser à l'utilisateur.
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
@@ -152,6 +159,7 @@ public final class InferenceEngine implements Interrogator {
      * manque, elle interroge l'utilisateur et l'ajoute au registre de faits. Si un fait existe mais que sa valeur
      * ne correspond pas à celle attendue, la règle ne peut pas être appliquée.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param rule La règle à vérifier.
      * @return Le niveau auquel la règle peut être appliquée, ou -1 si la règle ne peut pas être appliquée.
      */
@@ -190,6 +198,7 @@ public final class InferenceEngine implements Interrogator {
      * Cette méthode vérifie chaque règle du registre des règles pour déterminer celle qui peut être appliquée en
      * fonction des faits disponibles. Elle retourne la première règle valide.
      * 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @param rulesRegistry Le registre des règles dans lequel rechercher.
      * @return La règle pouvant être appliquée, ou {@code null} si aucune règle ne peut être appliquée.
      */
@@ -218,7 +227,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * Cette méthode parcourt les règles du registre, applique celles qui peuvent être appliquées,
      * et génère de nouveaux faits. Les faits sont ajoutés au registre et affichés à l'utilisateur.
-     * @param session 
+     * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * 
      * @return La liste des faits après résolution des règles.
      */

@@ -52,11 +52,21 @@ public class Rule {
         this.premisses = premisses;
         this.conclusion = conclusion;
     }
-
+    
+    /**
+     * Définit le callback à exécuter lorsque l'évaluation de la règle réussit.
+     * 
+     * @param onEvaluationSucceededCallback Le callback à exécuter lors d'une évaluation réussie.
+     */
     public void setOnEvaluationSucceededCallback(final Runnable onEvaluationSucceededCallback) {
         this.onEvaluationSucceededCallback = onEvaluationSucceededCallback;
     }
 
+    /**
+     * Retourne le callback à exécuter lors d'une évaluation réussie de la règle.
+     * 
+     * @return Un {@link Optional} contenant le callback s'il est défini, sinon un {@link Optional#empty()}.
+     */
     public Optional<Runnable> getOnEvaluationSucceededCallback() {
         return Optional.ofNullable(this.onEvaluationSucceededCallback);
     }
@@ -167,6 +177,15 @@ public class Rule {
         return rule;
     }
 
+    /**
+     * Crée un nouveau {@link RuleBuilder} pour construire une règle.
+     * <p>
+     * Cette méthode permet de créer un builder pour assembler une règle en utilisant
+     * un processus de construction fluide.
+     * </p>
+     * 
+     * @return Un nouvel objet {@link RuleBuilder}.
+     */
     public static RuleBuilder builder() {
         return new RuleBuilder();
     }
