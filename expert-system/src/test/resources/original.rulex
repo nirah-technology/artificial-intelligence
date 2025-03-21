@@ -1,11 +1,11 @@
-R1 : IF (Cotes=3(Quel est le nombre de cotés?)) THEN Triangle
-R2 : IF (Triangle AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Triangle Rectangle
-R3 : IF (Triangle AND Cotes Egaux=2(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Isocèle
-R4 : IF (Triangle Rectangle AND Triangle Isocèle) THEN Triangle Rectangle Isocèle
-R5 : IF (Triangle AND Cotes Egaux=3(Combien la figure a-t-elle de côtés égaux ?)) THEN Triangle Equilateral
-R6 : IF (Cotes=4(Quel est le nombre de cotés?)) THEN Quadrilatère
-R7 : IF (Quadrilatère AND Cotes Paralleles=2(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Trapeze
-R8 : IF (Quadrilatère AND Cotes Paralleles=4(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)) THEN Parallélogramme
-R9 : IF (Parallélogramme AND Angle Droit(La figure a-t-elle au moins un angle droit ?)) THEN Rectangle
-R10 : IF (Parallélogramme AND Cotes Egaux=4(Combien la figure a-t-elle de côtés égaux ?)) THEN Losange
-R11 : IF (Rectangle AND Losange) THEN Carré
+R1 : IF [Cotes=3(Quel est le nombre de cotés?)] THEN Triangle
+R2 : IF [Triangle AND Angle Droit(La figure a-t-elle au moins un angle droit ?)] THEN Triangle Rectangle
+R3 : IF [Triangle AND Cotes Egaux=2(Combien la figure a-t-elle de côtés égaux ?)] THEN Triangle Isocèle
+R4 : IF [Triangle Rectangle AND Triangle Isocèle] THEN Triangle Rectangle Isocèle
+R5 : IF [Triangle AND Cotes Egaux=3(Combien la figure a-t-elle de côtés égaux ?)] THEN Triangle Equilateral
+R6 : IF [Cotes=4(Quel est le nombre de cotés?)] THEN Quadrilatère
+R7 : IF [Quadrilatère AND Cotes Paralleles=2(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)] THEN Trapeze
+R8 : IF [Quadrilatère AND Cotes Paralleles=4(Combien y a-t-il de côtés parallèles entre eux - 0, 2 ou 4)] THEN Parallélogramme
+R9 : IF [Parallélogramme AND Angle Droit(La figure a-t-elle au moins un angle droit ?)] THEN Rectangle
+R10 : IF [Parallélogramme AND Cotes Egaux=4(Combien la figure a-t-elle de côtés égaux ?)] THEN Losange
+R11 : IF [Rectangle AND Losange] THEN Carré

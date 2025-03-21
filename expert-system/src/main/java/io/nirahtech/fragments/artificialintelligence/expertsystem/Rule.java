@@ -193,14 +193,14 @@ public final class Rule {
      */
     @Override
     public String toString() {
-        String chaine = this.name + " : IF (";
+        String chaine = this.name + " : IF [";
 
         StringJoiner sj = new StringJoiner(" AND ");
         for (Fact fait : this.premisses) {
             sj.add(fait.toString());
         }
 
-        chaine += sj.toString() + ") THEN " + conclusion.toString();
+        chaine += sj.toString() + "] THEN " + conclusion.toString();
         return chaine;
     }
 
@@ -228,9 +228,10 @@ public final class Rule {
             if (premissesConclusion.length == 2) {
                 // Lecture des premisses
                 List<Fact> premisses = new ArrayList<>();
-                String[] premissesStr = premissesConclusion[0].split(" AND ");
+                String[] premissesStr = premissesConclusion[0].split("\\s+(?:AND|OR)\\s+");
                 for (String chaine : premissesStr) {
-                    Fact premisse = FactsFactory.createFact(chaine.trim());
+                    String factAsString = chaine.trim();
+                    Fact premisse = FactsFactory.createFact(factAsString);
                     premisses.add(premisse);
                 }
                 // Lecture de la conclusion

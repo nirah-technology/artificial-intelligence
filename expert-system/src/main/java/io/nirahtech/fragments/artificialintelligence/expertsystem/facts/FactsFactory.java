@@ -116,7 +116,7 @@ public final class FactsFactory {
         Matcher matcher = FACT_PATTERN.matcher(factAsStringFormat);
         
         if (matcher.find()) {
-            String name = matcher.group(1).trim();
+            String name = matcher.group(1).trim().replaceAll("[\\(\\)\\[\\]]", "");
             String valueStr = matcher.group(2);
             String questionAsString = matcher.group(3);
             Question question = null;
