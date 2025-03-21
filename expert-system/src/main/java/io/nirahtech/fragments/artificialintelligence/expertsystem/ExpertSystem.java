@@ -9,6 +9,7 @@ import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.Log;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph.Graphs;
 
 /**
  * La classe {@code ExpertSystem} représente un système expert qui utilise un moteur d'inférence
@@ -109,6 +110,10 @@ public final class ExpertSystem {
         } catch (Exception e) {
             LOGGER.error("Erreur lors du chargement des règles: " + e.getMessage());
         }
+    }
+
+    public void displayMermaidGraphOfRules() {
+        Graphs.displayMermaidGraphOfRules(this.listRules());
     }
 
     /**

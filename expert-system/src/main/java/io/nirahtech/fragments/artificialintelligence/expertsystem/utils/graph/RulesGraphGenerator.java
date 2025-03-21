@@ -1,6 +1,7 @@
 package io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -81,7 +82,7 @@ final class RulesGraphGenerator {
                 });
     }
 
-    final Graph<Rule> generate(final List<Rule> rules) {
+    final Graph<Rule> generate(final Collection<Rule> rules) {
         Objects.requireNonNull(rules);
         final List<Rule> rulesToAnalyse = new ArrayList<>(rules);
         final Graph<Rule> graph = new Graph<>();

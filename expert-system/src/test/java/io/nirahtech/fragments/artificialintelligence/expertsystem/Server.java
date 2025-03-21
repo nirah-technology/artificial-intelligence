@@ -18,7 +18,8 @@ public class Server {
     public Server(int port) {
         this.port = port;
         this.expertSystem = ExpertSystem.newInstance();
-        this.expertSystem.loadAndAddRules(new File("src/test/resources/original.rules.txt"));
+        this.expertSystem.loadAndAddRules(new File("src/test/resources/assistance-rules/account-assistance-scenario.rules.txt"));
+        this.expertSystem.displayMermaidGraphOfRules();
         System.out.println("[INFO] Server initialized with port " + port);
     }
 

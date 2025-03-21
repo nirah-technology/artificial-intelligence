@@ -1,7 +1,6 @@
-package io.nirahtech.fragments.artificialintelligence.expertsystem;
+package io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph;
 
 import java.awt.BasicStroke;
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -27,12 +26,9 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.SwingUtilities;
 
-import io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph.Graphs;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Rule;
 
 public class JMermaidViewer extends JPanel {
 
@@ -43,7 +39,6 @@ public class JMermaidViewer extends JPanel {
     private static final int VERTICAL_GAP = 60;
     private static final int PADDING = 20;
     private static final int ARROW_SIZE = 10;
-    private static final int COLOR = 50;
 
     public static void main(String[] args) throws IOException {
         final List<Rule> rules = new ArrayList<>();
@@ -51,20 +46,7 @@ public class JMermaidViewer extends JPanel {
             rules.add(Rule.parseRuleAsHumanFormat(line));
         });
 
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("JMermaidViewer");
-            frame.setSize(800, 600);
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setLayout(new BorderLayout());
-
-            JMermaidViewer viewer = new JMermaidViewer();
-            viewer.setBackground(new Color(COLOR, COLOR, COLOR));
-            viewer.setMermaidDiagram(Graphs.generateMermaidGraphOfRules(rules));
-
-            JScrollPane scrollPane = new JScrollPane(viewer);
-            frame.add(scrollPane, BorderLayout.CENTER);
-            frame.setVisible(true);
-        });
+        
     }
 
     private List<Node> nodes = new ArrayList<>();
