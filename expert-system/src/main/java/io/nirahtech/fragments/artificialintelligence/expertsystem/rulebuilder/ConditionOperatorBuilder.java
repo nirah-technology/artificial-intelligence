@@ -35,6 +35,8 @@ public class ConditionOperatorBuilder {
      */
     private final Question question;
 
+    private final ScopedRulesContextBuilder scopedRulesContextBuilder;
+
     /**
      * Constructeur de la classe <code>ConditionOperatorBuilder</code>.
      * <p>
@@ -46,10 +48,11 @@ public class ConditionOperatorBuilder {
      * @param statements La liste des énoncés où seront ajoutées les conditions.
      * @param variableName Le nom de la variable sur laquelle porte la condition.
      */
-    ConditionOperatorBuilder(Question question, final List<String> statements, final String variableName) {
+    ConditionOperatorBuilder(Question question, final List<String> statements, final String variableName, final ScopedRulesContextBuilder scopedRulesContextBuilder) {
         this.statements = statements;
         this.variableName = variableName;
         this.question = question;
+        this.scopedRulesContextBuilder = scopedRulesContextBuilder;
     }
 
     /**
@@ -64,7 +67,7 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isEqualsTo(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, "=", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -79,7 +82,7 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isNot(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, "!=", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -94,7 +97,7 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isLessThan(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, "<", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -109,7 +112,7 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isGreaterThan(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, ">", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -124,7 +127,7 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isLessOrEqualsTo(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, "<=", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -139,6 +142,6 @@ public class ConditionOperatorBuilder {
     public StatementBuilder isGreaterOrEqualsTo(Object value) {
         final String condition = String.format(CONDITIONAL_PATTERN, variableName, ">=", String.valueOf(value));
         this.statements.add(condition);
-        return new StatementBuilder(this.question, this.statements);
+        return new StatementBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 }

@@ -21,6 +21,8 @@ public final class Builder {
      */
     private final List<String> statements;
 
+    private final ScopedRulesContextBuilder scopedRulesContextBuilder;
+
     /**
      * Le callback à exécuter lorsque l'évaluation de la règle réussit.
      */
@@ -34,9 +36,11 @@ public final class Builder {
      * </p>
      *
      * @param statements La liste des énoncés à assembler en une règle.
+     * @param scopedRulesContextBuilder 
      */
-    Builder(final List<String> statements) {
+    Builder(final List<String> statements, ScopedRulesContextBuilder scopedRulesContextBuilder) {
         this.statements = statements;
+        this.scopedRulesContextBuilder = scopedRulesContextBuilder;
     }
 
     /**
@@ -69,5 +73,10 @@ public final class Builder {
         rule.setOnEvaluationSucceededCallback(this.onEvaluationSucceededCallback);
         this.statements.clear();
         return rule;
+    }
+
+    public ScopedRulesContextBuilder end() {
+        final Rule rule = this.build();
+        return this.scopedRulesContextBuilder.addRule(rule);
     }
 }

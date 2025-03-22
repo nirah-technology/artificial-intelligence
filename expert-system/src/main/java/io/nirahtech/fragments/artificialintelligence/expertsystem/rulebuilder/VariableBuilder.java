@@ -32,6 +32,8 @@ public final class VariableBuilder {
      */
     private static final Map<VariableBuilder, Set<String>> VARIABLES_PER_BUILDER = new HashMap<>();
 
+    private final ScopedRulesContextBuilder scopedRulesContextBuilder;
+
     /**
      * La question à laquelle cette instance de <code>VariableBuilder</code> est associée.
      */
@@ -52,9 +54,10 @@ public final class VariableBuilder {
      * @param question La question à laquelle cette instance est associée.
      * @param statements La liste des énoncés associés à la règle.
      */
-    VariableBuilder(final Question question, final List<String> statements) {
+    VariableBuilder(final Question question, final List<String> statements, final ScopedRulesContextBuilder scopedRulesContextBuilder) {
         this.question = question;
         this.statements = statements;
+        this.scopedRulesContextBuilder = scopedRulesContextBuilder;
     }
 
     /**
@@ -76,7 +79,7 @@ public final class VariableBuilder {
         // Ajoute la variable à l'ensemble des variables de cet objet.
         VARIABLES_PER_BUILDER.get(this).add(variableName);
         // Retourne un builder pour définir l'opérateur de condition pour cette variable.
-        return new ConditionOperatorBuilder(question, this.statements, variableName);
+        return new ConditionOperatorBuilder(question, this.statements, variableName, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -91,7 +94,7 @@ public final class VariableBuilder {
      * @return Une nouvelle instance de <code>VariableBuilder</code>.
      * @throws NullPointerException Si la question fournie est nulle.
      */
-    static final VariableBuilder newInstance(final List<String> statements, final Question question) {
+    static final VariableBuilder newInstance(final List<String> statements, final Question question, final ScopedRulesContextBuilder scopedRulesContextBuilder) {
         Objects.requireNonNull(question);
         
         // Vérifie si des constructeurs existent déjà pour cette question.
@@ -104,7 +107,7 @@ public final class VariableBuilder {
         }
         
         // Crée une nouvelle instance de VariableBuilder et l'ajoute à la liste des constructeurs pour cette question.
-        final VariableBuilder builderInstance = new VariableBuilder(question, statements);
+        final VariableBuilder builderInstance = new VariableBuilder(question, statements, scopedRulesContextBuilder);
         existingBuilders.add(builderInstance);
         
         return builderInstance;

@@ -25,6 +25,8 @@ public class StatementBuilder {
      */
     private final List<String> statements;
 
+    private final ScopedRulesContextBuilder scopedRulesContextBuilder;
+
     /**
      * Constructeur de la classe <code>StatementBuilder</code>.
      * <p>
@@ -34,9 +36,10 @@ public class StatementBuilder {
      * @param question La question associée à la règle.
      * @param statements La liste des énoncés à construire.
      */
-    public StatementBuilder(final Question question, final List<String> statements) {
+    public StatementBuilder(final Question question, final List<String> statements, final ScopedRulesContextBuilder scopedRulesContextBuilder) {
         this.statements = statements;
         this.question = question;
+        this.scopedRulesContextBuilder = scopedRulesContextBuilder;
     }
 
     /**
@@ -51,7 +54,7 @@ public class StatementBuilder {
     public VariableBuilder and() {
         final String and = " AND ";
         this.statements.add(and);
-        return new VariableBuilder(this.question, this.statements);
+        return new VariableBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -66,7 +69,7 @@ public class StatementBuilder {
     public VariableBuilder or() {
         final String or = " OR ";
         this.statements.add(or);
-        return new VariableBuilder(this.question, this.statements);
+        return new VariableBuilder(this.question, this.statements, this.scopedRulesContextBuilder);
     }
 
     /**
@@ -86,7 +89,7 @@ public class StatementBuilder {
         this.statements.add(questionAsString);
         String then = String.format(") THEN %s=%s", variableName, String.valueOf(variableValue));
         this.statements.add(then);
-        final Builder builder = new Builder(this.statements);
+        final Builder builder = new Builder(this.statements, this.scopedRulesContextBuilder);
         return builder;
     }
 
@@ -105,7 +108,9 @@ public class StatementBuilder {
         this.statements.add(questionAsString);
         String then = String.format(") THEN %s", booleanVariableNameToSetToTrue);
         this.statements.add(then);
-        final Builder builder = new Builder(this.statements);
+        final Builder builder = new Builder(this.statements, this.scopedRulesContextBuilder);
         return builder;
     }
+
+    
 }

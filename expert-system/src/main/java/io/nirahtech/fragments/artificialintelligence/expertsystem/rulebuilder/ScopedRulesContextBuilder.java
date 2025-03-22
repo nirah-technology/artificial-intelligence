@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
+import io.nirahtech.fragments.artificialintelligence.expertsystem.Rule;
 
 /**
  * Constructeur de contexte de règles pour un système expert.
@@ -39,6 +40,8 @@ public class ScopedRulesContextBuilder {
      */
     private final List<String> statements;
 
+    private final List<Rule> rules;
+    
     /**
      * Constructeur par défaut.
      * <p>
@@ -47,6 +50,7 @@ public class ScopedRulesContextBuilder {
      */
     ScopedRulesContextBuilder() {
         this.statements = new ArrayList<>();
+        this.rules = new ArrayList<>();
     }
 
     /**
@@ -79,10 +83,19 @@ public class ScopedRulesContextBuilder {
         }
         priorities.add(priority);
         
-        final VariableBuilder variableBuilder = VariableBuilder.newInstance(this.statements, question);
+        final VariableBuilder variableBuilder = VariableBuilder.newInstance(this.statements, question, this);
         final String ruleOrder = String.format("R%s : ", priority);
         this.statements.add(ruleOrder);
         this.statements.add("IF (");
         return variableBuilder;
+    }
+
+    public List<Rule> buildRules() {
+        return this.rules;
+    }
+
+    ScopedRulesContextBuilder addRule(Rule rule) {
+        this.rules.add(rule);
+        return this;
     }
 }
