@@ -9,6 +9,7 @@ import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Rule;
+import io.nirahtech.fragments.graphs.Graph;
 
 public class Graphs {
     private Graphs() {

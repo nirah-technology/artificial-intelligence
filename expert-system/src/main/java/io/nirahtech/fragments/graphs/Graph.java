@@ -1,4 +1,4 @@
-package io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph;
+package io.nirahtech.fragments.graphs;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -6,7 +6,7 @@ import java.util.Set;
 public final class Graph<T> {
     private final Set<Node<T>> nodes;
 
-    Graph() {
+    public Graph() {
         this.nodes = new HashSet<>();
     }
 
@@ -17,15 +17,15 @@ public final class Graph<T> {
         return nodes;
     }
 
-    void addNode(Node<T> node) {
+    public void addNode(Node<T> node) {
         nodes.add(node);
     }
 
-    void removeNode(Node<T> node) {
+    public void removeNode(Node<T> node) {
         nodes.remove(node);
     }
 
-    boolean hasNode(Node<T> node) {
+    public boolean hasNode(Node<T> node) {
         return nodes.contains(node);
     }
 

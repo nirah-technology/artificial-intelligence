@@ -75,7 +75,7 @@ public final class Builder {
         return rule;
     }
 
-    public ScopedRulesContextBuilder end() {
+    public ScopedRulesContextBuilder nextRule() {
         final Rule rule = this.build();
         return this.scopedRulesContextBuilder.addRule(rule);
     }

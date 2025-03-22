@@ -1,4 +1,4 @@
-package io.nirahtech.fragments.artificialintelligence.expertsystem.utils.graph;
+package io.nirahtech.fragments.graphs;
 
 import java.util.HashSet;
 import java.util.Objects;
@@ -10,13 +10,13 @@ public final class Node<T> {
     private final Set<Node<T>> children;
     
 
-    Node(final T value) {
+    public Node(final T value) {
         Objects.requireNonNull(value);
         this.value = value;
         this.children = new HashSet<>();
     }
 
-    void addChild(final Node<T> child) {
+    public void addChild(final Node<T> child) {
         Objects.requireNonNull(child);
         this.children.add(child);
         child.setParentNode(this);

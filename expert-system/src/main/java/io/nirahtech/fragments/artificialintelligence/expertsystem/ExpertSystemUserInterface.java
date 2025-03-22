@@ -24,7 +24,7 @@ import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
  * @author Nicolas METIVIER
  * @version 1.0
  */
-public interface UserInterface {
+public interface ExpertSystemUserInterface {
 
     /**
      * Affiche une liste de faits à l'utilisateur.

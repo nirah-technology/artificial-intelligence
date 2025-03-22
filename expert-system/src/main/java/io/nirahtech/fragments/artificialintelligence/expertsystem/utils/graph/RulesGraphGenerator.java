@@ -12,6 +12,8 @@ import java.util.Set;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Question;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Rule;
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
+import io.nirahtech.fragments.graphs.Graph;
+import io.nirahtech.fragments.graphs.Node;
 
 final class RulesGraphGenerator {
 

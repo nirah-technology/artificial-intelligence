@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Objects;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.Rule;
+import io.nirahtech.fragments.graphs.Graph;
+import io.nirahtech.fragments.graphs.Node;
 
 final class MermaidGraphGenerator {
     private static final String TAB = "\t";

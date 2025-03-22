@@ -126,7 +126,7 @@ public final class ExpertSystem {
      * @param userInterface L'interface utilisateur utilisée pour interagir avec l'utilisateur.
      * @return Une liste de faits résultant de l'inférence, chaque fait représentant une conclusion tirée.
      */
-    public List<Fact> resolve(final UserInterface userInterface) {
+    public List<Fact> resolve(final ExpertSystemUserInterface userInterface) {
         LOGGER.info("Démarrage du processus de résolution des faits.");
         List<Fact> results = this.inferenceEngine.resolve(userInterface);
         LOGGER.info("Résolution terminée. Nombre de faits trouvés: " + results.size());

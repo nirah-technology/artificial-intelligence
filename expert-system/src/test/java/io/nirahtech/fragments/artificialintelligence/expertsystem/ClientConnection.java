@@ -12,7 +12,7 @@ import java.util.List;
 
 import io.nirahtech.fragments.artificialintelligence.expertsystem.facts.Fact;
 
-public class ClientConnection implements UserInterface {
+public class ClientConnection implements ExpertSystemUserInterface {
     private final Socket clientSocket;
     private final DataOutputStream outputStream;
     private final DataInputStream inputStream;

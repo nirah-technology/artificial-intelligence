@@ -66,7 +66,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur entière fournie par l'utilisateur.
      */
     @Override
-    public int askIntegerValue(UserInterface userInterface, Question question) {
+    public int askIntegerValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askIntegerValue(question);
     }
 
@@ -80,7 +80,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur booléenne fournie par l'utilisateur.
      */
     @Override
-    public boolean askBooleanValue(UserInterface userInterface, Question question) {
+    public boolean askBooleanValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askBooleanValue(question);
     }
 
@@ -94,7 +94,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur flottante fournie par l'utilisateur.
      */
     @Override
-    public float askFloatValue(UserInterface userInterface, Question question) {
+    public float askFloatValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askFloatValue(question);
     }
 
@@ -108,7 +108,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La chaîne de caractères fournie par l'utilisateur.
      */
     @Override
-    public String askStringValue(UserInterface userInterface, Question question) {
+    public String askStringValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askStringValue(question);
     }
 
@@ -122,7 +122,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalDateTime askDateTimeValue(UserInterface userInterface, Question question) {
+    public LocalDateTime askDateTimeValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askDateTimeValue(question);
     }
 
@@ -136,7 +136,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalDate askDateValue(UserInterface userInterface, Question question) {
+    public LocalDate askDateValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askDateValue(question);
     }
 
@@ -150,7 +150,7 @@ public final class InferenceEngine implements Interrogator {
      * @return La valeur de type {@code LocalDateTime} fournie par l'utilisateur.
      */
     @Override
-    public LocalTime askTimeValue(UserInterface userInterface, Question question) {
+    public LocalTime askTimeValue(ExpertSystemUserInterface userInterface, Question question) {
         return userInterface.askTimeValue(question);
     }
 
@@ -169,7 +169,7 @@ public final class InferenceEngine implements Interrogator {
      * @param rule La règle à vérifier.
      * @return Le niveau auquel la règle peut être appliquée, ou -1 si la règle ne peut pas être appliquée.
      */
-    private int retrieveLevelIfRuleCanBeApplyed(UserInterface userInterface, Rule rule) {
+    private int retrieveLevelIfRuleCanBeApplyed(ExpertSystemUserInterface userInterface, Rule rule) {
         LOGGER.debug("Vérification du niveau d'application pour la règle : " + rule.getPremisses());
         int maxLevel = -1;
         for (Fact fact : rule.getPremisses()) {
@@ -208,7 +208,7 @@ public final class InferenceEngine implements Interrogator {
      * @param rulesRegistry Le registre des règles dans lequel rechercher.
      * @return La règle pouvant être appliquée, ou {@code null} si aucune règle ne peut être appliquée.
      */
-    private Rule findRule(UserInterface userInterface, RulesRegistry rulesRegistry) {
+    private Rule findRule(ExpertSystemUserInterface userInterface, RulesRegistry rulesRegistry) {
         LOGGER.debug("Recherche de la première règle applicable...");
         Rule ruleFound = null;
         for (Rule rule : rulesRegistry.getRules()) {
@@ -237,7 +237,7 @@ public final class InferenceEngine implements Interrogator {
      * 
      * @return La liste des faits après résolution des règles.
      */
-    public List<Fact> resolve(final UserInterface userInterface) {
+    public List<Fact> resolve(final ExpertSystemUserInterface userInterface) {
         LOGGER.info("Démarrage de la résolution des règles...");
         RulesRegistry localRulesRegistry = new RulesRegistry();
         localRulesRegistry.setRules(this.rulesRegistry.getRules());
